@@ -1,57 +1,100 @@
-/* ====== ДИЗАЙН-ТОКЕНЫ ====== */
+/* =====================================================================
+   DESIGN SYSTEM — Kristina Dunajeva portfolio
+   Spec: DESIGN-SYSTEM.md. Every color, size, radius and shadow on the
+   site comes from these tokens. Do not write raw values in modules.
+   ===================================================================== */
 :root {
-  /* цвета */
-  --accent: #7c3aed; /* единственный акцентный цвет (violet-600) */
-  --accent-strong: #6d28d9; /* тёмный акцент: текст кнопок, hover (был захардкожен) */
-  --accent-soft: #f2ecfe;
-  --text: var(--ink); /* алиас из плана редизайна */
-  --body: #374151; /* текст абзацев */
-  --ink: #111827; /* основной текст */
-  --muted: #6b7280; /* вторичный текст */
-  --surface: rgba(255, 255, 255, 0.78); /* карточки */
-  --line: rgba(17, 24, 39, 0.08);
+  /* ---------- 1. COLOR ---------- */
+  /* Primary — brand violet. Main actions, links, active states. */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-active: #5b21b6;
+  --primary-soft: #f2ecfe; /* selected chip, soft tag background */
+  --primary-soft-hover: #e9dffd;
+  --on-primary: #ffffff; /* text/icons on primary */
 
-  /* типографика */
-  --fz-h1: clamp(32px, 5vw, 56px);
-  --fz-h2: clamp(24px, 3vw, 32px);
-  --fz-h3: clamp(18px, 2vw, 22px);
-  --fz-body: clamp(16px, 1.4vw, 18px);
-  --lh-body: 1.6;
+  /* Secondary — ink. Second-level actions (dark button). */
+  --secondary: #111827;
+  --secondary-hover: #1f2937;
+  --secondary-active: #374151;
+  --on-secondary: #ffffff;
 
-  /* радиусы */
-  --radius-s: 8px;
-  --radius-m: 12px;
-  --radius-l: 20px;
-  --radius-pill: 999px;
+  /* Neutrals: text */
+  --ink: #111827; /* headings, primary text */
+  --body: #374151; /* paragraphs */
+  --muted: #6b7280; /* captions, meta */
+  --text: var(--ink);
 
-  /* тени — одна на все карточки */
-  --shadow-card: 0 14px 40px rgba(17, 24, 39, 0.08);
-  --shadow-card-hover: 0 20px 48px rgba(17, 24, 39, 0.12);
+  /* Neutrals: surfaces & lines. Flat, opaque, no glass. */
+  --surface-1: #fcfcfd; /* cards, panels, nav */
+  --surface-2: #f4f3f8; /* insets, table heads, hover on ghost */
+  --surface-3: #ebe9f2; /* pressed */
+  --line: #e5e4ec; /* borders */
+  --line-strong: #d1d0db;
+  --surface: var(--surface-1); /* legacy alias */
 
-  /* отступы */
-  --space-1: 8px;
-  --space-2: 12px;
-  --space-3: 16px;
-  --space-4: 24px;
-  --space-6: 48px;
+  /* Semantic */
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --error: #b91c1c;
+  --error-soft: #fee2e2;
 
-  /* фон: мягкие пятна (radial gradients, fade at 65%) */
-  --bg-base: #f8fafc;
-  --bg-mint: #bbf7d0;
-  --bg-mint-2: #a7f3d0;
-  --bg-lavender: #ddd6fe;
-  --bg-lavender-2: #ede9fe;
-  --bg-purple: #c4b5fd;
-  --bg-pink: #fbcfe8;
-  --bg-pink-2: #fce7f3;
-  --bg-pink-3: #f9a8d4;
+  /* States */
+  --disabled-bg: #ebe9f2;
+  --disabled-text: #9ca3af;
+  --focus-ring: 0 0 0 3px rgba(124, 58, 237, 0.35);
 
-  /* типографика — 7 стилей (Inter) */
-  --fz-lead: clamp(18px, 1.6vw, 20px);
-  --fz-small: 14px;
-  --fz-eyebrow: 12px;
+  /* Legacy aliases (old modules use these names) */
+  --accent: var(--primary);
+  --accent-strong: var(--primary-hover);
+  --accent-soft: var(--primary-soft);
+  --color-accent-soft: var(--primary-soft);
+  --color-accent-text: var(--primary-hover);
+  --color-text-secondary: var(--muted);
 
-  /* 8-point grid: только эти значения */
+  /* ---------- 2. TYPOGRAPHY — one font: Roboto ---------- */
+  /* font family is set on #app-root (next/font variable lives there) */
+
+  /* Sizes = Likefon website scale (likefon-website/app/globals.css):
+     display 44 · h1 28 · h2 20 · body 16 · sm 14 · caption 12 */
+  --fz-h1: clamp(28px, 4vw, 44px); /* page title: 28 phone → 44 laptop */
+  --fz-h2: 28px; /* section title */
+  --fz-h3: 20px; /* card / block title */
+  --fz-h4: 16px; /* group label (semibold) */
+  --fz-lead: clamp(16px, 1.6vw, 20px); /* intro paragraph */
+  --fz-body: 16px; /* paragraphs */
+  --fz-small: 14px; /* meta, buttons, tags */
+  --fz-xs: 12px; /* captions, eyebrow */
+  --fz-eyebrow: var(--fz-xs);
+
+  --fw-regular: 400; /* body */
+  --fw-medium: 500; /* links, nav */
+  --fw-semibold: 600; /* buttons, h4, labels */
+  --fw-bold: 700; /* h1–h3 */
+
+  --lh-tight: 1.15; /* headings */
+  --lh-body: 1.6; /* paragraphs */
+  --ls-heading: -0.01em;
+  --ls-caps: 0.08em; /* UPPERCASE eyebrow only */
+
+  /* ---------- 3. RADIUS — by role ---------- */
+  --radius-xs: 6px; /* small tags, code, color chips */
+  --radius-s: 8px; /* inputs, small images */
+  --radius-m: 12px; /* images inside cards, table wraps */
+  --radius-l: 16px; /* cards */
+  --radius-xl: 24px; /* large sections, hero panels, modal */
+  --radius-pill: 999px; /* buttons, chips, nav */
+  --radius-round: 50%; /* avatars, bubbles */
+
+  /* ---------- 4. ELEVATION — flat by default ---------- */
+  --shadow-none: 0 0 0 0 transparent;
+  --shadow-card: 0 0 0 1px var(--line); /* hairline instead of a shadow */
+  --shadow-card-hover: 0 0 0 1px var(--line-strong);
+  --shadow-pop: 0 12px 32px rgba(17, 24, 39, 0.14); /* menu, modal only */
+
+  /* ---------- 5. SPACING — 8-point grid ---------- */
   --sp-4: 4px;
   --sp-8: 8px;
   --sp-12: 12px;
@@ -62,15 +105,35 @@
   --sp-64: 64px;
   --sp-96: 96px;
   --section-gap: 96px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-6: 48px;
 
-  /* прочее */
+  /* ---------- 6. LAYOUT ---------- */
   --container-max: 1240px;
-  --content-max: 1240px; /* макс. ширина контента на страницах-кейсах */
-  --page-px: clamp(16px, 3vw, 28px); /* боковые отступы страниц */
+  --content-max: 1240px;
+  --page-px: clamp(16px, 3vw, 28px);
   --nav-h: 64px;
-  --page-title-size: clamp(28px, 4vw, 44px);
+  --page-title-size: var(--fz-h1);
 
-  /* ===== LIQUID GLASS ===== */
+  /* ---------- 7. MOTION ---------- */
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- 8. BACKGROUND (kept: brand) ---------- */
+  --bg-base: #f8fafc;
+  --bg-mint: #bbf7d0;
+  --bg-mint-2: #a7f3d0;
+  --bg-lavender: #ddd6fe;
+  --bg-lavender-2: #ede9fe;
+  --bg-purple: #c4b5fd;
+  --bg-pink: #fbcfe8;
+  --bg-pink-2: #fce7f3;
+  --bg-pink-3: #f9a8d4;
+
+  /* ---------- 9. GLASS — ONLY for home-screen bubbles ---------- */
   --glass-bg: rgba(255, 255, 255, 0.45);
   --glass-bg-strong: rgba(255, 255, 255, 0.68);
   --glass-border: rgba(255, 255, 255, 0.75);
@@ -81,12 +144,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
     inset 0 -16px 32px rgba(124, 58, 237, 0.08);
   --glass-highlight: rgba(255, 255, 255, 0.55);
-  --glass-glow: rgba(
-    196,
-    181,
-    253,
-    0.55
-  ); /* лавандовое свечение снизу у пузырей */
+  --glass-glow: rgba(196, 181, 253, 0.55);
 }
 
 @media (max-width: 980px) {
@@ -132,6 +190,206 @@ body {
   overflow-x: hidden;
 }
 
+#app-root {
+  --font: var(--font-main), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ====== TYPE SCALE (base) ====== */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+  font-weight: var(--fw-bold);
+}
+h1 {
+  font-size: var(--fz-h1);
+}
+h2 {
+  font-size: var(--fz-h2);
+}
+h3 {
+  font-size: var(--fz-h3);
+}
+h4 {
+  font-size: var(--fz-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+}
+/* utility classes when the tag and the look differ */
+.t-h1 {
+  font-size: var(--fz-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+}
+.t-h2 {
+  font-size: var(--fz-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+}
+.t-h3 {
+  font-size: var(--fz-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+.t-h4 {
+  font-size: var(--fz-h4);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+.t-lead {
+  font-size: var(--fz-lead);
+  line-height: 1.55;
+  color: var(--body);
+}
+.t-body {
+  font-size: var(--fz-body);
+  line-height: var(--lh-body);
+  color: var(--body);
+}
+.t-small {
+  font-size: var(--fz-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.t-eyebrow {
+  font-size: var(--fz-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* ====== BUTTONS — primary / secondary / outline / ghost ======
+   All states: default · hover · active · focus-visible · disabled */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  min-height: 44px;
+  padding: 0 var(--sp-24);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--fz-small);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--disabled-bg);
+  border-color: var(--disabled-bg);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+.btn-primary:active {
+  background: var(--primary-active);
+}
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+.btn-secondary:hover {
+  background: var(--secondary-hover);
+  color: var(--on-secondary);
+}
+.btn-secondary:active {
+  background: var(--secondary-active);
+}
+.btn-outline {
+  background: var(--surface-1);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.btn-outline:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.btn-outline:active {
+  background: var(--surface-3);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+}
+.btn-ghost:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+.btn-ghost:active {
+  background: var(--primary-soft-hover);
+}
+
+/* ====== SURFACES (replace the old glass classes) ====== */
+.surface {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+a.surface {
+  transition: border-color var(--dur) var(--ease);
+}
+a.surface:hover {
+  border-color: var(--line-strong);
+}
+
+/* pill = chip / tag / small button with a rounded shape */
+.pill {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+a.pill,
+button.pill,
+summary.pill {
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+a.pill:hover,
+button.pill:hover,
+summary.pill:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+a.pill:active,
+button.pill:active {
+  background: var(--surface-3);
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -160,8 +418,8 @@ a {
   margin-inline: auto;
 }
 .pageTitle {
-  font-size: var(--page-title-size);
-  font-weight: 700;
+  font-size: var(--fz-h1);
+  font-weight: var(--fw-bold);
   line-height: 1.15;
   letter-spacing: -0.01em;
   text-align: center;
@@ -180,7 +438,7 @@ a {
 
 /* доступность */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
   border-radius: var(--radius-s);
 }
@@ -200,9 +458,9 @@ a {
   height: auto;
   padding: 8px 16px;
   z-index: 10000;
-  background: #fff;
+  background: var(--surface-1);
   color: var(--ink);
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-card);
 }
 
@@ -212,6 +470,9 @@ html {
 
 /* футер */
 .siteFooter {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
   width: min(var(--container-max), calc(100% - 32px));
   margin: 0 auto var(--sp-32);
   padding: var(--sp-24) var(--sp-32);
@@ -269,10 +530,35 @@ html {
   }
 }
 
-/* ====== ТЁМНАЯ ТЕМА ====== */
+/* ====== DARK THEME ====== */
 [data-theme="dark"] {
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-active: #ddd6fe;
+  --primary-soft: rgba(167, 139, 250, 0.16);
+  --primary-soft-hover: rgba(167, 139, 250, 0.24);
+  --on-primary: #111827;
+
+  --secondary: #f3f4f6;
+  --secondary-hover: #e5e7eb;
+  --secondary-active: #d1d5db;
+  --on-secondary: #111827;
+
   --ink: #f3f4f6;
   --body: #d1d5db;
+  --muted: #9ca3af;
+
+  --surface-1: #161b26;
+  --surface-2: #1f2533;
+  --surface-3: #2a3142;
+  --line: #2a3142;
+  --line-strong: #3b4357;
+
+  --disabled-bg: #2a3142;
+  --disabled-text: #6b7280;
+  --focus-ring: 0 0 0 3px rgba(167, 139, 250, 0.45);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+
   --glass-bg: rgba(17, 24, 39, 0.45);
   --glass-bg-strong: rgba(17, 24, 39, 0.68);
   --glass-border: rgba(255, 255, 255, 0.14);
@@ -282,12 +568,6 @@ html {
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 -16px 32px rgba(124, 58, 237, 0.12);
   --glass-highlight: rgba(255, 255, 255, 0.08);
-  --muted: #9ca3af;
-  --surface: rgba(17, 24, 39, 0.72);
-  --line: rgba(255, 255, 255, 0.1);
-  --accent-soft: rgba(79, 70, 229, 0.18);
-  --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.35);
-  --shadow-card-hover: 0 20px 48px rgba(0, 0, 0, 0.45);
 }
 [data-theme="dark"] body {
   background-color: #0f172a;
@@ -314,21 +594,14 @@ html {
     );
 }
 [data-theme="dark"] .skipLink:focus {
-  background: #1f2937;
-  color: #f3f4f6;
+  background: var(--surface-1);
+  color: var(--ink);
 }
 
 /* =====================================================================
-   LIQUID GLASS — 4 общих класса. Используем их везде, не пишем стекло
-   заново в каждом модуле.
-   .glass        — карточки, панели, snapshot
-   .glass-strong — блоки с текстом (секции кейсов, формы) → контраст AA
-   .glass-pill   — теги, кнопки, eyebrow
-   .glass-bubble — круглые элементы (блик + свечение, без ободка)
+   GLASS BUBBLE — the ONLY glass element left on the site.
+   Used for the home-screen bubbles and the photo bubble.
    ===================================================================== */
-.glass,
-.glass-strong,
-.glass-pill,
 .glass-bubble {
   position: relative;
   isolation: isolate;
@@ -336,26 +609,12 @@ html {
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
   backdrop-filter: blur(var(--glass-blur)) saturate(170%);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow), var(--glass-inner);
-  border-radius: var(--radius-l);
-}
-.glass-strong {
-  background: var(--glass-bg-strong);
-}
-.glass-pill {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-round);
   box-shadow:
+    var(--glass-shadow),
     var(--glass-inner),
-    0 4px 14px rgba(76, 29, 149, 0.08);
+    inset 0 -18px 28px -10px var(--glass-glow);
 }
-.glass-bubble {
-  border-radius: 50%;
-}
-
-/* мягкий блик сверху (верхние 45%) */
-.glass::before,
-.glass-strong::before,
-.glass-pill::before,
 .glass-bubble::before {
   content: "";
   position: absolute;
@@ -366,15 +625,6 @@ html {
   border-bottom-right-radius: 0;
   background: linear-gradient(180deg, var(--glass-highlight), transparent);
   pointer-events: none;
-}
-
-/* .glass-bubble: белый блик + мягкое лавандовое свечение снизу.
-   Радужного ободка больше нет нигде. */
-.glass-bubble {
-  box-shadow:
-    var(--glass-shadow),
-    var(--glass-inner),
-    inset 0 -18px 28px -10px var(--glass-glow);
 }
 .glass-bubble::after {
   content: "";
@@ -393,50 +643,20 @@ html {
   transform: rotate(-24deg);
   pointer-events: none;
 }
-
-/* интерактивные стеклянные элементы */
-a.glass,
-a.glass-strong,
-a.glass-pill,
-button.glass-pill {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    background 0.25s ease;
-}
-a.glass:hover,
-a.glass-strong:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 24px 60px rgba(76, 29, 149, 0.16),
-    var(--glass-inner);
-}
-
-/* Фолбэк 1: браузер без backdrop-filter → сегодняшний вид (--surface) */
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
-  .glass,
-  .glass-strong,
-  .glass-pill,
   .glass-bubble {
-    background: var(--surface);
+    background: var(--glass-bg-strong);
   }
 }
-
-/* Фолбэк 2: пользователь просит меньше прозрачности */
 @media (prefers-reduced-transparency: reduce) {
-  .glass,
-  .glass-strong,
-  .glass-pill,
   .glass-bubble {
     background: var(--glass-bg-strong);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
-
-/* На телефонах блюр дороже — делаем его слабее */
 @media (max-width: 640px) {
   :root {
     --glass-blur: 12px;
@@ -449,7 +669,7 @@ a.glass-strong:hover {
   color: #78350f;
   border-radius: 4px;
   padding: 0 4px;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 [data-theme="dark"] .placeholder {
   background: rgba(253, 230, 138, 0.2);

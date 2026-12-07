@@ -431,7 +431,7 @@ export default function Figma2() {
         <H3>Palette &amp; Tone</H3>
         <P>{paletteTone.text}</P>
         <Swatches colors={paletteTone.colors} />
-        <div className={`glass ${styles.gradientSwatch}`}>
+        <div className={`surface ${styles.gradientSwatch}`}>
           <span style={{ background: giftGradient }} aria-hidden="true" />
           <p>
             <strong>Lavender → peach gradient</strong>

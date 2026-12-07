@@ -5,23 +5,22 @@
   padding-right: calc(var(--page-px) + env(safe-area-inset-right));
 }
 
-
 .hero {
   max-width: var(--content-max);
   margin: 0 auto 48px;
-  background: #fff;
-  border-radius: 28px;
+  background: var(--surface-1);
+  border-radius: var(--radius-xl);
   padding: clamp(24px, 4vw, 40px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .kicker {
-  font-size: 14px;
+  font-size: var(--fz-small);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: #7b7b7b;
+  color: var(--muted);
   margin-bottom: 16px;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .heroGrid {
@@ -32,9 +31,9 @@
 }
 
 .title {
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: var(--fz-h2);
   margin: 0 0 16px;
-  font-weight: 800;
+  font-weight: var(--fw-bold);
 }
 
 .badge {
@@ -44,12 +43,12 @@
   background: #eaf1ff;
   color: #245ad6;
   padding: 8px 16px;
-  border-radius: 14px;
-  font-weight: 600;
+  border-radius: var(--radius-m);
+  font-weight: var(--fw-semibold);
 }
 
 .subtitle {
-  font-size: clamp(20px, 2.6vw, 30px);
+  font-size: var(--fz-h2);
   margin: 0 0 16px;
 }
 
@@ -75,18 +74,18 @@
 }
 
 .card {
-  background: #fff;
-  border-radius: 24px;
+  background: var(--surface-1);
+  border-radius: var(--radius-xl);
   display: grid;
   grid-template-columns: minmax(200px, 320px) minmax(0, 1fr);
   gap: 24px;
   padding: clamp(16px, 3vw, 32px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .cardMedia {
   position: relative;
-  border-radius: 18px;
+  border-radius: var(--radius-l);
   overflow: hidden;
   min-height: 220px;
   background: #eef1f9;
@@ -102,23 +101,23 @@
 }
 
 .cardLabel {
-  font-size: 13px;
+  font-size: var(--fz-small);
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: #7c7c7c;
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .cardTitle {
   margin: 0;
-  font-size: clamp(20px, 3vw, 28px);
-  font-weight: 800;
+  font-size: var(--fz-h3);
+  font-weight: var(--fw-bold);
 }
 
 .cardText {
   margin: 0;
-  color: #2f2f2f;
+  color: var(--ink);
   line-height: 1.6;
 }
 
@@ -137,8 +136,8 @@
   background: #eaf1ff;
   color: #1d4ccf;
   padding: 16px 24px;
-  border-radius: 16px;
-  font-weight: 600;
+  border-radius: var(--radius-l);
+  font-weight: var(--fw-semibold);
   text-decoration: none;
   width: max-content;
 }
@@ -158,10 +157,10 @@
     padding-inline: 16px;
   }
   .hero {
-    border-radius: 20px;
+    border-radius: var(--radius-l);
   }
   .card {
-    border-radius: 18px;
+    border-radius: var(--radius-l);
   }
 }
 .pageHeader {
@@ -169,11 +168,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  
 }
 
 .pageTitle {
-  font-size: 48px;
-  font-weight: 600;
+  font-size: var(--fz-h1);
+  font-weight: var(--fw-semibold);
   text-align: center;
 }

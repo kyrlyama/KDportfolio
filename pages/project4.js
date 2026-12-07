@@ -275,12 +275,9 @@ export default function Project4() {
       <CasePlan
         sections={sections}
         after={
-          <aside className={`glass ${styles.alsoFor}`}>
+          <aside className={`surface ${styles.alsoFor}`}>
             <p>Also for Likefon: brand refresh, UX case study and website.</p>
-            <Link
-              href="/projects/likefon"
-              className={`glass-pill ${styles.btn}`}
-            >
+            <Link href="/projects/likefon" className={`pill ${styles.btn}`}>
               See the Likefon project →
             </Link>
           </aside>

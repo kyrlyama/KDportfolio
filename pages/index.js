@@ -143,13 +143,10 @@ export default function Home() {
           </p>
 
           <div className={styles.ctaRow}>
-            <Link href="/projects" className={`glass-pill ${styles.ctaBtn}`}>
+            <Link href="/projects" className="btn btn-outline">
               View projects ↓
             </Link>
-            <Link
-              href="/contacts"
-              className={`glass-pill ${styles.ctaBtn} ${styles.ctaPrimary}`}
-            >
+            <Link href="/contacts" className="btn btn-primary">
               Contact me →
             </Link>
           </div>
@@ -191,7 +188,7 @@ export default function Home() {
             <Link
               key={project.href}
               href={project.href}
-              className={`glass ${styles.card}`}
+              className={`surface ${styles.card}`}
             >
               <div className={styles.cardMedia}>
                 <Image

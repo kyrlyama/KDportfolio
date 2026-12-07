@@ -1,5 +1,5 @@
 // pages/_app.tsx
-import { Inter } from "next/font/google";
+import { Roboto } from "next/font/google";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -21,10 +21,12 @@ type AppPropsWithOptions = AppProps & {
   Component: NextPageWithOptions;
 };
 
-const inter = Inter({
+// One font for the whole site (see DESIGN-SYSTEM.md): Roboto.
+// Variable font, so all weights 400–700 come from one file.
+const roboto = Roboto({
   subsets: ["latin", "cyrillic"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-main",
 });
 
 const SITE_URL = "https://kdportfolio-ecru.vercel.app";
@@ -193,7 +195,7 @@ function getMeta(pathname: string) {
 
 function Footer() {
   return (
-    <footer className="siteFooter glass">
+    <footer className="siteFooter">
       <div>
         <strong>Kristina Dunajeva</strong>
         <span className="siteFooterRole">
@@ -263,7 +265,7 @@ export default function MyApp({ Component, pageProps }: AppPropsWithOptions) {
         />
       )}
 
-      <div id="app-root" className={inter.className}>
+      <div id="app-root" className={`${roboto.className} ${roboto.variable}`}>
         <a href="#main" className="skipLink">
           Skip to content
         </a>

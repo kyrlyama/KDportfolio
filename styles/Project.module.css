@@ -4,7 +4,7 @@
   padding: calc(var(--nav-h) + 56px + env(safe-area-inset-top)) var(--page-px)
     calc(72px + env(safe-area-inset-bottom));
   position: relative;
-  color: #111;
+  color: var(--ink);
 }
 .container {
   max-width: var(--content-max);
@@ -34,9 +34,9 @@
   display: flex;
   gap: 32px;
   align-items: center;
-  background: #fff;
-  border-radius: 24px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+  background: var(--surface-1);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
   padding: 24px 32px;
   container-type: inline-size;
   content-visibility: auto;
@@ -53,27 +53,27 @@
 
 /* ===== Типографика ===== */
 .title {
-  font-size: clamp(22px, 2.2vw, 30px);
-  font-weight: 800;
+  font-size: var(--fz-h2);
+  font-weight: var(--fw-bold);
   margin: 0 0 8px;
-  color: #111;
+  color: var(--ink);
 }
 .p {
   margin: 0 0 16px;
-  color: #333;
+  color: var(--body);
   line-height: 1.7;
 }
 .h2 {
-  font-size: 20px;
-  font-weight: 800;
+  font-size: var(--fz-h4);
+  font-weight: var(--fw-bold);
   margin: 16px 0 8px;
-  color: #111;
+  color: var(--ink);
 }
 .list {
   margin: 0 0 8px;
   padding-left: 16px;
   line-height: 1.8;
-  color: #333;
+  color: var(--body);
 }
 
 /* ===== Кнопки ===== */
@@ -87,13 +87,13 @@
   max-width: max-content;
   align-self: flex-start;
   padding: 16px 24px;
-  background: #f2ecfe;
+  background: var(--primary-soft);
   color: var(--accent-strong);
-  font-weight: 800;
-  border-radius: 18px;
+  font-weight: var(--fw-bold);
+  border-radius: var(--radius-l);
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 18px 40px rgba(109, 40, 217, 0.16);
+  box-shadow: var(--shadow-card);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease,
@@ -101,9 +101,9 @@
 }
 .btn:hover,
 .repoBtn:hover {
-  transform: translateY(-1px);
+  transform: none;
   background: #e3eeff;
-  box-shadow: 0 22px 48px rgba(109, 40, 217, 0.2);
+  box-shadow: var(--shadow-card-hover);
 }
 .btn:focus-visible,
 .repoBtn:focus-visible {
@@ -123,7 +123,7 @@
   .btn,
   .repoBtn {
     padding: 16px 16px;
-    border-radius: 16px;
+    border-radius: var(--radius-l);
     white-space: normal;
     text-align: center;
   }
@@ -134,7 +134,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  border-radius: 20px;
+  border-radius: var(--radius-l);
 }
 .cardsGrid .media,
 .cardsGrid .text {
@@ -144,10 +144,10 @@
 .cardsGrid .frame {
   aspect-ratio: 16 / 9;
   width: 100%;
-  border-radius: 14px;
+  border-radius: var(--radius-m);
   overflow: hidden;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-  background: #fff;
+  box-shadow: var(--shadow-card);
+  background: var(--surface-1);
   max-height: none;
 }
 .cardsGrid .text .p {
@@ -170,16 +170,16 @@
   max-width: 920px;
   margin-inline: auto;
   padding: 24px 24px;
-  border-radius: 20px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
 }
 
 /* ===== Локальный слайдер ===== */
 .slider {
-  background: #fff;
-  border-radius: 16px;
+  background: var(--surface-1);
+  border-radius: var(--radius-l);
   padding: 16px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-card);
   position: relative;
   width: 100%;
   max-width: 1000px;
@@ -191,7 +191,7 @@
 .image {
   width: 100%;
   height: auto;
-  border-radius: 12px;
+  border-radius: var(--radius-m);
   display: block;
   object-fit: contain;
 }
@@ -201,8 +201,8 @@
   transform: translateY(-50%);
   background: rgba(0, 0, 0, 0.52);
   border: none;
-  color: #fff;
-  font-size: 28px;
+  color: var(--on-primary);
+  font-size: var(--fz-h3);
   cursor: pointer;
   border-radius: 50%;
   width: 40px;
@@ -225,7 +225,7 @@
   .arrow {
     width: 36px;
     height: 36px;
-    font-size: 22px;
+    font-size: var(--fz-h3);
   }
   .slider {
     padding: 16px;
@@ -235,7 +235,7 @@
   .arrow {
     width: 32px;
     height: 32px;
-    font-size: 20px;
+    font-size: var(--fz-h4);
   }
 }
 
@@ -273,9 +273,9 @@
     max-width: 480px; /* было 420px */
     margin-inline: auto;
     padding: 16px 16px !important; /* было 12px 14px */
-    border-radius: 14px !important;
-    background: #fff;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-m) !important;
+    background: var(--surface-1);
+    box-shadow: var(--shadow-card);
     display: block;
     overflow: visible;
   }
@@ -289,9 +289,9 @@
     width: 100% !important;
     aspect-ratio: 16 / 10 !important;
     max-height: 140px !important; /* было 112px */
-    border-radius: 12px !important;
-    background: #fff;
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-m) !important;
+    background: var(--surface-1);
+    box-shadow: var(--shadow-card);
     display: grid;
     place-items: center;
     overflow: hidden; /* только для скругления */
@@ -306,12 +306,12 @@
 
   /* кнопки/текст — на полшага крупнее */
   .websitesPage .title {
-    font-size: clamp(17px, 4.6vw, 20px) !important; /* +чуть-чуть */
+    font-size: var(--fz-lead) !important; /* +чуть-чуть */
     margin: 8px 0 8px !important;
     text-align: left !important;
   }
   .websitesPage .p {
-    font-size: clamp(13px, 3.8vw, 15px) !important; /* +чуть-чуть */
+    font-size: var(--fz-body) !important; /* +чуть-чуть */
     line-height: 1.55 !important;
     margin: 0 0 8px !important;
     text-align: left !important;
@@ -319,8 +319,8 @@
   .websitesPage .btn {
     width: 100% !important;
     padding: 8px 16px !important; /* +чуть-чуть */
-    border-radius: 12px !important;
-    font-size: clamp(13.5px, 3.8vw, 15.5px) !important;
+    border-radius: var(--radius-m) !important;
+    font-size: var(--fz-small) !important;
     white-space: normal !important;
     text-align: center !important;
   }
@@ -343,8 +343,8 @@
 
 .secondaryBtn {
   padding: 16px 24px;
-  border-radius: 14px;
-  font-weight: 500;
+  border-radius: var(--radius-m);
+  font-weight: var(--fw-medium);
   background: #e4ebf7;
   color: #1c2d55;
   transition: 0.3s ease;
@@ -356,15 +356,15 @@
 }
 .btn,
 .repoBtn {
-  background: #f2ecfe;
+  background: var(--primary-soft);
   color: var(--accent-strong);
-  border-radius: 18px;
-  font-weight: 800;
-  box-shadow: 0 18px 40px rgba(109, 40, 217, 0.16);
+  border-radius: var(--radius-l);
+  font-weight: var(--fw-bold);
+  box-shadow: var(--shadow-card);
 }
 .secondaryBtn {
   background: #e4ebf7;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 /* Cross-site responsive tightening for tablets and phones */
@@ -380,7 +380,7 @@
   .card {
     gap: clamp(16px, 3vw, 24px);
     padding: clamp(16px, 3vw, 24px);
-    border-radius: 20px;
+    border-radius: var(--radius-l);
   }
 }
 
@@ -398,17 +398,17 @@
   }
 
   .title {
-    font-size: clamp(22px, 7vw, 30px);
+    font-size: var(--fz-h2);
     line-height: 1.12;
   }
 
   .h2 {
-    font-size: clamp(18px, 5vw, 22px);
+    font-size: var(--fz-h3);
   }
 
   .p,
   .list {
-    font-size: 15px;
+    font-size: var(--fz-small);
     line-height: 1.6;
   }
 
@@ -433,7 +433,7 @@
   .cardsGrid .card,
   .card.column {
     padding: 16px;
-    border-radius: 16px;
+    border-radius: var(--radius-l);
   }
 }
 
@@ -449,16 +449,10 @@
   align-items: center;
   margin: clamp(24px, 4vw, 56px) 0 32px;
   padding: clamp(24px, 4vw, 48px);
-  border-radius: 30px;
-  background:
-    radial-gradient(
-      circle at 88% 14%,
-      rgba(109, 40, 217, 0.12),
-      transparent 34%
-    ),
-    linear-gradient(145deg, #ffffff, #f8fbff);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
   border: 1px solid rgba(109, 40, 217, 0.08);
-  box-shadow: 0 22px 60px rgba(17, 24, 39, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .projectHeroText {
@@ -471,37 +465,37 @@
   width: max-content;
   margin: 0;
   padding: 8px 16px;
-  border-radius: 999px;
-  background: #f2ecfe;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
   color: var(--accent-strong);
-  font-size: 12px;
-  font-weight: 900;
+  font-size: var(--fz-xs);
+  font-weight: var(--fw-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .projectHeroTitle {
   margin: 0;
-  color: #111827;
-  font-size: clamp(34px, 4.4vw, 58px);
+  color: var(--ink);
+  font-size: var(--fz-h1);
   line-height: 1.04;
-  letter-spacing: -0.045em;
-  font-weight: 900;
+  letter-spacing: var(--ls-heading);
+  font-weight: var(--fw-bold);
 }
 
 .projectHeroLead {
   margin: 0;
-  color: #374151;
-  font-size: clamp(16px, 1.35vw, 19px);
+  color: var(--body);
+  font-size: var(--fz-lead);
   line-height: 1.7;
 }
 
 .projectHeroMedia {
   overflow: hidden;
-  border-radius: 24px;
-  background: #ffffff;
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
   border: 1px solid rgba(17, 24, 39, 0.08);
-  box-shadow: 0 18px 50px rgba(17, 24, 39, 0.12);
+  box-shadow: var(--shadow-card);
 }
 
 .projectHeroImage {
@@ -514,10 +508,10 @@
 .projectSection {
   margin-top: 24px;
   padding: clamp(24px, 3vw, 32px);
-  border-radius: 26px;
-  background: #ffffff;
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
   border: 1px solid rgba(17, 24, 39, 0.06);
-  box-shadow: 0 14px 38px rgba(17, 24, 39, 0.07);
+  box-shadow: var(--shadow-card);
 }
 
 .projectSectionHeader {
@@ -530,17 +524,17 @@
 
 .projectSectionTitle {
   margin: 0 0 16px;
-  color: #111827;
-  font-size: clamp(24px, 2.4vw, 34px);
+  color: var(--ink);
+  font-size: var(--fz-h2);
   line-height: 1.15;
-  font-weight: 900;
-  letter-spacing: -0.025em;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-heading);
 }
 
 .projectText {
   margin: 0;
-  color: #374151;
-  font-size: 16px;
+  color: var(--body);
+  font-size: var(--fz-body);
   line-height: 1.7;
 }
 
@@ -561,10 +555,10 @@
 
 .projectSnapshotCard,
 .projectFeatureCard {
-  border-radius: 18px;
+  border-radius: var(--radius-l);
   border: 1px solid rgba(109, 40, 217, 0.1);
-  background: linear-gradient(180deg, #ffffff, #f8fbff);
-  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.05);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-card);
 }
 
 .projectSnapshotCard {
@@ -574,16 +568,16 @@
 .projectSnapshotCard span {
   display: block;
   margin-bottom: 8px;
-  color: #667085;
-  font-size: 12px;
-  font-weight: 900;
+  color: var(--muted);
+  font-size: var(--fz-xs);
+  font-weight: var(--fw-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .projectSnapshotCard strong {
   display: block;
-  color: #111827;
+  color: var(--ink);
   line-height: 1.35;
 }
 
@@ -594,13 +588,13 @@
 .projectFeatureCard h3 {
   margin: 0 0 8px;
   color: var(--accent-strong);
-  font-size: 17px;
-  font-weight: 900;
+  font-size: var(--fz-body);
+  font-weight: var(--fw-bold);
 }
 
 .projectFeatureCard p {
   margin: 0;
-  color: #374151;
+  color: var(--body);
   line-height: 1.6;
 }
 
@@ -609,28 +603,28 @@
   gap: 8px;
   margin: 16px 0 0;
   padding-left: 24px;
-  color: #374151;
-  font-size: 16px;
+  color: var(--body);
+  font-size: var(--fz-body);
   line-height: 1.65;
 }
 
 .projectCounter {
   flex: 0 0 auto;
   padding: 8px 16px;
-  border-radius: 999px;
-  background: #f2ecfe;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
   color: var(--accent-strong);
-  font-size: 13px;
-  font-weight: 900;
+  font-size: var(--fz-small);
+  font-weight: var(--fw-bold);
 }
 
 .projectSlider {
   position: relative;
   overflow: hidden;
-  border-radius: 22px;
-  background: #f8fbff;
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
   border: 1px solid rgba(17, 24, 39, 0.08);
-  box-shadow: 0 14px 36px rgba(17, 24, 39, 0.08);
+  box-shadow: var(--shadow-card);
 }
 
 .projectSliderImage {
@@ -651,10 +645,10 @@
   overflow: hidden;
   padding: 0;
   border: 2px solid transparent;
-  border-radius: 14px;
-  background: #ffffff;
+  border-radius: var(--radius-m);
+  background: var(--surface-1);
   cursor: pointer;
-  box-shadow: 0 8px 18px rgba(17, 24, 39, 0.06);
+  box-shadow: var(--shadow-card);
 }
 
 .projectThumb img {
@@ -686,7 +680,7 @@
 @media (max-width: 760px) {
   .projectHero,
   .projectSection {
-    border-radius: 20px;
+    border-radius: var(--radius-l);
     padding: 16px;
   }
 
@@ -701,7 +695,7 @@
   }
 
   .projectHeroTitle {
-    font-size: clamp(30px, 9vw, 42px);
+    font-size: var(--fz-h2);
   }
 }
 
@@ -735,7 +729,7 @@
     width: 100% !important;
     margin: 16px 0 16px !important;
     padding: 16px !important;
-    border-radius: 20px !important;
+    border-radius: var(--radius-l) !important;
     min-height: unset !important;
   }
 
@@ -746,27 +740,27 @@
   }
 
   .projectEyebrow {
-    font-size: 11px !important;
+    font-size: var(--fz-xs) !important;
     padding: 8px 8px !important;
     max-width: 100% !important;
     white-space: normal !important;
   }
 
   .projectHeroTitle {
-    font-size: clamp(28px, 9vw, 42px) !important;
+    font-size: var(--fz-h2) !important;
     line-height: 1.08 !important;
-    letter-spacing: -0.035em !important;
+    letter-spacing: var(--ls-heading) !important;
   }
 
   .projectHeroLead {
-    font-size: 15px !important;
+    font-size: var(--fz-lead) !important;
     line-height: 1.6 !important;
   }
 
   .projectHeroMedia {
     width: 100% !important;
     max-width: 100% !important;
-    border-radius: 16px !important;
+    border-radius: var(--radius-l) !important;
   }
 
   .projectHeroImage {
@@ -781,7 +775,7 @@
     max-width: 100% !important;
     margin-top: 16px !important;
     padding: 16px !important;
-    border-radius: 20px !important;
+    border-radius: var(--radius-l) !important;
     overflow: hidden !important;
   }
 
@@ -792,7 +786,7 @@
   }
 
   .projectSectionTitle {
-    font-size: clamp(22px, 7vw, 30px) !important;
+    font-size: var(--fz-h2) !important;
     line-height: 1.15 !important;
     margin-bottom: 8px !important;
   }
@@ -801,7 +795,7 @@
   .projectFeatureCard p,
   .projectList,
   .projectSnapshotCard strong {
-    font-size: 14.5px !important;
+    font-size: var(--fz-small) !important;
     line-height: 1.58 !important;
   }
 
@@ -819,11 +813,11 @@
     width: 100% !important;
     max-width: 100% !important;
     padding: 16px !important;
-    border-radius: 16px !important;
+    border-radius: var(--radius-l) !important;
   }
 
   .projectFeatureCard h3 {
-    font-size: 17px !important;
+    font-size: var(--fz-body) !important;
     line-height: 1.25 !important;
   }
 
@@ -834,14 +828,14 @@
 
   .projectCounter {
     width: max-content !important;
-    font-size: 12px !important;
+    font-size: var(--fz-xs) !important;
     padding: 8px 8px !important;
   }
 
   .projectSlider {
     width: 100% !important;
     max-width: 100% !important;
-    border-radius: 16px !important;
+    border-radius: var(--radius-l) !important;
   }
 
   .projectSliderImage {
@@ -852,7 +846,7 @@
   }
 
   .projectThumb {
-    border-radius: 12px !important;
+    border-radius: var(--radius-m) !important;
   }
 
   .projectThumb img {
@@ -878,13 +872,13 @@
     text-align: center !important;
     white-space: normal !important;
     padding: 16px 16px !important;
-    border-radius: 16px !important;
+    border-radius: var(--radius-l) !important;
   }
 
   .arrow {
     width: 36px !important;
     height: 36px !important;
-    font-size: 22px !important;
+    font-size: var(--fz-h3) !important;
   }
 
   .left {
@@ -904,7 +898,7 @@
   .projectHero,
   .projectSection {
     padding: 16px !important;
-    border-radius: 18px !important;
+    border-radius: var(--radius-l) !important;
   }
 
   .projectHeroImage,
@@ -913,18 +907,18 @@
   }
 
   .projectHeroTitle {
-    font-size: clamp(26px, 10vw, 36px) !important;
+    font-size: var(--fz-h2) !important;
   }
 
   .projectSectionTitle {
-    font-size: clamp(21px, 8vw, 28px) !important;
+    font-size: var(--fz-h3) !important;
   }
 
   .projectText,
   .projectFeatureCard p,
   .projectList,
   .projectSnapshotCard strong {
-    font-size: 14px !important;
+    font-size: var(--fz-small) !important;
   }
 }
 
@@ -945,7 +939,7 @@
 .resultCard strong {
   display: block;
   color: var(--color-accent-text);
-  font-size: clamp(28px, 4vw, 42px);
+  font-size: var(--fz-h2);
   line-height: 1;
 }
 
@@ -953,7 +947,7 @@
   display: block;
   margin-top: 8px;
   color: var(--color-text-secondary);
-  font-size: 13px;
+  font-size: var(--fz-small);
   line-height: 1.4;
 }
 
@@ -964,7 +958,7 @@
 }
 
 .resultValue {
-  font-size: clamp(28px, 4vw, 40px);
+  font-size: var(--fz-h2);
   line-height: 1.1;
   color: var(--accent, #7c3aed);
 }

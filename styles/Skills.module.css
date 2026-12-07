@@ -21,7 +21,7 @@
   gap: 8px;
   min-height: 60px;
   padding: 16px 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-l);
   background: var(--surface);
 }
 
@@ -35,7 +35,7 @@
   height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-s);
 }
 .iconBox img {
   width: 22px;
@@ -44,7 +44,7 @@
 
 .smallText {
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fz-body);
   line-height: 1.4;
   overflow-wrap: break-word;
 }
@@ -78,24 +78,24 @@
 .softCard {
   display: block;
   padding: 16px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-m);
 }
 
 .softText {
   color: var(--ink);
-  font-size: 15.5px;
+  font-size: var(--fz-body);
   line-height: 1.45;
   overflow-wrap: break-word;
 }
 
 .lineCard {
   padding: 16px 16px;
-  font-size: 15.5px;
+  font-size: var(--fz-small);
   line-height: 1.55;
 }
 
 .lead {
-  font-weight: 900;
+  font-weight: var(--fw-bold);
 }
 
 .lineText {
@@ -118,27 +118,21 @@
 .hero {
   margin-bottom: 24px;
   padding: clamp(32px, 4vw, 56px);
-  border-radius: 30px;
-  background:
-    radial-gradient(
-      circle at 88% 12%,
-      rgba(109, 40, 217, 0.12),
-      transparent 34%
-    ),
-    linear-gradient(145deg, #ffffff, #f8fbff);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
   border: 1px solid rgba(109, 40, 217, 0.08);
-  box-shadow: 0 22px 60px rgba(17, 24, 39, 0.1);
+  box-shadow: var(--shadow-card);
 }
 
 .eyebrow {
   width: max-content;
   margin: 0 0 16px;
   padding: 8px 16px;
-  border-radius: 999px;
-  background: #f2ecfe;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
   color: var(--accent-strong);
-  font-size: 12px;
-  font-weight: 900;
+  font-size: var(--fz-xs);
+  font-weight: var(--fw-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -147,17 +141,17 @@
   max-width: 900px;
   margin: 0;
   color: var(--ink);
-  font-size: clamp(34px, 4.4vw, 58px);
+  font-size: var(--fz-h1);
   line-height: 1.04;
-  letter-spacing: -0.045em;
-  font-weight: 900;
+  letter-spacing: var(--ls-heading);
+  font-weight: var(--fw-bold);
 }
 
 .heroLead {
   max-width: 820px;
   margin: 16px 0 0;
   color: var(--muted);
-  font-size: clamp(16px, 1.35vw, 19px);
+  font-size: var(--fz-lead);
   line-height: 1.7;
 }
 
@@ -174,19 +168,19 @@
 .lineCard {
   background: var(--surface) !important;
   border: 1px solid rgba(17, 24, 39, 0.06);
-  box-shadow: 0 14px 38px rgba(17, 24, 39, 0.07);
+  box-shadow: var(--shadow-card);
 }
 
 .coreCard {
   padding: 24px;
-  border-radius: 24px;
+  border-radius: var(--radius-xl);
 }
 
 .coreCard h2 {
   margin: 0 0 8px;
   color: var(--accent-strong);
-  font-size: 20px;
-  font-weight: 900;
+  font-size: var(--fz-h4);
+  font-weight: var(--fw-bold);
 }
 
 .coreCard p {
@@ -204,11 +198,11 @@
 
 .tagRow span {
   padding: 8px 8px;
-  border-radius: 999px;
-  background: #f2ecfe;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
   color: var(--accent-strong);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--fz-xs);
+  font-weight: var(--fw-bold);
 }
 
 .row {
@@ -223,7 +217,7 @@
 }
 
 .bigCard {
-  border-radius: 26px !important;
+  border-radius: var(--radius-xl) !important;
   padding: 24px !important;
 }
 
@@ -237,22 +231,22 @@
 
 .cardHeader span {
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
+  font-size: var(--fz-small);
+  font-weight: var(--fw-bold);
 }
 
 .title {
   margin: 0 !important;
   color: var(--ink) !important;
-  font-size: 22px !important;
+  font-size: var(--fz-h3) !important;
   line-height: 1.15;
-  font-weight: 900 !important;
+  font-weight: var(--fw-bold) !important;
 }
 
 .smallCard,
 .softCard {
   border: 1px solid rgba(109, 40, 217, 0.08);
-  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.05) !important;
+  box-shadow: var(--shadow-card) !important;
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
@@ -262,26 +256,26 @@
 .softCard:hover,
 .techCard:hover,
 .lineCard:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.08) !important;
+  transform: none;
+  box-shadow: var(--shadow-card-hover) !important;
 }
 
 .iconBox {
-  background: #f2ecfe !important;
+  background: var(--primary-soft) !important;
 }
 
 .langName {
-  font-weight: 900;
+  font-weight: var(--fw-bold);
   color: var(--ink);
 }
 
 .langLevel {
   color: var(--accent-strong);
-  font-weight: 900;
+  font-weight: var(--fw-bold);
 }
 
 .softCard {
-  background: linear-gradient(180deg, #ffffff, #f8fbff) !important;
+  background: var(--surface-1) !important;
 }
 
 .techGrid {
@@ -292,14 +286,14 @@
 
 .techCard {
   padding: 16px;
-  border-radius: 18px;
+  border-radius: var(--radius-l);
 }
 
 .techCard h3 {
   margin: 0 0 8px;
   color: var(--accent-strong);
-  font-size: 17px;
-  font-weight: 900;
+  font-size: var(--fz-body);
+  font-weight: var(--fw-bold);
 }
 
 .techCard p {
@@ -314,7 +308,7 @@
 }
 
 .lineCard {
-  border-radius: 16px !important;
+  border-radius: var(--radius-l) !important;
 }
 
 .lead {
@@ -347,16 +341,16 @@
   .hero,
   .bigCard,
   .coreCard {
-    border-radius: 20px !important;
+    border-radius: var(--radius-l) !important;
     padding: 16px !important;
   }
 
   .heroTitle {
-    font-size: clamp(30px, 9vw, 42px);
+    font-size: var(--fz-h2);
   }
 
   .heroLead {
-    font-size: 15px;
+    font-size: var(--fz-lead);
     line-height: 1.6;
   }
 
@@ -424,13 +418,7 @@
 
 /* ===== Тёмная тема: градиентные "белые" карточки ===== */
 :global([data-theme="dark"]) .hero {
-  background:
-    radial-gradient(
-      circle at 88% 12%,
-      rgba(109, 40, 217, 0.18),
-      transparent 34%
-    ),
-    var(--surface);
+  background: var(--surface-1);
 }
 :global([data-theme="dark"]) .softCard {
   background: var(--surface) !important;

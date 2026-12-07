@@ -20,9 +20,9 @@
 
 /* карточка: слева скрины (без рамок), справа текст */
 .cardH {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  background: var(--surface-1);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
   padding: clamp(16px, 2vw, 24px);
   display: grid;
   grid-template-columns: 46% 54%;
@@ -94,12 +94,12 @@
   text-align: left;
 }
 .cardTitle {
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 800;
+  font-size: var(--fz-h3);
+  font-weight: var(--fw-bold);
 }
 .cardDesc {
   line-height: 1.65;
-  color: #333;
+  color: var(--body);
 }
 
 /* заглушка, когда нет скринов */
@@ -107,7 +107,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  color: #6b7280;
+  color: var(--muted);
 }
 
 /* ===== детальные страницы (оставлены без изменений) ===== */
@@ -115,9 +115,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  background: var(--surface-1);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
   padding: clamp(16px, 2.4vw, 24px);
   align-items: center;
 }
@@ -137,25 +137,25 @@
   text-align: left;
 }
 .title {
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 800;
+  font-size: var(--fz-h2);
+  font-weight: var(--fw-bold);
   margin: 0;
 }
 .titleSm {
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-size: var(--fz-h3);
 } /* компактный вариант */
 .h2 {
-  font-size: clamp(18px, 2.2vw, 22px);
-  font-weight: 800;
+  font-size: var(--fz-h3);
+  font-weight: var(--fw-bold);
   margin: 8px 0 8px;
 }
 .p {
   line-height: 1.65;
   margin: 0;
-  color: #333;
+  color: var(--body);
 }
 .pSm {
-  font-size: clamp(14px, 1.6vw, 16px);
+  font-size: var(--fz-body);
 } /* компактный текст */
 
 .ul {
@@ -167,21 +167,21 @@
 /* кнопка GitHub как «See more details» */
 .repoBtn {
   align-self: flex-start;
-  background: #f2ecfe;
+  background: var(--primary-soft);
   color: var(--accent-strong);
-  font-weight: 800;
+  font-weight: var(--fw-bold);
   padding: 16px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-m);
   text-decoration: none;
-  box-shadow: 0 10px 26px rgba(109, 40, 217, 0.18);
+  box-shadow: var(--shadow-card);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease,
     background 0.25s ease;
 }
 .repoBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(109, 40, 217, 0.22);
+  transform: none;
+  box-shadow: var(--shadow-card-hover);
   background: #e4efff;
 }
 
@@ -205,7 +205,7 @@
 @media (max-width: 480px) {
   .cardRow {
     padding: 16px;
-    border-radius: 14px;
+    border-radius: var(--radius-m);
   }
 }
 
@@ -235,6 +235,6 @@
   }
   .cardH {
     padding: 16px 16px;
-    border-radius: 14px;
+    border-radius: var(--radius-m);
   }
 }

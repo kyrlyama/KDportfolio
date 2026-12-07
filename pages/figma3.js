@@ -334,7 +334,7 @@ const journeyMaps = [
       [
         "Compare",
         "Looks at bundles",
-        "Case + glass is more profitable.",
+        "Case + surface is more profitable.",
         "Promotions not always visible",
         "Bundle deals",
       ],
@@ -1118,7 +1118,7 @@ export default function Figma3() {
         </P>
         <H3>Technical planning</H3>
         <Cards cols={2} items={techItems.map((t) => ({ title: t }))} />
-        <pre className={`glass-strong ${styles.tree}`}>{`/app
+        <pre className={`surface ${styles.tree}`}>{`/app
 /components
 /lib
 /data

@@ -1,4 +1,4 @@
-// pages/android_studio.js — Android apps: each app is a glass card in the
+// pages/android_studio.js — Android apps: each app is a surface card in the
 // same order as the PROJECT PLAN, in short form (context → stack → link).
 import Link from "next/link";
 
@@ -23,7 +23,7 @@ export default function AndroidStudio() {
 
       <div className={styles.appList}>
         {androidApps.map((app) => (
-          <article key={app.slug} className={`glass ${styles.appCard}`}>
+          <article key={app.slug} className={`surface ${styles.appCard}`}>
             <div className={styles.appMedia}>
               {app.images.length > 0 ? (
                 <Carousel
@@ -43,7 +43,7 @@ export default function AndroidStudio() {
               <h2 className={styles.cardTitle}>{app.title}</h2>
               <p className={styles.cardText}>{app.short}</p>
               <p className={styles.cardMeta}>{app.stack.join(" · ")}</p>
-              <Link href={app.href} className={`glass-pill ${styles.btn}`}>
+              <Link href={app.href} className={`pill ${styles.btn}`}>
                 See more details →
               </Link>
             </div>

@@ -71,7 +71,7 @@ export default function LikefonHub() {
         <SnapshotBox items={snapshot} side />
       </header>
 
-      <div className={`glass ${styles.heroMedia}`}>
+      <div className={`surface ${styles.heroMedia}`}>
         {LIKEFON_WEBSITE_IMAGE ? (
           <Image
             src={LIKEFON_WEBSITE_IMAGE}
@@ -103,7 +103,7 @@ export default function LikefonHub() {
               <Link
                 key={p.title}
                 href={p.href}
-                className={`glass-strong ${styles.partCard}`}
+                className={`surface ${styles.partCard}`}
               >
                 <PartContent {...p} />
                 <span className={styles.partCta}>{p.cta}</span>
@@ -111,7 +111,7 @@ export default function LikefonHub() {
             ) : (
               <article
                 key={p.title}
-                className={`glass ${styles.partCard} ${styles.partDashed}`}
+                className={`surface ${styles.partCard} ${styles.partDashed}`}
               >
                 <PartContent {...p} />
                 <span className={styles.partStatus}>

@@ -101,7 +101,7 @@ export default function Illustrator() {
   return (
     <div className={styles.page}>
       <div className={styles.container}>
-        <section className={`glass-strong ${styles.hero}`}>
+        <section className={`surface ${styles.hero}`}>
           <p className={styles.eyebrow}>Digital design</p>
 
           <h1 className={styles.heroTitle}>
@@ -129,12 +129,12 @@ export default function Illustrator() {
               creating a clear focal point.
             </p>
           </div>
-          <span className="glass-pill">{works.length} posters</span>
+          <span className="pill">{works.length} posters</span>
         </section>
 
         <section className={styles.grid} aria-label="Digital design posters">
           {works.map((item, i) => (
-            <article key={item.src} className={`glass ${styles.card}`}>
+            <article key={item.src} className={`surface ${styles.card}`}>
               <button
                 type="button"
                 className={styles.previewButton}

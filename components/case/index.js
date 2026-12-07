@@ -40,7 +40,7 @@ export function ProjectCard({
   placeholder,
 }) {
   return (
-    <Link href={href} className={`glass ${styles.card} ${styles[size]}`}>
+    <Link href={href} className={`surface ${styles.card} ${styles[size]}`}>
       <div className={styles.cardMedia}>
         {image && (
           <Image
@@ -83,7 +83,7 @@ export function ProjectCard({
 export function SnapshotBox({ items, side = false }) {
   return (
     <dl
-      className={`glass-strong ${styles.snapshot} ${side ? styles.snapshotSide : ""}`}
+      className={`surface ${styles.snapshot} ${side ? styles.snapshotSide : ""}`}
     >
       {items.map((item) => (
         <div key={item.label}>
@@ -108,7 +108,7 @@ export function DecisionCard({
   children,
 }) {
   return (
-    <article className={`glass-strong ${styles.decision}`}>
+    <article className={`surface ${styles.decision}`}>
       <h3 className={styles.decisionHead}>
         <span className={styles.badge}>
           {kind === "fixed" ? "Fixed" : "Chose"}
@@ -229,7 +229,7 @@ export function CasePlan({ sections, nav = true, deepDive, after }) {
       })}
 
       {deepDive && (
-        <details className={`glass-strong ${styles.deepDive}`}>
+        <details className={`surface ${styles.deepDive}`}>
           <summary>{deepDive.title ?? "Deep dive: all project stages"}</summary>
           <ol className={styles.list}>
             {deepDive.items.map((item) => (
@@ -283,7 +283,7 @@ export function CaseHero({
               <a
                 key={l.href}
                 href={l.href}
-                className={`glass-pill ${styles.btn}`}
+                className={`pill ${styles.btn}`}
                 {...(l.href.startsWith("http")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
@@ -299,7 +299,7 @@ export function CaseHero({
           <SnapshotBox items={snapshot} />
         </div>
       )}
-      {media && <div className={`glass ${styles.heroMedia}`}>{media}</div>}
+      {media && <div className={`surface ${styles.heroMedia}`}>{media}</div>}
     </>
   );
 }
@@ -307,7 +307,7 @@ export function CaseHero({
 /** Абзацы на плотном стекле (контраст AA) */
 export function TextPanel({ children }) {
   return (
-    <div className={`glass-strong ${styles.textPanel}`}>
+    <div className={`surface ${styles.textPanel}`}>
       {typeof children === "string" ? (
         <p className={styles.text}>{children}</p>
       ) : (
@@ -341,7 +341,7 @@ export function Cards({ items, cols = 3 }) {
   return (
     <div className={cols === 2 ? styles.grid2 : styles.grid3}>
       {items.map((c) => (
-        <article key={c.title} className={`glass-strong ${styles.miniCard}`}>
+        <article key={c.title} className={`surface ${styles.miniCard}`}>
           {c.label && <span className={styles.miniLabel}>{c.label}</span>}
           <h3>{c.title}</h3>
           {c.text && <p>{c.text}</p>}
@@ -363,7 +363,7 @@ export function Facts({ items }) {
   return (
     <div className={styles.facts}>
       {items.map((f) => (
-        <div key={f.label} className={`glass-strong ${styles.fact}`}>
+        <div key={f.label} className={`surface ${styles.fact}`}>
           <strong>{f.value}</strong>
           <span>{f.label}</span>
         </div>
@@ -377,7 +377,7 @@ export function Steps({ items }) {
   return (
     <ol className={styles.steps}>
       {items.map((s, i) => (
-        <li key={s} className="glass-pill">
+        <li key={s} className="pill">
           <span>{i + 1}</span>
           {s}
         </li>
@@ -389,7 +389,7 @@ export function Steps({ items }) {
 /** Акцентная плашка-вывод */
 export function Callout({ title, children }) {
   return (
-    <div className={`glass-strong ${styles.callout}`}>
+    <div className={`surface ${styles.callout}`}>
       {title && <h3>{title}</h3>}
       {typeof children === "string" ? <p>{children}</p> : children}
     </div>
@@ -421,7 +421,7 @@ export function Gallery({ images, cols = 2, title, text, link }) {
       )}
       <div className={`${styles.gallery} ${styles[`cols${cols}`]}`}>
         {images.map((img) => (
-          <figure key={img.src} className={`glass ${styles.figure}`}>
+          <figure key={img.src} className={`surface ${styles.figure}`}>
             <ZoomableImage
               src={img.src}
               alt={img.alt ?? img.title ?? ""}
@@ -456,7 +456,7 @@ export function Screens({ images, label, phone = false }) {
   return (
     <div className={styles.screens}>
       <div
-        className={`glass ${styles.slider} ${phone ? styles.sliderPhone : ""}`}
+        className={`surface ${styles.slider} ${phone ? styles.sliderPhone : ""}`}
         role="group"
         aria-roledescription="carousel"
         aria-label={label}
@@ -480,7 +480,7 @@ export function Screens({ images, label, phone = false }) {
           <div className={styles.sliderBar}>
             <button
               type="button"
-              className={`glass-pill ${styles.arrow}`}
+              className={`pill ${styles.arrow}`}
               onClick={() => go(-1)}
               aria-label="Previous screenshot"
             >
@@ -491,7 +491,7 @@ export function Screens({ images, label, phone = false }) {
             </span>
             <button
               type="button"
-              className={`glass-pill ${styles.arrow}`}
+              className={`pill ${styles.arrow}`}
               onClick={() => go(1)}
               aria-label="Next screenshot"
             >
@@ -526,7 +526,7 @@ export function Swatches({ colors }) {
   return (
     <div className={styles.swatches}>
       {colors.map((c) => (
-        <div key={`${c.name}-${c.hex}`} className={`glass ${styles.swatch}`}>
+        <div key={`${c.name}-${c.hex}`} className={`surface ${styles.swatch}`}>
           <span
             className={styles.swatchColor}
             style={{ backgroundColor: c.hex }}
@@ -575,7 +575,7 @@ export function TypeScale({
   fontClass = "",
 }) {
   return (
-    <div className={`glass-strong ${styles.typePanel}`}>
+    <div className={`surface ${styles.typePanel}`}>
       <h4>{title}</h4>
       {intro && <p className={styles.text}>{intro}</p>}
       <div className={styles.typeList}>
@@ -610,7 +610,7 @@ export function TypeScale({
 /** Таблица (конкуренты, journey map) */
 export function Table({ head, rows, caption }) {
   return (
-    <div className={`glass-strong ${styles.tableWrap}`}>
+    <div className={`surface ${styles.tableWrap}`}>
       <table className={styles.table}>
         {caption && <caption>{caption}</caption>}
         <thead>
@@ -646,7 +646,7 @@ export function Table({ head, rows, caption }) {
 export function More({ label, children }) {
   return (
     <details className={styles.more}>
-      <summary className="glass-pill">{label}</summary>
+      <summary className="pill">{label}</summary>
       <div className={styles.moreBody}>{children}</div>
     </details>
   );
@@ -664,7 +664,7 @@ export function CasePage({ children, wide = true, className = "" }) {
 /** Пустая секция: видимая метка, что сюда нужен факт от Кристины */
 export function Todo({ children }) {
   return (
-    <div className={`glass-strong ${styles.textPanel}`}>
+    <div className={`surface ${styles.textPanel}`}>
       <p className={styles.text}>
         <Placeholder>{children}</Placeholder>
       </p>

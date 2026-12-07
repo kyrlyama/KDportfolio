@@ -7,7 +7,7 @@
   padding: var(--sp-8) var(--sp-16);
   border-radius: var(--radius-pill);
   font-size: var(--fz-small);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   line-height: 1.4;
   color: var(--muted);
   text-decoration: none;
@@ -35,5 +35,5 @@
   }
 }
 [data-theme="dark"] .caseNav a.active {
-  color: #111827;
+  color: var(--ink);
 }

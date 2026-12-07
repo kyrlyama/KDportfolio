@@ -28,11 +28,11 @@
   width: max-content;
   margin: 0 0 16px;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent-strong);
   font-size: var(--fz-eyebrow);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -44,8 +44,8 @@
   color: var(--ink);
   font-size: var(--fz-h1);
   line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-weight: 800;
+  letter-spacing: var(--ls-heading);
+  font-weight: var(--fw-bold);
 }
 
 .heroLead {
@@ -53,7 +53,7 @@
   margin: 16px 0 0;
   color: var(--body);
   font-size: var(--fz-lead);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   line-height: 1.55;
 }
 
@@ -70,7 +70,7 @@
   background: var(--accent-soft);
   color: var(--accent-strong);
   font-size: var(--fz-small);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .sectionHeader {
@@ -86,7 +86,7 @@
   color: var(--ink);
   font-size: var(--fz-h2);
   line-height: 1.15;
-  font-weight: 800;
+  font-weight: var(--fw-bold);
 }
 
 .sectionHeader p {
@@ -101,7 +101,7 @@
   padding: 8px 16px;
   color: var(--muted);
   font-size: var(--fz-small);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .grid {
@@ -116,7 +116,7 @@
 }
 
 .card:hover {
-  transform: translateY(-4px);
+  transform: none;
 }
 
 .previewButton {
@@ -149,16 +149,16 @@
 .cardBody h3 {
   margin: 0 0 var(--sp-8);
   color: var(--ink);
-  font-size: 16px;
+  font-size: var(--fz-body);
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
 }
 
 .cardBody p {
   margin: 0;
   color: var(--body);
-  font-size: var(--fz-small);
-  font-weight: 400;
+  font-size: var(--fz-body);
+  font-weight: var(--fw-regular);
   line-height: 1.5;
 }
 
@@ -170,7 +170,7 @@
   background: var(--accent-soft);
   color: var(--accent-strong);
   font-size: var(--fz-eyebrow);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
 }
 
 /* Modal */
@@ -225,14 +225,14 @@
   gap: 8px 16px;
   max-width: min(90vw, 760px);
   padding: 8px 16px;
-  border-radius: 999px;
-  background: var(--glass-bg-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
   color: var(--ink);
   font-size: var(--fz-small);
 }
 
 .modalCaption strong {
-  font-weight: 900;
+  font-weight: var(--fw-bold);
 }
 
 .modalCaption span {
@@ -249,15 +249,15 @@
   width: 46px;
   height: 46px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--bg-base);
   color: var(--ink);
   font: inherit;
-  font-size: 32px;
-  font-weight: 600;
+  font-size: var(--fz-h2);
+  font-weight: var(--fw-semibold);
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-card);
 }
 
 .closeBtn:focus-visible {
@@ -301,15 +301,15 @@
 
   .hero {
     padding: 16px;
-    border-radius: 20px;
+    border-radius: var(--radius-l);
   }
 
   .heroTitle {
-    font-size: clamp(30px, 9vw, 42px);
+    font-size: var(--fz-h2);
   }
 
   .heroLead {
-    font-size: 15px;
+    font-size: var(--fz-lead);
     line-height: 1.6;
   }
 
@@ -319,7 +319,7 @@
   }
 
   .card {
-    border-radius: 20px;
+    border-radius: var(--radius-l);
   }
 
   .thumbImage {
@@ -336,19 +336,19 @@
   }
 
   .modalCaption {
-    border-radius: 16px;
-    font-size: 13px;
+    border-radius: var(--radius-l);
+    font-size: var(--fz-small);
   }
 
   .closeBtn {
     width: 44px;
     height: 44px;
-    font-size: 30px;
+    font-size: var(--fz-h2);
   }
 }
 
 [data-theme="dark"] .eyebrow,
 [data-theme="dark"] .heroMeta span,
 [data-theme="dark"] .cardBody > span {
-  color: var(--bg-lavender);
+  color: var(--primary);
 }

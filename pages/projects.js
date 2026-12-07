@@ -147,7 +147,7 @@ export default function Projects() {
             <button
               key={f.id}
               type="button"
-              className={`glass-pill ${styles.chip}`}
+              className={`pill ${styles.chip}`}
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
             >

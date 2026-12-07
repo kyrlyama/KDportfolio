@@ -1,8 +1,10 @@
-.figure { margin: 0; }
+.figure {
+  margin: 0;
+}
 .frame {
   border-radius: var(--radius-m);
   overflow: hidden;
-  background: #fff;
+  background: var(--surface-1);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-card);
 }
@@ -11,7 +13,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: #f3f4f6;
+  background: var(--surface-2);
   border-bottom: 1px solid var(--line);
 }
 .dot {
@@ -25,15 +27,21 @@
   flex: 1;
   padding: 8px 16px;
   border-radius: var(--radius-pill);
-  background: #fff;
+  background: var(--surface-1);
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fz-xs);
 }
-.viewport { position: relative; }
-.image { width: 100%; height: auto; display: block; }
+.viewport {
+  position: relative;
+}
+.image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
 .caption {
   margin-top: 8px;
-  font-size: 13px;
+  font-size: var(--fz-small);
   color: var(--muted);
   text-align: center;
 }

@@ -20,9 +20,9 @@
   position: absolute;
   z-index: 6;
   margin: 0;
-  font-family: "Segoe Print", "Comic Sans MS", cursive;
-  font-size: clamp(15px, 1.6vw, 21px);
-  font-weight: 700;
+  font-size: var(--fz-lead);
+  font-style: italic;
+  font-weight: var(--fw-semibold);
   color: var(--body);
   pointer-events: none;
 }
@@ -73,23 +73,23 @@
 .introText h1 {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(28px, 4vw, 44px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-weight: 800;
+  font-size: var(--fz-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+  font-weight: var(--fw-bold);
 }
 .role {
   margin: var(--sp-8) 0 0;
   color: var(--body);
   font-size: var(--fz-lead);
   line-height: 1.5;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 .tagline {
   margin: var(--sp-8) 0 0;
   color: var(--muted);
   font-size: var(--fz-small);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 .ctaRow {
   margin-top: var(--sp-16);
@@ -97,24 +97,6 @@
   justify-content: center;
   gap: var(--sp-8);
   flex-wrap: wrap;
-}
-.ctaBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-8);
-  padding: var(--sp-8) var(--sp-16);
-  text-decoration: none;
-  font-size: var(--fz-small);
-  font-weight: 700;
-  color: var(--ink);
-}
-.ctaBtn:hover {
-  transform: translateY(-2px);
-}
-.ctaPrimary {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg-base);
 }
 
 /* ========= 5 clickable bubbles ========= */
@@ -125,8 +107,8 @@
   height: clamp(140px, 22vw, 200px);
   display: grid;
   place-items: center;
-  font-size: clamp(16px, 2vw, 20px);
-  font-weight: 800;
+  font-size: var(--fz-h4);
+  font-weight: var(--fw-bold);
   color: var(--ink);
   text-decoration: none;
   animation: drift 9s ease-in-out infinite;
@@ -422,7 +404,7 @@
   }
   .hint {
     order: 3;
-    font-size: 15px;
+    font-size: var(--fz-body);
   }
   .hintPop {
     justify-self: start;
@@ -437,9 +419,9 @@
     width: 100%;
     height: auto;
     min-height: 104px;
-    border-radius: var(--radius-l);
+    border-radius: var(--radius-xl);
     padding: var(--sp-16);
-    font-size: 15px;
+    font-size: var(--fz-body);
     animation: none;
   }
   .floatingCircle:hover {
@@ -464,18 +446,18 @@
 }
 .eyebrow {
   margin: 0;
-  color: var(--accent);
-  font-size: var(--fz-eyebrow);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-size: var(--fz-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
 }
 .featuredTitle {
   margin: var(--sp-8) 0 0;
   color: var(--ink);
   font-size: var(--fz-h2);
-  font-weight: 800;
-  line-height: 1.15;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
 }
 .featuredGrid {
   display: grid;
@@ -491,37 +473,30 @@
 .cardMedia {
   aspect-ratio: 16 / 10;
   position: relative;
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--line);
 }
 .cardBody {
   padding: var(--sp-16) var(--sp-24) var(--sp-24);
 }
 .cardLabel {
   margin: 0;
-  font-size: var(--fz-eyebrow);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: var(--fz-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   color: var(--accent);
 }
 .cardTitle {
   margin: var(--sp-8) 0;
   font-size: var(--fz-h3);
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
   color: var(--ink);
 }
 .cardText {
   margin: 0;
   color: var(--body);
-  font-size: var(--fz-small);
-  font-weight: 400;
+  font-size: var(--fz-body);
+  font-weight: var(--fw-regular);
   line-height: 1.55;
-}
-[data-theme="dark"] .eyebrow,
-[data-theme="dark"] .cardLabel {
-  color: var(--bg-purple);
-}
-[data-theme="dark"] .ctaPrimary {
-  color: #111827;
 }
