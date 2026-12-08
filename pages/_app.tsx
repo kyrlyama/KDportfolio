@@ -83,6 +83,11 @@ const PAGE_META = {
     description:
       "Likefon client project: brand refresh, UX case study and a Next.js website for a phone-accessories shop in Narva.",
   },
+  "/projects/likefon/website": {
+    title: "Likefon website · Code case study",
+    description:
+      "How the Likefon website is built: Next.js, TypeScript, Tailwind CSS and next-intl, a data layer ready for Supabase, and SEO in three languages.",
+  },
   "/projects/stock-tracker": {
     title: "Stock Tracker — Kristina Dunajeva",
     description:

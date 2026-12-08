@@ -35,7 +35,7 @@ export function ProjectCard({
   title,
   text,
   meta,
-  cta = "View project →",
+  cta = "View project",
   priority = false,
   placeholder,
 }) {
@@ -97,7 +97,10 @@ export function SnapshotBox({ items, side = false }) {
 
 /**
  * «Chose X over Y». kind: "chose" | "fixed"
- * why / cost — строки или JSX.
+ * why / cost / revisit — строки или JSX.
+ * costLabel — слово перед cost (по умолчанию "Cost", в коде-кейсах "Trade-off").
+ * revisit — необязательный последний абзац «Revisit when: …».
+ * children — например CodeSnippet: на широком экране встаёт справа от текста.
  */
 export function DecisionCard({
   kind = "chose",
@@ -105,6 +108,8 @@ export function DecisionCard({
   over,
   why,
   cost,
+  costLabel = "Cost",
+  revisit,
   children,
 }) {
   return (
@@ -128,11 +133,72 @@ export function DecisionCard({
       )}
       {cost && (
         <p>
-          <strong>Cost:</strong> {cost}
+          <strong>{costLabel}:</strong> {cost}
+        </p>
+      )}
+      {revisit && (
+        <p>
+          <strong>Revisit when:</strong> {revisit}
         </p>
       )}
       {children}
     </article>
+  );
+}
+
+/**
+ * Настоящий кусок кода из репозитория. Без подсветки синтаксиса и без
+ * «окна с точками»: просто моноширинный текст и ссылка на файл в GitHub.
+ * code — строка как есть, file — путь в репо, href — ссылка на строки.
+ */
+export function CodeSnippet({ code, file, href }) {
+  return (
+    <figure className={styles.codeBlock}>
+      {/* tabIndex: блок прокручивается вбок, значит до него можно дойти с клавиатуры */}
+      <pre tabIndex={0}>
+        <code>{code}</code>
+      </pre>
+      <figcaption className={styles.codeCaption}>
+        <a href={href} target="_blank" rel="noopener noreferrer">
+          {file}
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
+/**
+ * Таблица «мелких» решений: Decision · Why · Trade-off.
+ * rows: [{ decision, why, tradeoff }] — строки или JSX.
+ * На узком экране таблица прокручивается внутри своей рамки.
+ */
+export function DecisionTable({ rows, label = "Smaller decisions" }) {
+  return (
+    <div
+      className={`surface ${styles.decisionTable}`}
+      tabIndex={0}
+      role="region"
+      aria-label={label}
+    >
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th scope="col">Decision</th>
+            <th scope="col">Why</th>
+            <th scope="col">Trade-off</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              <th scope="row">{r.decision}</th>
+              <td>{r.why}</td>
+              <td>{r.tradeoff}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -255,15 +321,22 @@ export function CasePlan({ sections, nav = true, deepDive, after }) {
   );
 }
 
-/** Шапка кейса: eyebrow, заголовок, результат в одну строку, snapshot, ссылки, картинка */
+/**
+ * Шапка кейса: eyebrow, заголовок, результат в одну строку, snapshot, ссылки, картинка.
+ * status — необязательный тег под лидом (например «In progress»).
+ * linksNote — необязательный простой текст в ряду ссылок (не ссылка),
+ * например «Live site after launch», пока живого адреса нет.
+ */
 export function CaseHero({
   eyebrow,
   title,
   result,
+  status,
   snapshot,
   links = [],
+  linksNote,
   media,
-  back = { href: "/projects", label: "← All projects" },
+  back = { href: "/projects", label: "All projects" },
   fontClass = "",
 }) {
   return (
@@ -277,7 +350,8 @@ export function CaseHero({
         {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
         <h1 className={styles.h1}>{title}</h1>
         {result && <p className={styles.lead}>{result}</p>}
-        {links.length > 0 && (
+        {status && <div className={styles.spaceTopSm}>{status}</div>}
+        {(links.length > 0 || linksNote) && (
           <div className={styles.btnRow}>
             {links.map((l) => (
               <a
@@ -291,6 +365,7 @@ export function CaseHero({
                 {l.label}
               </a>
             ))}
+            {linksNote && <span className={styles.heroNote}>{linksNote}</span>}
           </div>
         )}
       </header>
@@ -414,7 +489,7 @@ export function Gallery({ images, cols = 2, title, text, link }) {
               rel="noopener noreferrer"
               className={styles.inlineLink}
             >
-              {link.label} ↗
+              {link.label}
             </a>
           )}
         </div>

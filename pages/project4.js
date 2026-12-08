@@ -258,7 +258,7 @@ export default function Project4() {
         links={[
           {
             href: "https://github.com/kyrlyama/practice",
-            label: "GitHub repository ↗",
+            label: "GitHub repository",
           },
         ]}
         media={
@@ -278,7 +278,7 @@ export default function Project4() {
           <aside className={`surface ${styles.alsoFor}`}>
             <p>Also for Likefon: brand refresh, UX case study and website.</p>
             <Link href="/projects/likefon" className={`pill ${styles.btn}`}>
-              See the Likefon project →
+              See the Likefon project
             </Link>
           </aside>
         }

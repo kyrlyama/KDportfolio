@@ -1051,7 +1051,7 @@ export default function Figma3() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open full prototype in Figma ↗
+              Open full prototype in Figma
             </a>
           </p>
         </Callout>
@@ -1192,14 +1192,14 @@ export default function Figma3() {
   return (
     <CasePage className={manrope.variable}>
       <CaseHero
-        back={{ href: "/projects/likefon", label: "← Likefon project" }}
+        back={{ href: "/projects/likefon", label: "Back to Likefon project" }}
         eyebrow="Commercial Project · Likefon · UX case study"
         title="Likefon — marketing website for a phone accessories store"
         result="A UX/UI plan for a marketing and informational website that helps Likefon increase online visibility, explain services, promote accessories, and convert Google search traffic into physical store visits in Narva."
         snapshot={snapshot}
         links={[
-          { href: figmaPrototypeUrl, label: "Open Figma ↗" },
-          { href: "/figma", label: "← Back to Figma projects" },
+          { href: figmaPrototypeUrl, label: "Open Figma" },
+          { href: "/figma", label: "Back to Figma projects" },
         ]}
         media={
           <Image

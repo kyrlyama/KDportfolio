@@ -10,7 +10,7 @@ export default function AndroidStudio() {
   return (
     <div className={styles.page}>
       <Link href="/projects" className={styles.backLink}>
-        ← All projects
+        All projects
       </Link>
       <header>
         <p className={styles.eyebrow}>Study · Android</p>
@@ -44,7 +44,7 @@ export default function AndroidStudio() {
               <p className={styles.cardText}>{app.short}</p>
               <p className={styles.cardMeta}>{app.stack.join(" · ")}</p>
               <Link href={app.href} className={`pill ${styles.btn}`}>
-                See more details →
+                See more details
               </Link>
             </div>
           </article>

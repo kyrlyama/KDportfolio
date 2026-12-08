@@ -113,7 +113,7 @@ export default function Home() {
         </div>
 
         <p className={`${styles.hint} ${styles.hintPop}`} aria-hidden="true">
-          pop a bubble to explore ↘
+          pop a bubble to explore
         </p>
         <p className={`${styles.hint} ${styles.hintClick}`} aria-hidden="true">
           click a bubble
@@ -144,10 +144,10 @@ export default function Home() {
 
           <div className={styles.ctaRow}>
             <Link href="/projects" className="btn btn-outline">
-              View projects ↓
+              View projects
             </Link>
             <Link href="/contacts" className="btn btn-primary">
-              Contact me →
+              Contact me
             </Link>
           </div>
         </div>

@@ -156,12 +156,12 @@ export default function Project3() {
   return (
     <CasePage>
       <CaseHero
-        back={{ href: "/websites", label: "← Websites" }}
+        back={{ href: "/websites", label: "Back to Websites" }}
         eyebrow="Freelance · Frontend project"
         title="Music Portal — Artist Discovery Website"
         result="A music discovery web application that helps users find musicians by year, genre, and region. The project presents artist details, biographies, albums, awards, and top tracks in a structured and searchable interface."
         snapshot={snapshot}
-        links={[{ href: repoUrl, label: "GitHub repository ↗" }]}
+        links={[{ href: repoUrl, label: "GitHub repository" }]}
         media={
           <Image
             src="/project3.png"

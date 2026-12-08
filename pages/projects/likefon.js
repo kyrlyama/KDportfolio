@@ -5,11 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ImagePlaceholder, SnapshotBox, Tag } from "@/components/case";
-import {
-  LIKEFON_LIVE_URL,
-  LIKEFON_WEBSITE_ALT,
-  LIKEFON_WEBSITE_IMAGE,
-} from "@/data/likefon";
+import { LIKEFON_WEBSITE_ALT, LIKEFON_WEBSITE_IMAGE } from "@/data/likefon";
 import styles from "@/styles/Case.module.css";
 
 const snapshot = [
@@ -25,7 +21,7 @@ const parts = [
     title: "Brand refresh",
     text: "Logo, posters and business cards, based on competitor and customer research. Approved by management and used in both stores.",
     href: "/uiux/shop-redesign",
-    cta: "See the brand →",
+    cta: "See the brand",
     images: [
       { src: "/uiux/redesign/Logo_likefon_2.png", alt: "New Likefon logo" },
       {
@@ -39,15 +35,16 @@ const parts = [
     title: "UX case study",
     text: "Interviews, personas and journey maps turned into a high-fidelity Figma prototype for a showroom website.",
     href: "/uiux/likefon-prototype",
-    cta: "Read the case study →",
+    cta: "Read the case study",
     images: [{ src: "/figma3/figma1.png", alt: "Likefon Figma screens" }],
   },
   {
     num: "03 · Code",
     title: "Website",
-    text: "Building the design in Next.js, TypeScript and Tailwind, with an admin panel for products.",
-    href: LIKEFON_LIVE_URL,
-    cta: "Open the website →",
+    text: "Building the design in Next.js, TypeScript and Tailwind. Phase 1 (frontend) is done. Admin panel for promotions and services planned for Phase 2.",
+    href: "/projects/likefon/website",
+    cta: "Read the case study",
+    images: [{ src: "/figma3/web3.png", alt: "Likefon Website screens" }],
   },
 ];
 
@@ -55,7 +52,7 @@ export default function LikefonHub() {
   return (
     <div className={styles.page}>
       <Link href="/projects" className={styles.backLink}>
-        ← All projects
+        All projects
       </Link>
 
       <header className={styles.hero}>

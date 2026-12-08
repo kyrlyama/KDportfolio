@@ -303,7 +303,7 @@ export default function Project1() {
   return (
     <CasePage>
       <CaseHero
-        back={{ href: "/websites", label: "← Websites" }}
+        back={{ href: "/websites", label: "Back to Websites" }}
         eyebrow="Website project · UX case"
         title="CleanseTeam"
         result="A cleaning service website with a booking flow, transparent pricing and a conversion-focused structure."

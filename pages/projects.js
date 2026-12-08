@@ -32,7 +32,7 @@ const commercial = [
     title: "Likefon",
     text: "A phone-accessories shop with two stores in Narva. I took it from a new visual identity to a researched UX design to a working website.",
     meta: "3 parts · Brand refresh · UX case study · Website",
-    cta: "View project →",
+    cta: "View project",
     categories: ["uiux", "figma", "websites"],
   },
   {
@@ -47,7 +47,7 @@ const commercial = [
     ],
     title: "Stock Tracker",
     text: "A full-stack stock tool for a screen-protector store, rebuilt after staff feedback. Used daily by store staff.",
-    cta: "Read case study →",
+    cta: "Read case study",
     categories: ["websites"],
   },
 ];
@@ -157,7 +157,7 @@ export default function Projects() {
         </div>
         {active?.href && (
           <Link href={active.href} className={styles.categoryLink}>
-            Open the full {active.label} page →
+            Open the full {active.label} page
           </Link>
         )}
       </header>

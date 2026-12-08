@@ -69,6 +69,9 @@
   --fz-xs: 12px; /* captions, eyebrow */
   --fz-eyebrow: var(--fz-xs);
 
+  /* Code samples in case studies (system fonts, nothing to download) */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
   --fw-regular: 400; /* body */
   --fw-medium: 500; /* links, nav */
   --fw-semibold: 600; /* buttons, h4, labels */

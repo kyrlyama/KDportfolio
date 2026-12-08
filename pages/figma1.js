@@ -559,7 +559,7 @@ export default function Figma1() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open Figma prototype ↗
+              Open Figma prototype
             </a>
           </p>
         </Callout>
@@ -636,12 +636,12 @@ export default function Figma1() {
   return (
     <CasePage>
       <CaseHero
-        back={{ href: "/figma", label: "← Figma projects" }}
+        back={{ href: "/figma", label: "Back to Figma projects" }}
         eyebrow="University · UX/UI Case Study · Mobile App"
         title="Collaborative Travel Planning App"
         result="A mobile prototype for planning trips with friends. The app helps users choose destinations, split budgets, vote on activities, organize schedules and keep the whole group aligned in one shared travel space."
         snapshot={snapshot}
-        links={[{ href: figmaPrototypeUrl, label: "Open in Figma ↗" }]}
+        links={[{ href: figmaPrototypeUrl, label: "Open in Figma" }]}
         media={
           <Image
             src="/figma1/figma1.png"

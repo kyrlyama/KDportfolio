@@ -456,7 +456,7 @@ export default function Figma2() {
           rel="noopener noreferrer"
           className={styles.inlineLink}
         >
-          Figma source ↗
+          Figma source
         </a>
 
         <H3>Emotional intent</H3>
@@ -553,12 +553,12 @@ export default function Figma2() {
   return (
     <CasePage>
       <CaseHero
-        back={{ href: "/figma", label: "← Figma projects" }}
+        back={{ href: "/figma", label: "Back to Figma projects" }}
         eyebrow="Figma concept · UX/UI Case Study · Mobile App"
         title="Gift Helper — Gift Finder App"
         result="A mobile concept that helps users choose the right present faster. The app combines smart filters, saved people profiles, reminders, favorites and supportive micro-interactions to reduce uncertainty during gift selection."
         snapshot={snapshot}
-        links={[{ href: figmaPrototypeUrl, label: "Figma Prototype ↗" }]}
+        links={[{ href: figmaPrototypeUrl, label: "Figma Prototype" }]}
       />
       <CasePlan sections={sections} />
     </CasePage>

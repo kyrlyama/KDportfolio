@@ -60,7 +60,7 @@ export default function AndroidAppPage({ app }) {
   return (
     <CasePage wide={false}>
       <CaseHero
-        back={{ href: "/android_studio", label: "← Android apps" }}
+        back={{ href: "/android_studio", label: "Back to Android apps" }}
         eyebrow={`Study · Android · ${app.language}`}
         title={app.title}
         result={app.short}

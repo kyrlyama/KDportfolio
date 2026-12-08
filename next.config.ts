@@ -37,7 +37,10 @@ const SECURITY_HEADERS = [
   { key: "Content-Security-Policy", value: buildCSP(isProd) },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Content-Type-Options", value: "nosniff" },
+  // nosniff only in production. In `next dev`, Next.js 16 serves
+  // _clientMiddlewareManifest.js as application/json, and with nosniff
+  // the browser refuses to run it (console error on every page).
+  ...(isProd ? [{ key: "X-Content-Type-Options", value: "nosniff" }] : []),
   {
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=()",
