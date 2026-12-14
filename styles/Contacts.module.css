@@ -57,39 +57,25 @@
   margin-top: 16px;
   margin-bottom: 16px;
 }
+/* строка-ссылка: только текст, без иконок */
 .contactItem {
-  display: grid;
-  grid-template-columns: 28px 1fr;
+  display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 16px;
+  padding: 16px;
   border-radius: var(--radius-m);
   background: var(--surface-2);
   color: var(--ink);
   text-decoration: none;
   box-shadow: var(--shadow-card);
-  transition:
-    transform 0.15s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: background 0.2s ease;
 }
 .contactItem:hover {
-  transform: none;
-  background: #f1f5f9;
-  box-shadow: var(--shadow-card-hover);
+  background: var(--surface-3);
 }
-.contactIcon {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-s);
-  background: var(--primary-soft);
-  box-shadow: var(--shadow-card);
-  font-weight: var(--fw-bold);
-  color: #1e293b;
+.contactItem:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
 }
-
 /* Форма */
 .form {
   display: grid;
