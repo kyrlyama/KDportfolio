@@ -181,25 +181,17 @@
   border-color: transparent;
 }
 .tagLive {
-  color: #166534;
-  background: #dcfce7;
+  color: var(--success);
+  background: var(--success-soft);
   border-color: transparent;
 }
 .tagProgress {
-  color: #92400e;
-  background: #fef3c7;
+  color: var(--warning);
+  background: var(--warning-soft);
   border-color: transparent;
 }
-[data-theme="dark"] .tagLive {
-  color: #bbf7d0;
-  background: rgba(22, 101, 52, 0.35);
-}
-[data-theme="dark"] .tagProgress {
-  color: #fde68a;
-  background: rgba(146, 64, 14, 0.35);
-}
 [data-theme="dark"] .tagAccent {
-  color: #ddd6fe;
+  color: var(--primary-active);
 }
 
 .cardTitle {
@@ -261,7 +253,7 @@
   text-decoration: none;
 }
 [data-theme="dark"] .btn {
-  color: #ddd6fe;
+  color: var(--primary-active);
 }
 
 /* ---------- SnapshotBox ---------- */
@@ -393,12 +385,8 @@
   font-size: var(--fz-xs);
   font-weight: var(--fw-bold);
   border-radius: var(--radius-pill);
-  color: #166534;
-  background: #dcfce7;
-}
-[data-theme="dark"] .badge {
-  color: #bbf7d0;
-  background: rgba(22, 101, 52, 0.35);
+  color: var(--success);
+  background: var(--success-soft);
 }
 .over {
   padding: 2px 8px;
@@ -495,7 +483,7 @@
   scroll-margin-top: calc(var(--nav-h) + 16px);
   border-radius: var(--radius-l);
   background: var(--secondary);
-  color: #f3f4f6;
+  color: var(--inverse-ink);
   box-shadow: var(--shadow-card);
 }
 .result .sectionNum {
@@ -505,10 +493,10 @@
   color: var(--on-primary);
 }
 .result .text {
-  color: #e5e7eb;
+  color: var(--inverse-body);
 }
 [data-theme="dark"] .result {
-  background: rgba(124, 58, 237, 0.18);
+  background: var(--primary-tint);
   border: 1px solid var(--line);
 }
 
@@ -530,7 +518,7 @@
 }
 .partDashed {
   border-style: dashed;
-  border-color: rgba(124, 58, 237, 0.35);
+  border-color: var(--primary-line);
 }
 .partNum {
   font-size: var(--fz-small);
@@ -555,7 +543,7 @@
   padding: 32px;
   border-radius: var(--radius-l);
   background: var(--secondary);
-  color: #f3f4f6;
+  color: var(--inverse-ink);
 }
 .connect h2 {
   margin: 0;
@@ -566,16 +554,16 @@
   margin: 0;
   padding-left: 20px;
   line-height: 1.7;
-  color: #e5e7eb;
+  color: var(--inverse-body);
 }
 .connect li + li {
   margin-top: 8px;
 }
 .connect a {
-  color: #c4b5fd;
+  color: var(--inverse-accent);
 }
 [data-theme="dark"] .connect {
-  background: rgba(124, 58, 237, 0.18);
+  background: var(--primary-tint);
   border: 1px solid var(--line);
 }
 .alsoFor {
@@ -618,12 +606,12 @@
 .imagePlaceholder {
   aspect-ratio: 16 / 7;
   border-radius: calc(var(--radius-l) - 8px);
-  border: 1px dashed rgba(124, 58, 237, 0.35);
+  border: 1px dashed var(--primary-line);
 }
 [data-theme="dark"] .mediaPlaceholder,
 [data-theme="dark"] .imagePlaceholder {
-  color: #c4b5fd;
-  background: rgba(124, 58, 237, 0.14);
+  color: var(--primary-hover);
+  background: var(--primary-tint);
 }
 
 /* ---------- адаптив ---------- */
@@ -667,7 +655,7 @@
 [data-theme="dark"] .partNum,
 [data-theme="dark"] .partCta,
 [data-theme="dark"] .categoryLink {
-  color: #c4b5fd;
+  color: var(--primary-hover);
 }
 
 /* =====================================================================
@@ -716,12 +704,11 @@
 }
 .result .list,
 .result p {
-  color: #e5e7eb;
+  color: var(--inverse-body);
 }
 .result strong {
   color: var(--on-primary);
 }
-.result .glass-strong strong,
 .miniLabel {
   display: block;
   margin-bottom: var(--sp-4);
@@ -800,10 +787,11 @@
 }
 
 /* вывод */
+/* вывод: выделен мягким фиолетовым фоном, без цветной полоски сбоку */
 .callout {
   margin-bottom: var(--sp-24);
   padding: var(--sp-24);
-  border-left: 4px solid var(--accent);
+  background: var(--primary-soft);
 }
 .callout h3 {
   margin: 0 0 var(--sp-8);
@@ -1120,7 +1108,7 @@
 [data-theme="dark"] .more > summary,
 [data-theme="dark"] .inlineLink,
 [data-theme="dark"] .miniLabel {
-  color: #c4b5fd;
+  color: var(--primary-hover);
 }
 
 /* градиент проекта внутри собственного свотча */
