@@ -120,7 +120,7 @@
   padding: clamp(32px, 4vw, 56px);
   border-radius: var(--radius-xl);
   background: var(--surface-1);
-  border: 1px solid rgba(109, 40, 217, 0.08);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-card);
 }
 
@@ -167,7 +167,7 @@
 .techCard,
 .lineCard {
   background: var(--surface) !important;
-  border: 1px solid rgba(17, 24, 39, 0.06);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-card);
 }
 
@@ -245,7 +245,7 @@
 
 .smallCard,
 .softCard {
-  border: 1px solid rgba(109, 40, 217, 0.08);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow-card) !important;
   transition:
     transform 0.18s ease,
