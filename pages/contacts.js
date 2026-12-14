@@ -47,11 +47,12 @@ export default function Contacts() {
   return (
     <div className={styles.contactsPage}>
       <div className={styles.container}>
-        {/* Стеклянная карточка в 2 колонки */}
-        <div className={styles.glassCard}>
+        {/* Карточка в 2 колонки */}
+        <div className={styles.card}>
           {/* Левая колонка: контакты/соцсети */}
           <aside className={styles.left}>
-            <h2 className={styles.h2}>Let’s connect</h2>
+            {/* единственный h1 страницы: заголовок для поиска и экранных читалок */}
+            <h1 className={styles.h2}>Let’s connect</h1>
 <span className={styles.statusBadge}>
   <span className={styles.statusDot} />
   Open to work
