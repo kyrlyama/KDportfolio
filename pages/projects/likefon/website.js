@@ -32,6 +32,7 @@ const blob = (file, lines) => `${LIKEFON_REPO_URL}/blob/main/${file}#${lines}`;
 const shot = (id) => LIKEFON_SCREENSHOTS.find((s) => s.id === id);
 
 const snapshot = [
+  { label: "Project type", value: "Commercial project · Likefon" },
   { label: "Role", value: "Solo: design and full-stack development" },
   { label: "Timeline", value: "Oct 2026 – present" },
   {
@@ -41,7 +42,7 @@ const snapshot = [
   },
   {
     label: "Status",
-    value: "Phase 1 done (frontend on mock data). Phase 2 next (backend)",
+    value: "MVP live. Next: backend and an admin panel",
   },
 ];
 
@@ -96,7 +97,7 @@ const CODE_PROMOTIONS = `  "use cache";
 const decisions = [
   {
     chose: "A data layer in lib/",
-    over: "Importing mock data in components",
+    over: "Importing data files in components",
     why: "Components never import from data/. They call async functions in lib/. In Phase 2 I replace what's inside these functions with Supabase queries, and no page has to change.",
     cost: "More files and an extra step for static data today. In return, the backend migration stays inside one folder.",
     revisit:
@@ -185,12 +186,12 @@ const a11yPerf = [
 ];
 
 const phase2 = [
-  "Supabase tables for promotions and services. The mock data already has the same shape.",
+  "Supabase tables for promotions and services. The data files already have the same shape.",
   "Row Level Security policies, before the admin panel, because a policy mistake is the main security risk.",
-  "Admin login and protected /admin routes.",
+  "Admin login and protected /admin routes, so staff can update promotions and services themselves.",
   "Server Actions with Zod validation on the server, banner uploads.",
   "LocalBusiness JSON-LD and a Google Business Profile for both stores.",
-  "Lighthouse audit, then production launch.",
+  "Lighthouse audit and the store's own domain.",
 ];
 
 const learned = [
@@ -201,7 +202,7 @@ const learned = [
 
 /**
  * One screenshot. While src is null → placeholder with the caption text.
- * A real screenshot gets a <figure> with its caption ("Phase 1 · mock data…").
+ * A real screenshot gets a <figure> with its caption ("MVP · Home page").
  * framed: false for the hero (CaseHero already draws the frame).
  */
 function Screenshot({ item, framed = true, priority = false }) {
@@ -219,8 +220,8 @@ function Screenshot({ item, framed = true, priority = false }) {
       <Image
         src={item.src}
         alt={item.alt}
-        width={1600}
-        height={1000}
+        width={item.width ?? 1600}
+        height={item.height ?? 1000}
         sizes={
           framed
             ? "(max-width: 760px) 100vw, 900px"
@@ -327,7 +328,7 @@ export default function LikefonWebsite() {
           <div>
             <span className={styles.flowNode}>types/</span>
             <span data-arrow="" aria-hidden="true" />
-            <span className={styles.flowNode}>data/ (mock)</span>
+            <span className={styles.flowNode}>data/ (TS files)</span>
             <span data-arrow="" aria-hidden="true" />
             <span className={styles.flowNode}>lib/</span>
             <span data-arrow="" aria-hidden="true" />
@@ -355,9 +356,11 @@ export default function LikefonWebsite() {
     result: (
       <>
         <p className={styles.text}>
-          Phase 1 is done: seven pages (Home, Catalog, Brands, Services,
-          Promotions, Contacts, Search) in three languages, running on mock
-          data. Phase 2 is planned in this order:
+          The MVP is live: seven pages (Home, Catalog, Brands, Services,
+          Promotions, Contacts, Search) in three languages, with the
+          store&apos;s real services, prices and promotions. The content still
+          lives in TypeScript files in data/, so every change needs me and a
+          new deploy. Phase 2 fixes that, in this order:
         </p>
         <ol className={styles.list}>
           {phase2.map((step) => (
@@ -397,16 +400,16 @@ export default function LikefonWebsite() {
     <CasePage>
       <CaseHero
         back={{ href: "/projects/likefon", label: "Back to Likefon" }}
-        eyebrow="Likefon · 03 Code"
+        eyebrow="Commercial project · Likefon · 03 Code"
         title="Likefon website"
         result="A local website for a phone-accessories store with two locations in Narva. Its job is to turn a Google search into a call, a route or a visit."
-        status={<Tag tone="progress">In progress · Phase 1 of 2</Tag>}
+        status={<Tag tone="progress">MVP live · Phase 2 planned</Tag>}
         snapshot={snapshot}
         links={[
-          { href: LIKEFON_REPO_URL, label: "View code on GitHub" },
           ...(LIKEFON_LIVE_URL
             ? [{ href: LIKEFON_LIVE_URL, label: "Open live site" }]
             : []),
+          { href: LIKEFON_REPO_URL, label: "View code on GitHub" },
         ]}
         linksNote={LIKEFON_LIVE_URL ? undefined : "Live site after launch"}
         media={<Screenshot item={shot("home")} framed={false} priority />}
