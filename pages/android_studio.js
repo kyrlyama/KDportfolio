@@ -3,7 +3,12 @@
 import Link from "next/link";
 
 import Carousel from "@/components/Carousel";
-import { ImagePlaceholder, Tag, caseStyles as styles } from "@/components/case";
+import {
+  ImagePlaceholder,
+  SHOW_TODOS,
+  Tag,
+  caseStyles as styles,
+} from "@/components/case";
 import { androidApps } from "@/data/androidApps";
 
 export default function AndroidStudio() {
@@ -32,7 +37,10 @@ export default function AndroidStudio() {
                   aspect="phone"
                 />
               ) : (
-                <ImagePlaceholder>[ADD SCREENSHOT]</ImagePlaceholder>
+                // в dev — заглушка, на сайте — название приложения
+                <ImagePlaceholder>
+                  {SHOW_TODOS ? "[ADD SCREENSHOT]" : app.title}
+                </ImagePlaceholder>
               )}
             </div>
             <div className={styles.appBody}>
