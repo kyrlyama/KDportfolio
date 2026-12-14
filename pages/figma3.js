@@ -49,7 +49,7 @@ const snapshot = [
   { label: "Role", value: "Designer + developer · Solo" },
   { label: "Timeline", value: <Placeholder>MONTHS</Placeholder> },
   { label: "Stack", value: "Figma, FigJam" },
-  { label: "Status", value: "Hi-fi prototype · website in progress" },
+  { label: "Status", value: "Hi-fi prototype · website MVP live" },
 ];
 
 const quickFacts = [
