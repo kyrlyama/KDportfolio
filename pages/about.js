@@ -77,10 +77,10 @@ export default function About() {
 
   <div className={styles.experienceList}>
     <article className={styles.experienceItem}>
-      <div className={styles.experienceDate}>August 2021 — present</div>
+      <div className={styles.experienceDate}>August 2021 – present</div>
 
       <div className={styles.experienceContent}>
-        <h3>Sales Consultant — Likefon OÜ</h3>
+        <h3>Sales Consultant · Likefon OÜ</h3>
         <p>
           Worked directly with customers in a phone accessories store, helping
           users choose products and understanding real customer needs, product
@@ -96,10 +96,10 @@ export default function About() {
     </article>
 
     <article className={styles.experienceItem}>
-      <div className={styles.experienceDate}>August 2024 — present</div>
+      <div className={styles.experienceDate}>August 2024 – present</div>
 
       <div className={styles.experienceContent}>
-        <h3>Product Designer (UI/UX) & Frontend Developer — Likefon OÜ</h3>
+        <h3>Product Designer (UI/UX) & Frontend Developer · Likefon OÜ</h3>
         <p>• Designed and built a web-based inventory management system from scratch (HTML, CSS/Bootstrap, JavaScript, Fetch API, JSON)
         - dynamic filtering and live stock indicators replaced manual stock checks, now used daily by store staff</p>
         <p>• Led an in-store branding refresh end to end - logo, posters, business cards - based on competitor and customer research, from brief through management approval. </p>
@@ -127,17 +127,17 @@ export default function About() {
             <section className={styles.card}>
               <h2 className={styles.cardTitle}>Education</h2>
               <p className={styles.cardText}>
-                2025 —  Estonian Entrepreneurship University of Applied Sciences. 
+                2025 · Estonian Entrepreneurship University of Applied Sciences. 
               </p> 
               <p className={styles.cardText}>
                 Bachelor of Arts in Web Technologies and Design
               </p> 
-              <p className={styles.cardText}>2022 — Narva Central Gymnasium</p>
+              <p className={styles.cardText}>2022 · Narva Central Gymnasium</p>
             </section>
 
             <section className={styles.card}>
               <h2 className={styles.cardTitle}>Creative background</h2>
-              <p className={styles.cardText}>2015–2021 — Photo studio “Positive”</p>
+              <p className={styles.cardText}>2015–2021 · Photo studio “Positive”</p>
               <p className={styles.cardText}>
                 Photography, visual composition and calm nature video editing help me
                 develop an eye for detail, framing, color, rhythm and visual storytelling.
