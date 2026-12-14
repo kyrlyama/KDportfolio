@@ -41,10 +41,10 @@ const parts = [
   {
     num: "03 · Code",
     title: "Website",
-    text: "Building the design in Next.js, TypeScript and Tailwind. Phase 1 (frontend) is done. Admin panel for promotions and services planned for Phase 2.",
+    text: "The design built in Next.js, TypeScript and Tailwind. The MVP is live in three languages. Next: an admin panel so staff can update promotions and services.",
     href: "/projects/likefon/website",
     cta: "Read the case study",
-    images: [{ src: "/figma3/web3.png", alt: "Likefon Website screens" }],
+    images: [{ src: LIKEFON_WEBSITE_IMAGE, alt: LIKEFON_WEBSITE_ALT }],
   },
 ];
 
