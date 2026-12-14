@@ -254,9 +254,9 @@ export default function Project1() {
         <H3>Screenshots</H3>
         <Screens images={screens} label="CleanseTeam website screenshots" />
         <P>
-          GitHub repository:{" "}
           <Placeholder>
-            add the correct link (the old one was “github.com/kyrlyama/...”)
+            GitHub repository: add the correct link (the old one was
+            “github.com/kyrlyama/...”)
           </Placeholder>
         </P>
       </>
