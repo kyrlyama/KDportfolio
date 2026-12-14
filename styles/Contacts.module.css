@@ -12,8 +12,8 @@
   margin: 0 auto;
 }
 
-/* Стеклянная карточка с двумя колонками */
-.glassCard {
+/* Карточка с двумя колонками (плоская, без стекла) */
+.card {
   display: grid;
   grid-template-columns: minmax(280px, 1fr) 1.6fr;
   gap: 32px;
@@ -21,10 +21,9 @@
   padding: 24px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
-  border: 1px solid rgba(255, 255, 255, 0.6);
 }
 @media (max-width: 860px) {
-  .glassCard {
+  .card {
     grid-template-columns: 1fr;
   }
 }
@@ -234,7 +233,6 @@
 :global([data-theme="dark"]) .contactItem:hover {
   background: rgba(255, 255, 255, 0.08);
 }
-:global([data-theme="dark"]) .glassCard {
-  background: rgba(17, 24, 39, 0.5);
-  border-color: rgba(255, 255, 255, 0.1);
+:global([data-theme="dark"]) .card {
+  background: var(--surface);
 }
