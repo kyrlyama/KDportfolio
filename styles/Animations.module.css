@@ -16,14 +16,3 @@
     transition: none;
   }
 }
-
-.card {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    opacity 0.25s ease;
-}
-.card:hover {
-  transform: none;
-  box-shadow: var(--shadow-card-hover);
-}
