@@ -16,6 +16,33 @@ const TAG_TONE = {
 };
 
 /** Тег-пилюля. tone: "accent" | "live" | "progress" | undefined */
+/* =====================================================================
+   ЗАГЛУШКИ: <Placeholder> и <Todo> видны только при `npm run dev`.
+   На опубликованном сайте (production) они пустые, а раздел, карточка
+   или строка snapshot, где кроме заглушки ничего нет, не показывается.
+   ===================================================================== */
+export const SHOW_TODOS = process.env.NODE_ENV !== "production";
+
+/** true, если в узле нет ничего, кроме заглушек (или он пустой). */
+function isTodo(node) {
+  if (node == null || typeof node === "boolean") return true;
+  if (typeof node === "string") return node.trim() === "";
+  if (typeof node === "number") return false;
+  if (Array.isArray(node)) return node.every(isTodo);
+  if (node.type === Placeholder || node.type === Todo) return true;
+  // карточка решения без настоящего «Chose …» — тоже заглушка
+  if (node.type === DecisionCard) return isTodo(node.props.chose);
+  const kids = node.props?.children;
+  // нет children → содержимое в props (картинки, items…), это не заглушка
+  if (kids === undefined) return false;
+  return isTodo(kids);
+}
+
+/** Спрятать ли узел: только на опубликованном сайте и только если это заглушка. */
+export function hideTodo(node) {
+  return !SHOW_TODOS && isTodo(node);
+}
+
 export function Tag({ children, tone }) {
   return (
     <span className={`${styles.tag} ${TAG_TONE[tone] ?? ""}`}>{children}</span>
@@ -85,12 +112,14 @@ export function SnapshotBox({ items, side = false }) {
     <dl
       className={`surface ${styles.snapshot} ${side ? styles.snapshotSide : ""}`}
     >
-      {items.map((item) => (
-        <div key={item.label}>
-          <dt>{item.label}</dt>
-          <dd>{item.value}</dd>
-        </div>
-      ))}
+      {items
+        .filter((item) => !hideTodo(item.value))
+        .map((item) => (
+          <div key={item.label}>
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
     </dl>
   );
 }
@@ -112,6 +141,7 @@ export function DecisionCard({
   revisit,
   children,
 }) {
+  if (hideTodo(chose)) return null;
   return (
     <article className={`surface ${styles.decision}`}>
       <h3 className={styles.decisionHead}>
@@ -126,17 +156,17 @@ export function DecisionCard({
           </>
         )}
       </h3>
-      {why && (
+      {why && !hideTodo(why) && (
         <p>
           <strong>Why:</strong> {why}
         </p>
       )}
-      {cost && (
+      {cost && !hideTodo(cost) && (
         <p>
           <strong>{costLabel}:</strong> {cost}
         </p>
       )}
-      {revisit && (
+      {revisit && !hideTodo(revisit) && (
         <p>
           <strong>Revisit when:</strong> {revisit}
         </p>
@@ -234,6 +264,7 @@ export function ImagePlaceholder({ children, className = "" }) {
 
 /** Видимая метка для фактов, которые нужно вписать */
 export function Placeholder({ children }) {
+  if (!SHOW_TODOS) return null;
   return <span className="placeholder">[{children}]</span>;
 }
 
@@ -264,7 +295,10 @@ export const PLAN = [
  * deepDive: { title, items: [строки] } — свёрнутый список этапов в конце.
  */
 export function CasePlan({ sections, nav = true, deepDive, after }) {
-  const shown = PLAN.filter((p) => sections[p.key]);
+  // пустые разделы и разделы из одних заглушек не показываются
+  const shown = PLAN.filter(
+    (p) => sections[p.key] && !hideTodo(sections[p.key]),
+  );
   const items = shown.map((p) => ({ id: p.key, label: p.title }));
 
   const body = (
@@ -381,6 +415,7 @@ export function CaseHero({
 
 /** Абзацы на плотном стекле (контраст AA) */
 export function TextPanel({ children }) {
+  if (hideTodo(children)) return null;
   return (
     <div className={`surface ${styles.textPanel}`}>
       {typeof children === "string" ? (
@@ -393,6 +428,7 @@ export function TextPanel({ children }) {
 }
 
 export function P({ children }) {
+  if (hideTodo(children)) return null;
   return <p className={styles.text}>{children}</p>;
 }
 
@@ -415,20 +451,22 @@ export function BulletList({ items, ordered = false }) {
 export function Cards({ items, cols = 3 }) {
   return (
     <div className={cols === 2 ? styles.grid2 : styles.grid3}>
-      {items.map((c) => (
-        <article key={c.title} className={`surface ${styles.miniCard}`}>
-          {c.label && <span className={styles.miniLabel}>{c.label}</span>}
-          <h3>{c.title}</h3>
-          {c.text && <p>{c.text}</p>}
-          {c.items && (
-            <ul className={styles.miniList}>
-              {c.items.map((it) => (
-                <li key={it}>{it}</li>
-              ))}
-            </ul>
-          )}
-        </article>
-      ))}
+      {items
+        .filter((c) => c.text === undefined || c.items || !hideTodo(c.text))
+        .map((c) => (
+          <article key={c.title} className={`surface ${styles.miniCard}`}>
+            {c.label && <span className={styles.miniLabel}>{c.label}</span>}
+            <h3>{c.title}</h3>
+            {c.text && <p>{c.text}</p>}
+            {c.items && (
+              <ul className={styles.miniList}>
+                {c.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
     </div>
   );
 }
@@ -738,6 +776,7 @@ export function CasePage({ children, wide = true, className = "" }) {
 
 /** Пустая секция: видимая метка, что сюда нужен факт от Кристины */
 export function Todo({ children }) {
+  if (!SHOW_TODOS) return null;
   return (
     <div className={`surface ${styles.textPanel}`}>
       <p className={styles.text}>

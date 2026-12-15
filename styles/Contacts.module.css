@@ -12,8 +12,8 @@
   margin: 0 auto;
 }
 
-/* Стеклянная карточка с двумя колонками */
-.glassCard {
+/* Карточка с двумя колонками (плоская, без стекла) */
+.card {
   display: grid;
   grid-template-columns: minmax(280px, 1fr) 1.6fr;
   gap: 32px;
@@ -21,10 +21,9 @@
   padding: 24px;
   background: var(--surface);
   box-shadow: var(--shadow-card);
-  border: 1px solid rgba(255, 255, 255, 0.6);
 }
 @media (max-width: 860px) {
-  .glassCard {
+  .card {
     grid-template-columns: 1fr;
   }
 }
@@ -45,11 +44,6 @@
   margin: 0 0 8px;
   color: var(--ink);
 }
-.p {
-  color: var(--muted);
-  line-height: 1.6;
-  margin: 0 0 16px;
-}
 
 /* Контакты/соцсети */
 .contactList {
@@ -58,39 +52,25 @@
   margin-top: 16px;
   margin-bottom: 16px;
 }
+/* строка-ссылка: только текст, без иконок */
 .contactItem {
-  display: grid;
-  grid-template-columns: 28px 1fr;
+  display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 16px;
+  padding: 16px;
   border-radius: var(--radius-m);
   background: var(--surface-2);
   color: var(--ink);
   text-decoration: none;
   box-shadow: var(--shadow-card);
-  transition:
-    transform 0.15s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: background 0.2s ease;
 }
 .contactItem:hover {
-  transform: none;
-  background: #f1f5f9;
-  box-shadow: var(--shadow-card-hover);
+  background: var(--surface-3);
 }
-.contactIcon {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-s);
-  background: var(--primary-soft);
-  box-shadow: var(--shadow-card);
-  font-weight: var(--fw-bold);
-  color: #1e293b;
+.contactItem:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
 }
-
 /* Форма */
 .form {
   display: grid;
@@ -132,7 +112,7 @@
 }
 .input:focus,
 .textarea:focus {
-  border-color: #c4b5fd;
+  border-color: var(--primary);
   box-shadow: var(--focus-ring);
 }
 .textarea {
@@ -158,17 +138,21 @@
   font-weight: var(--fw-bold);
   cursor: pointer;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
+    background 0.2s ease,
     opacity 0.2s ease;
   box-shadow: var(--shadow-card);
 }
 .button:hover {
-  transform: none;
+  background: var(--primary-hover);
 }
 .button:active {
-  transform: translateY(-1px);
+  background: var(--primary-active);
 }
+.button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
 .isLoading {
   opacity: 0.8;
   cursor: default;
@@ -182,14 +166,14 @@
   border-radius: var(--radius-m);
 }
 .alertOk {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
 }
 .alertErr {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background: var(--error-soft);
+  color: var(--error);
+  border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
 }
 
 .microcopy {
@@ -205,18 +189,18 @@
   gap: 8px;
   padding: 8px 16px;
   border-radius: var(--radius-pill);
-  background: #ecfdf5;
-  color: #065f46;
+  background: var(--success-soft);
+  color: var(--success);
   font-size: var(--fz-small);
   font-weight: var(--fw-bold);
-  border: 1px solid #a7f3d0;
+  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
   margin-bottom: 8px;
 }
 .statusDot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--success);
   box-shadow: var(--focus-ring);
 }
 
@@ -232,9 +216,8 @@
   background: var(--surface);
 }
 :global([data-theme="dark"]) .contactItem:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-3);
 }
-:global([data-theme="dark"]) .glassCard {
-  background: rgba(17, 24, 39, 0.5);
-  border-color: rgba(255, 255, 255, 0.1);
+:global([data-theme="dark"]) .card {
+  background: var(--surface);
 }

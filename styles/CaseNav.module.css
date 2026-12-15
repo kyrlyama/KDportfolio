@@ -18,9 +18,18 @@
 .caseNav a:hover {
   color: var(--ink);
 }
+/* активный раздел: пара токенов фон + текст на нём,
+   в светлой теме тёмная плашка, в тёмной светлая */
 .caseNav a.active {
-  background: var(--ink);
-  color: var(--bg-base);
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+.caseNav a.active:hover {
+  color: var(--on-secondary);
+}
+.caseNav a:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
 }
 
 @media (max-width: 980px) {
@@ -33,7 +42,4 @@
   .caseNav a {
     flex: 0 0 auto;
   }
-}
-[data-theme="dark"] .caseNav a.active {
-  color: var(--ink);
 }

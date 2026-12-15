@@ -381,6 +381,7 @@
 /* Figma 3 mobile adaptation */
 
 @media (max-width: 760px) {
+
   .imageLightbox {
     padding: 8px;
   }

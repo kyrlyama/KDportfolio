@@ -1,6 +1,7 @@
 // components/AndroidAppPage.js — compact PROJECT PLAN for one Android app:
 // Context → Development (features, stack, screenshots) → What I'd improve.
 import {
+  SHOW_TODOS,
   CaseHero,
   CasePage,
   CasePlan,
@@ -33,7 +34,8 @@ export default function AndroidAppPage({ app }) {
             { title: "Technology Stack", items: app.stack },
           ]}
         />
-        <H3>Screenshots</H3>
+        {/* без скриншотов на сайте этого блока нет; в dev видна заглушка */}
+        {(app.images.length > 0 || SHOW_TODOS) && <H3>Screenshots</H3>}
         {app.images.length > 0 ? (
           <Screens
             images={app.images.map((src, i) => ({
@@ -44,12 +46,12 @@ export default function AndroidAppPage({ app }) {
             phone
           />
         ) : (
-          <ImagePlaceholder>[ADD SCREENSHOT]</ImagePlaceholder>
+          SHOW_TODOS && <ImagePlaceholder>[ADD SCREENSHOT]</ImagePlaceholder>
         )}
         <P>
-          GitHub repository:{" "}
           <Placeholder>
-            add the link (the old button pointed to github.com)
+            GitHub repository: add the link (the old button pointed to
+            github.com)
           </Placeholder>
         </P>
       </>
