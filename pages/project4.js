@@ -252,7 +252,7 @@ export default function Project4() {
     <CasePage>
       <CaseHero
         eyebrow="Commercial · Full-stack · Likefon"
-        title="Stock Tracker — inventory for a screen-protector store"
+        title="Stock Tracker: inventory for a screen-protector store"
         result="A full-stack web application for tracking screen protector stock across two store locations, replacing a manual, paper-based process with a live, database-backed tool used daily by staff."
         snapshot={snapshot}
         links={[

@@ -62,13 +62,13 @@ export default function Skills() {
   ];
 
   const APPROACHES = [
-    "User Research — collecting insights through interviews, surveys, and observations.",
-    "Personas & Empathy Maps — defining user needs, emotions, and motivations.",
-    "Customer Journey Mapping — visualizing user flows and identifying pain points.",
-    "Information Architecture — organizing content and navigation in a clear way.",
-    "Wireframing & Prototyping — from low-fidelity sketches to high-fidelity interactive Figma prototypes.",
-    "Usability Testing — validating ideas with users and iterating designs.",
-    "Design Systems & UI Guidelines — ensuring consistency across the product.",
+    "User Research: collecting insights through interviews, surveys, and observations.",
+    "Personas & Empathy Maps: defining user needs, emotions, and motivations.",
+    "Customer Journey Mapping: visualizing user flows and identifying pain points.",
+    "Information Architecture: organizing content and navigation in a clear way.",
+    "Wireframing & Prototyping: from low-fidelity sketches to high-fidelity interactive Figma prototypes.",
+    "Usability Testing: validating ideas with users and iterating designs.",
+    "Design Systems & UI Guidelines: ensuring consistency across the product.",
   ];
 
   const CORE = [
@@ -156,7 +156,7 @@ export default function Skills() {
                 >
                   <div className={styles.langRow}>
                     <span className={styles.langName}>{l.name}</span>
-                    <span className={styles.langSep}>—</span>
+                    <span className={styles.langSep}>·</span>
                     <span className={styles.langLevel}>{l.level}</span>
                   </div>
                 </div>
@@ -216,11 +216,11 @@ export default function Skills() {
 }
 
 function highlightLead(str) {
-  const [lead, rest] = str.split(" — ");
+  const [lead, rest] = str.split(": ");
   return (
     <>
       <span className={styles.lead}>{lead}</span>
-      {rest ? <span className={styles.lineText}> — {rest}</span> : null}
+      {rest ? <span className={styles.lineText}>: {rest}</span> : null}
     </>
   );
 }

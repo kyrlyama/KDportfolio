@@ -4,7 +4,7 @@ export const androidApps = [
   {
     slug: "translator",
     href: "/androidstudio1",
-    title: "Translator — Android Studio App",
+    title: "Translator · Android Studio App",
     short:
       "Multilingual translator (RU/EN/EE/DE) with history, Material Design UI and simple cloud sync. Focus on clean UX and fast input.",
     description:
@@ -32,7 +32,7 @@ export const androidApps = [
   {
     slug: "calculator",
     href: "/androidstudio2",
-    title: "Calculator — Android Studio App",
+    title: "Calculator · Android Studio App",
     short:
       "Mobile calculator with basic operations, polished layout and responsive keypad. Built with Kotlin and Material components.",
     description:
@@ -55,7 +55,7 @@ export const androidApps = [
   {
     slug: "currency-converter",
     href: "/androidstudio3",
-    title: "EUR → USD — Currency Converter",
+    title: "EUR → USD · Currency Converter",
     short:
       "Simple currency converter demonstrating input validation, formatting and instant conversion. Lightweight UI and clear states.",
     description:

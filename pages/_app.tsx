@@ -31,55 +31,55 @@ const roboto = Roboto({
 
 const SITE_URL = "https://kdportfolio-ecru.vercel.app";
 const DEFAULT_DESCRIPTION =
-  "Kristina Dunajeva — Frontend Developer and UI/UX Designer. Portfolio of responsive websites, interfaces, Figma case studies, and practical web projects.";
+  "Kristina Dunajeva, Frontend Developer and UI/UX Designer. Portfolio of responsive websites, interfaces, Figma case studies, and practical web projects.";
 
 const PAGE_META = {
   "/": {
-    title: "Kristina Dunajeva — Frontend Developer & UI/UX Designer",
+    title: "Kristina Dunajeva · Frontend Developer & UI/UX Designer",
     description: DEFAULT_DESCRIPTION,
   },
   "/about": {
-    title: "About — Kristina Dunajeva",
+    title: "About · Kristina Dunajeva",
     description:
       "About Kristina Dunajeva, a Frontend Developer with UI/UX design skills and experience connecting design with implementation.",
   },
   "/projects": {
-    title: "Projects — Kristina Dunajeva",
+    title: "Projects · Kristina Dunajeva",
     description:
       "Selected web, UI/UX, Figma, Android, and visual design projects by Kristina Dunajeva.",
   },
   "/websites": {
-    title: "Websites — Kristina Dunajeva",
+    title: "Websites · Kristina Dunajeva",
     description:
       "Frontend website projects including Stock Tracker, CleanseTeam, and creative freelance sites.",
   },
   "/figma": {
-    title: "Figma Projects — Kristina Dunajeva",
+    title: "Figma Projects · Kristina Dunajeva",
     description:
       "UI/UX and Figma case studies covering research, user flows, wireframes, visual design, and prototyping.",
   },
   "/android_studio": {
-    title: "Android Projects — Kristina Dunajeva",
+    title: "Android Projects · Kristina Dunajeva",
     description:
       "Android Studio projects built during web and mobile development studies.",
   },
   "/uiux": {
-    title: "UI/UX Case Studies — Kristina Dunajeva",
+    title: "UI/UX Case Studies · Kristina Dunajeva",
     description:
       "UI/UX case studies covering research, information architecture, visual design, and practical implementation.",
   },
   "/illustrator": {
-    title: "Visual Design — Kristina Dunajeva",
+    title: "Visual Design · Kristina Dunajeva",
     description:
       "Visual design work including posters, branding materials, illustration, and digital compositions.",
   },
   "/contacts": {
-    title: "Contact — Kristina Dunajeva",
+    title: "Contact · Kristina Dunajeva",
     description:
       "Get in touch with Kristina Dunajeva about frontend, UI/UX, and hybrid design-development opportunities.",
   },
   "/projects/likefon": {
-    title: "Likefon — Brand, UX and Website",
+    title: "Likefon · Brand, UX and Website",
     description:
       "Likefon client project: brand refresh, UX case study and a Next.js website for a phone-accessories shop in Narva.",
   },
@@ -89,101 +89,101 @@ const PAGE_META = {
       "How the Likefon website is built: Next.js, TypeScript, Tailwind CSS and next-intl, a data layer ready for Supabase, and SEO in three languages.",
   },
   "/projects/stock-tracker": {
-    title: "Stock Tracker — Kristina Dunajeva",
+    title: "Stock Tracker · Kristina Dunajeva",
     description:
       "Frontend inventory management project built around a real store workflow.",
   },
   "/uiux/travel-app": {
-    title: "Travel Planning App — UI/UX Case Study",
+    title: "Travel Planning App · UI/UX Case Study",
     description:
       "Research-driven Figma concept for planning trips with friends.",
   },
   "/uiux/shop-redesign": {
-    title: "Like store Redesign — UI/UX Case Study",
+    title: "Like store Redesign · UI/UX Case Study",
     description:
       "Visual identity and in-store experience redesign for Likefon.",
   },
   "/uiux/cleaning-website": {
-    title: "Cleaning Website — UI/UX Case Study",
+    title: "Cleaning Website · UI/UX Case Study",
     description:
       "UX/UI case study for a cleaning service website and booking flow.",
   },
   "/uiux/gift-helper": {
-    title: "Gift Helper — UI/UX Case Study",
+    title: "Gift Helper · UI/UX Case Study",
     description:
       "Figma case study for a calmer, more accessible gift selection experience.",
   },
   "/uiux/likefon-prototype": {
-    title: "Likefon Website Prototype — UI/UX Case Study",
+    title: "Likefon Website Prototype · UI/UX Case Study",
     description: "Commercial Figma prototype for the Likefon website redesign.",
   },
   "/android/translator": {
-    title: "Translator — Android App",
+    title: "Translator · Android App",
     description:
       "Android translator app project built with Java and Material Design.",
   },
   "/android/calculator": {
-    title: "Calculator — Android App",
+    title: "Calculator · Android App",
     description:
       "Android calculator app project built with Kotlin and Material components.",
   },
   "/android/currency-converter": {
-    title: "Currency Converter — Android App",
+    title: "Currency Converter · Android App",
     description:
       "Android currency converter project with validation and locale-aware formatting.",
   },
   "/skills": {
-    title: "Skills — Kristina Dunajeva",
+    title: "Skills · Kristina Dunajeva",
     description:
       "Frontend, UI/UX and practical product-building skills: React, Next.js, Figma, and the tools behind them.",
   },
   "/project1": {
-    title: "CleanseTeam — Website Case Study",
+    title: "CleanseTeam · Website Case Study",
     description:
       "A cleaning service website with a booking flow, transparent pricing and a conversion-focused structure.",
   },
   "/project2": {
-    title: "Space Website — Educational Planet Explorer",
+    title: "Space Website · Educational Planet Explorer",
     description:
       "An educational website about the Solar System with planet pages, tables, and an interactive quiz.",
   },
   "/project3": {
-    title: "Music Portal — Artist Discovery Website",
+    title: "Music Portal · Artist Discovery Website",
     description:
       "A music discovery web application that helps users find musicians by year, genre, and region.",
   },
   "/project4": {
-    title: "Stock Tracker — Screen Protector Inventory",
+    title: "Stock Tracker · Screen Protector Inventory",
     description:
       "A full-stack inventory management system for tracking screen protector stock across two store locations.",
   },
   "/androidstudio1": {
-    title: "Translator — Android Studio App",
+    title: "Translator · Android Studio App",
     description:
       "Multilingual translator (RU/EN/EE/DE) with history, Material Design UI and simple cloud sync.",
   },
   "/androidstudio2": {
-    title: "Calculator — Android Studio App",
+    title: "Calculator · Android Studio App",
     description:
       "Mobile calculator with basic operations, polished layout and a responsive keypad.",
   },
   "/androidstudio3": {
-    title: "Currency Converter — Android Studio App",
+    title: "Currency Converter · Android Studio App",
     description:
       "Simple currency converter demonstrating input validation, formatting and instant conversion.",
   },
   "/figma1": {
-    title: "Travel Planning App — Figma Case Study",
+    title: "Travel Planning App · Figma Case Study",
     description:
       "A prototype for an app that helps friends plan group trips: budgets, AI recommendations, swipe decisions.",
   },
   "/figma2": {
-    title: "Gift Helper — Figma Case Study",
+    title: "Gift Helper · Figma Case Study",
     description:
       "A mobile app that helps users find the perfect gift based on age, budget, hobbies and occasion.",
   },
   "/figma3": {
-    title: "Likefon Marketing Website — Figma Case Study",
+    title: "Likefon Marketing Website · Figma Case Study",
     description:
       "A Figma case study plan for a marketing website that improves Likefon's online visibility in Narva.",
   },
@@ -192,7 +192,7 @@ const PAGE_META = {
 function getMeta(pathname: string) {
   return (
     PAGE_META[pathname as keyof typeof PAGE_META] ?? {
-      title: "Kristina Dunajeva — Portfolio",
+      title: "Kristina Dunajeva · Portfolio",
       description: DEFAULT_DESCRIPTION,
     }
   );

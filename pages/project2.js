@@ -164,7 +164,7 @@ export default function Project2() {
       <CaseHero
         back={{ href: "/websites", label: "Back to Websites" }}
         eyebrow="Freelance · Frontend project"
-        title="Space Website — Educational Planet Explorer"
+        title="Space Website: Educational Planet Explorer"
         result="An educational website about space and the planets of the Solar System. The project combines informational pages, planet characteristics, visual content, and an interactive quiz to help users learn in a more engaging way."
         snapshot={snapshot}
         links={[{ href: repoUrl, label: "GitHub repository" }]}

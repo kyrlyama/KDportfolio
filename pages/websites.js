@@ -22,23 +22,29 @@ const projects = [
     title: "CleanseTeam",
     slug: "project1",
     label: "Freelance",
-    description:"Trial website template for a cleaning company, with a booking flow, pricing clarity, and conversion-focused structure.",
+    description:
+      "Trial website template for a cleaning company, with a booking flow, pricing clarity, and conversion-focused structure.",
     images: ["/project1.png", "/project12.png", "/project13.png"],
   },
-    {
+  {
     title: "Practical experience",
     slug: "project4",
     label: "Commercial project · Likefon",
     description:
-    "Inventory management web app designed and built for Likefon's daily store workflow as part of my Product Designer & Frontend Developer role.",
-    images: ["/project40.png", "/project41.png", "/project42.png" , "/project43.png"],
+      "Inventory management web app designed and built for Likefon's daily store workflow as part of my Product Designer & Frontend Developer role.",
+    images: [
+      "/project40.png",
+      "/project41.png",
+      "/project42.png",
+      "/project43.png",
+    ],
   },
   {
     title: "Choose your musician",
     slug: "project3",
     label: "Freelance",
     description:
-"Experimental, music-themed creative project — an interactive quiz experience that selects a musician from a library based on user answers.",
+      "Experimental, music-themed creative project: an interactive quiz experience that selects a musician from a library based on user answers.",
     images: ["/project3.png", "/project31.png", "/project32.png"],
   },
   {
@@ -46,8 +52,8 @@ const projects = [
     slug: "project2",
     label: "Freelance",
     description:
-      "Experimental, space-themed creative project — an educational site with playful quiz interactions.",
-      images: [
+      "Experimental, space-themed creative project: an educational site with playful quiz interactions.",
+    images: [
       "/project2.png",
       "/project21.png",
       "/project22.png",
@@ -71,7 +77,15 @@ function ProjectBlock({ title, label, description, images, reverse, slug }) {
       )}
 
       <div className={styles.text}>
-        <span style={{ fontSize: 12, fontWeight: 800, color: "#6b7280", letterSpacing: ".08em", textTransform: "uppercase" }}>
+        <span
+          style={{
+            fontSize: 12,
+            fontWeight: 800,
+            color: "var(--muted)",
+            letterSpacing: ".08em",
+            textTransform: "uppercase",
+          }}
+        >
           {label}
         </span>
         <h2 className={styles.title}>{title}</h2>
@@ -79,7 +93,7 @@ function ProjectBlock({ title, label, description, images, reverse, slug }) {
         <Link
           href={`/${slug}`}
           className={styles.btn}
-          aria-label={`${title} — details`}
+          aria-label={`${title}: details`}
         >
           See more details
         </Link>

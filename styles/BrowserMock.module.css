@@ -20,7 +20,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #d1d5db;
+  background: var(--line-strong);
 }
 .url {
   margin-left: 8px;

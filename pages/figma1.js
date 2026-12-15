@@ -391,7 +391,7 @@ export default function Figma1() {
 
         <H3>User Scenarios</H3>
         <P>
-          Scenarios describe the flow from intent — “Let’s plan a trip” — to
+          Scenarios describe the flow from intent (“Let’s plan a trip”) to
           choosing destinations, agreeing on activities, splitting budget and
           confirming the final shared plan.
         </P>

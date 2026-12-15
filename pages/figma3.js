@@ -49,7 +49,7 @@ const snapshot = [
   { label: "Role", value: "Designer + developer · Solo" },
   { label: "Timeline", value: <Placeholder>MONTHS</Placeholder> },
   { label: "Stack", value: "Figma, FigJam" },
-  { label: "Status", value: "Hi-fi prototype · website in progress" },
+  { label: "Status", value: "Hi-fi prototype · website MVP live" },
 ];
 
 const quickFacts = [
@@ -83,11 +83,11 @@ const projectFocus = [
 
 const targetAudiences = [
   {
-    title: "Primary audience — 35–60",
+    title: "Primary audience: 35–60",
     text: "Prefer shopping offline and value personal consultation. Their main fear is buying the wrong accessory online, so trust and in-store guidance matter more than speed.",
   },
   {
-    title: "Secondary audience — 18–35",
+    title: "Secondary audience: 18–35",
     text: "Research prices and options online, then visit the store to buy quickly. Long delivery times elsewhere push them toward a store that can fulfill urgent needs on the spot.",
   },
 ];
@@ -155,17 +155,17 @@ const painPointGroups = [
 const personaImages = [
   {
     src: "/figma3/persona1.png",
-    title: "Persona — Anna",
+    title: "Persona: Anna",
     text: "Primary 35+ offline buyer who needs personal consultation, clear prices, and confidence that the accessory fits her phone.",
   },
   {
     src: "/figma3/persona2.png",
-    title: "Persona — Marina",
+    title: "Persona: Marina",
     text: "Research-online-buy-offline user who compares prices and product details before visiting the physical store.",
   },
   {
     src: "/figma3/person3.png",
-    title: "Persona — Oleg",
+    title: "Persona: Oleg",
     text: "Loyal deal seeker who looks for current discounts, bundles, and competitive prices before recommending the store.",
   },
 ];
@@ -197,24 +197,24 @@ const uxRequirementLinks = [
 const journeyMapImages = [
   {
     src: "/figma3/customermapAnna.png",
-    title: "Customer Journey Map — Anna",
+    title: "Customer Journey Map: Anna",
     text: "Shows the offline buyer path from phone protection need to store consultation, website research, and confident purchase.",
   },
   {
     src: "/figma3/customermapMarina.png",
-    title: "Customer Journey Map — Marina",
+    title: "Customer Journey Map: Marina",
     text: "Documents the online comparison journey where website catalog, photos, and availability help her decide faster.",
   },
   {
     src: "/figma3/customermapOleg.png",
-    title: "Customer Journey Map — Oleg",
+    title: "Customer Journey Map: Oleg",
     text: "Highlights the deal-seeking path where promotions and bundle visibility become the main conversion opportunity.",
   },
 ];
 
 const journeyMaps = [
   {
-    title: "Anna — Offline buyer",
+    title: "Anna · Offline buyer",
     rows: [
       [
         "Problem",
@@ -255,19 +255,19 @@ const journeyMaps = [
         "Purchase",
         "Returns and buys",
         "Feels confident",
-        "—",
+        "None",
         "Screen protector installation",
       ],
     ],
   },
   {
-    title: "Marina — Research online → buy offline",
+    title: "Marina · Research online → buy offline",
     rows: [
       [
         "Problem",
         "Wants a new phone case",
         "I want something nice and reliable.",
-        "—",
+        "None",
         "Show new arrivals",
       ],
       [
@@ -295,26 +295,26 @@ const journeyMaps = [
         "Store visit",
         "Travels to the store",
         "I already know what I want.",
-        "—",
+        "None",
         "Faster decision making",
       ],
       [
         "Purchase",
         "Buys the accessory",
         "Satisfaction",
-        "—",
+        "None",
         "Installation service",
       ],
     ],
   },
   {
-    title: "Oleg — Deal-seeking loyal customer",
+    title: "Oleg · Deal-seeking loyal customer",
     rows: [
       [
         "Problem",
         "Wants accessories",
         "Maybe there are discounts.",
-        "—",
+        "None",
         "Promotions section",
       ],
       [
@@ -342,14 +342,14 @@ const journeyMaps = [
         "Store visit",
         "Goes to the store",
         "I already know what to buy.",
-        "—",
+        "None",
         "Faster purchase",
       ],
       [
         "Purchase",
         "Buys accessories",
         "Satisfaction",
-        "—",
+        "None",
         "Save money through deals",
       ],
     ],
@@ -371,7 +371,7 @@ const keyDecisions = [
   {
     chose: "Products grouped by phone model",
     over: "a flat category list",
-    why: 'The "phone model filtering" hypothesis tested well, so the catalog groups products by model instead of a flat category list — this prevents users from choosing an incompatible accessory.',
+    why: 'The "phone model filtering" hypothesis tested well, so the catalog groups products by model instead of a flat category list. This prevents users from choosing an incompatible accessory.',
   },
   {
     chose: "Large banner-style promotion blocks",
@@ -397,7 +397,7 @@ const sitemap = [
     ],
   },
   {
-    title: "Catalog — shop by phone model",
+    title: "Catalog: shop by phone model",
     items: [
       "Phone Cases: iPhone 11–17, Samsung A/S Series, Xiaomi Mi/Redmi/Note",
       "Screen Protectors: iPhone, Samsung, Xiaomi",
@@ -661,22 +661,22 @@ const stateCards = [
 const edgeCaseImages = [
   {
     src: "/figma3/edgecase1.png",
-    title: "Edge case — phone model not found",
+    title: "Edge case: phone model not found",
     text: "Explains what happens when the selected phone model is missing and redirects users to another model or contact option.",
   },
   {
     src: "/figma3/edgecase2.png",
-    title: "Edge case — promotion expired",
+    title: "Edge case: promotion expired",
     text: "Prevents confusion when a seasonal offer is no longer available and suggests current promotions instead.",
   },
   {
     src: "/figma3/edgecase3.png",
-    title: "Edge case — no accessories available",
+    title: "Edge case: no accessories available",
     text: "Clarifies out-of-stock or missing accessory situations and keeps users in the catalog flow.",
   },
   {
     src: "/figma3/edgecase4.png",
-    title: "Edge case — service unavailable",
+    title: "Edge case: service unavailable",
     text: "Shows how the interface communicates temporary service limitations without creating a dead end.",
   },
 ];
@@ -732,17 +732,17 @@ const finalPolish = [
 
 // Collapsed deep dive = the original 11 stages (list only)
 const stages = [
-  "Stage 1 — Product framing & problem definition (Discovery document for PDF / Notion)",
-  "Stage 2 — Research & hypotheses (interviews, pain points, personas, JTBD, journey maps)",
-  "Stage 3 — Information architecture (UX block ready in Figma + FigJam)",
-  "Stage 4 — Wireframes + UX decisions",
-  "Stage 5 — Design system",
-  "Stage 6 — High-fidelity UI + prototype",
-  "Stage 7 — Main user flow",
-  "Stage 8 — Edge, empty, and error states",
-  "Stage 9 — Technical planning",
-  "Stage 10 — SEO + performance + optimization",
-  "Stage 11 — Retrospective",
+  "Stage 1: Product framing & problem definition (Discovery document for PDF / Notion)",
+  "Stage 2: Research & hypotheses (interviews, pain points, personas, JTBD, journey maps)",
+  "Stage 3: Information architecture (UX block ready in Figma + FigJam)",
+  "Stage 4: Wireframes + UX decisions",
+  "Stage 5: Design system",
+  "Stage 6: High-fidelity UI + prototype",
+  "Stage 7: Main user flow",
+  "Stage 8: Edge, empty, and error states",
+  "Stage 9: Technical planning",
+  "Stage 10: SEO + performance + optimization",
+  "Stage 11: Retrospective",
 ];
 
 export default function Figma3() {
@@ -781,7 +781,7 @@ export default function Figma3() {
         <H3>Value proposition</H3>
         <P>
           Likefon offers reliable accessories, professional installation, and
-          trusted in-store service — a safe and convenient alternative to buying
+          trusted in-store service: a safe and convenient alternative to buying
           accessories from unknown online stores.
         </P>
         <Cards cols={2} items={targetAudiences} />
@@ -928,7 +928,7 @@ export default function Figma3() {
     decisions: (
       <>
         <P>
-          Three decisions came directly out of the research above — not from
+          Three decisions came directly out of the research above, not from
           personal taste, but from a hypothesis, a pain point, or the business
           goal.
         </P>
@@ -1013,7 +1013,7 @@ export default function Figma3() {
         />
         <TokenGroups groups={colorTokenGroups} />
         <TypeScale
-          title="Typography — Manrope"
+          title="Typography: Manrope"
           intro="Readable hierarchy for a local-store website with catalog and service content."
           items={typographyScale}
           fontClass={manrope.className}
@@ -1112,9 +1112,8 @@ export default function Figma3() {
     development: (
       <>
         <P>
-          Technical plan for building this design. The website itself is in
-          progress — see the{" "}
-          <Link href="/projects/likefon">Likefon project page</Link>.
+          Technical plan for building this design. The website MVP is now live.
+          See the <Link href="/projects/likefon">Likefon project page</Link>.
         </P>
         <H3>Technical planning</H3>
         <Cards cols={2} items={techItems.map((t) => ({ title: t }))} />
@@ -1160,11 +1159,11 @@ export default function Figma3() {
       <p>
         This is a commercial project for Likefon: a customer-facing website so
         people know what is available in the offline store before they visit.
-        Online payment and checkout are intentionally out of scope — the goal is
-        not e-commerce, it is increasing offline foot traffic and growing the
-        store&apos;s customer base. The catalog structure and promotions layout
-        map directly to the two tested hypotheses above, and every screen ties
-        back to one KPI: getting a search visitor into the physical store.
+        Online payment and checkout are out of scope on purpose. The goal is
+        more visits to the offline store and a bigger customer base for the
+        store. The catalog structure and promotions layout map directly to the
+        two tested hypotheses above, and every screen ties back to one KPI:
+        getting a search visitor into the physical store.
       </p>
     ),
 
@@ -1194,7 +1193,7 @@ export default function Figma3() {
       <CaseHero
         back={{ href: "/projects/likefon", label: "Back to Likefon project" }}
         eyebrow="Commercial Project · Likefon · UX case study"
-        title="Likefon — marketing website for a phone accessories store"
+        title="Likefon: marketing website for a phone accessories store"
         result="A UX/UI plan for a marketing and informational website that helps Likefon increase online visibility, explain services, promote accessories, and convert Google search traffic into physical store visits in Narva."
         snapshot={snapshot}
         links={[

@@ -22,7 +22,7 @@ const commercial = [
     size: "large",
     image: LIKEFON_WEBSITE_IMAGE,
     imageAlt: LIKEFON_WEBSITE_ALT,
-    placeholder: "[Likefon website screenshot — coming soon]",
+    placeholder: "[Likefon website screenshot, coming soon]",
     tags: [
       { label: "Client project", tone: "accent" },
       { label: "Brand" },
