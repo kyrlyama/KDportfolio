@@ -1,5 +1,5 @@
 /* =========================
-   Floating glass island navbar
+   Floating island navbar — solid surface, tokens only (no glass)
    ========================= */
 
 .nav {
@@ -9,150 +9,87 @@
   z-index: 10001;
   width: min(calc(100% - 32px), 920px);
   transform: translateX(-50%);
-  color: #111827;
-  font: inherit;
-  letter-spacing: inherit;
+  color: var(--ink);
   pointer-events: none;
-  animation: navFloatIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .row {
   position: relative;
-  isolation: isolate;
   min-height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--sp-16);
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  padding: 9px 12px;
-  border-radius: 999px;
+  padding: var(--sp-8) var(--sp-16);
+  border-radius: var(--radius-pill);
   pointer-events: auto;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.82), transparent 31%),
-    radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.52), transparent 28%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.18));
-  border: 1px solid rgba(255, 255, 255, 0.54);
-  box-shadow:
-    0 24px 70px rgba(15, 23, 42, 0.16),
-    0 8px 24px rgba(15, 23, 42, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78),
-    inset 0 -18px 38px rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-}
-
-.row::before {
-  content: "";
-  position: absolute;
-  inset: 1px 1px auto 1px;
-  height: 48%;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
-  pointer-events: none;
-  z-index: -1;
-}
-
-.row::after {
-  content: "";
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  left: 18px;
-  top: -64px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  filter: blur(10px);
-  pointer-events: none;
-  z-index: -1;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
 }
 
 .logo {
-  position: relative;
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
   width: 44px;
   height: 44px;
-  color: #111827;
+  color: var(--ink);
   text-decoration: none;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.26);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 10px 26px rgba(15, 23, 42, 0.1);
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--dur) var(--ease);
 }
 
 .logo:hover {
-  transform: translateY(-1px) scale(1.03);
-  background: rgba(255, 255, 255, 0.46);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 14px 34px rgba(15, 23, 42, 0.14);
+  background: var(--surface-2);
 }
 
 .linksDesktop {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--sp-4);
   flex-wrap: nowrap;
 }
 
 .navLink {
   position: relative;
-  color: rgba(17, 24, 39, 0.78);
+  color: var(--body);
   text-decoration: none;
-  font: inherit;
-  letter-spacing: inherit;
-  padding: 12px 16px;
-  border-radius: 999px;
+  font-size: var(--fz-small);
+  font-weight: var(--fw-medium);
+  padding: var(--sp-12) var(--sp-16);
+  border-radius: var(--radius-pill);
   transition:
-    color 0.22s ease,
-    background 0.22s ease,
-    box-shadow 0.22s ease,
-    transform 0.22s ease;
-}
-
-.navLink::before {
-  content: "";
-  position: absolute;
-  inset: 1px;
-  border-radius: inherit;
-  opacity: 0;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.22));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    0 10px 28px rgba(15, 23, 42, 0.1);
-  transition: opacity 0.22s ease;
-  z-index: -1;
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
 }
 
 .navLink:hover {
-  color: #111827;
-  transform: translateY(-1px);
-}
-
-.navLink:hover::before,
-.active::before {
-  opacity: 1;
+  color: var(--ink);
+  background: var(--surface-2);
 }
 
 .active {
-  color: #111827;
-  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  font-weight: var(--fw-semibold);
+}
+
+.themeToggleSlot {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
 }
 
 .menuBtn {
   display: none;
+}
+
+.navLink:active {
+  background: var(--surface-3);
 }
 
 .navSpacer {
@@ -166,17 +103,6 @@
   display: none !important;
 }
 
-@keyframes navFloatIn {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -18px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
-  }
-}
-
 @media (max-width: 880px) {
   .nav {
     top: 12px;
@@ -186,7 +112,7 @@
   .row {
     width: 100%;
     min-height: 58px;
-    padding: 7px 8px 7px 12px;
+    padding: 8px 8px 8px 16px;
   }
 
   .linksDesktop {
@@ -201,13 +127,13 @@
     flex: 0 0 auto;
     width: 46px;
     height: 46px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.28);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.74),
-      0 12px 30px rgba(15, 23, 42, 0.14);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface-1);
     cursor: pointer;
+  }
+  .menuBtn:active {
+    background: var(--surface-3);
   }
 
   .menuBtn span {
@@ -218,7 +144,7 @@
     width: 23px;
     height: 2px;
     border-radius: 999px;
-    background: #111827;
+    background: var(--ink);
     transform-origin: center;
     transition:
       transform 0.25s ease,
@@ -276,43 +202,37 @@
 
   .sheet {
     display: grid !important;
-    gap: 8px;
+    gap: var(--sp-8);
     max-width: 520px;
     margin: 0 auto;
-    padding: 12px;
-    border-radius: 28px;
-    background:
-      radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.82), transparent 32%),
-      linear-gradient(135deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.2));
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    box-shadow:
-      0 24px 70px rgba(15, 23, 42, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    padding: var(--sp-16);
+    border-radius: var(--radius-xl);
+    background: var(--surface-1);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-pop);
   }
 
   .item {
     display: block !important;
     text-align: center;
-    color: rgba(17, 24, 39, 0.82);
+    color: var(--body);
     text-decoration: none;
-    font: inherit;
-    letter-spacing: inherit;
-    padding: 13px 16px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.24);
+    font-weight: var(--fw-medium);
+    padding: var(--sp-16);
+    border-radius: var(--radius-pill);
     transition:
-      transform 0.18s ease,
-      background 0.18s ease,
-      color 0.18s ease;
+      background-color var(--dur) var(--ease),
+      color var(--dur) var(--ease);
   }
 
-  .item:hover,
+  .item:hover {
+    color: var(--ink);
+    background: var(--surface-2);
+  }
   .itemActive {
-    color: #111827;
-    background: rgba(255, 255, 255, 0.66);
-    transform: translateY(-1px);
+    color: var(--primary);
+    background: var(--primary-soft);
+    font-weight: var(--fw-semibold);
   }
 
   .navSpacer {

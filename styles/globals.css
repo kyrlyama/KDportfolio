@@ -1,61 +1,408 @@
-/* ====== БАЗОВЫЕ ПЕРЕМЕННЫЕ ====== */
+/* =====================================================================
+   DESIGN SYSTEM — Kristina Dunajeva portfolio
+   Spec: DESIGN-SYSTEM.md. Every color, size, radius and shadow on the
+   site comes from these tokens. Do not write raw values in modules.
+   ===================================================================== */
 :root {
-  --nav-h: 60px;
+  /* ---------- 1. COLOR ---------- */
+  /* Primary — brand violet. Main actions, links, active states. */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-active: #5b21b6;
+  --primary-soft: #f2ecfe; /* selected chip, soft tag background */
+  --primary-soft-hover: #e9dffd;
+  --on-primary: #ffffff; /* text/icons on primary */
+
+  /* Secondary — ink. Second-level actions (dark button). */
+  --secondary: #111827;
+  --secondary-hover: #1f2937;
+  --secondary-active: #374151;
+  --on-secondary: #ffffff;
+
+  /* Neutrals: text */
+  --ink: #111827; /* headings, primary text */
+  --body: #374151; /* paragraphs */
+  --muted: #6b7280; /* captions, meta */
+  --text: var(--ink);
+
+  /* Neutrals: surfaces & lines. Flat, opaque, no glass. */
+  --surface-1: #fcfcfd; /* cards, panels, nav */
+  --surface-2: #f4f3f8; /* insets, table heads, hover on ghost */
+  --surface-3: #ebe9f2; /* pressed */
+  --line: #e5e4ec; /* borders */
+  --line-strong: #d1d0db;
+  --surface: var(--surface-1); /* legacy alias */
+
+  /* Semantic */
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --warning-soft: #fef3c7;
+  --error: #b91c1c;
+  --error-soft: #fee2e2;
+
+  /* States */
+  --disabled-bg: #ebe9f2;
+  --disabled-text: #9ca3af;
+
+  /* text on the dark panels (Result, Connect): the same in both themes */
+  --inverse-ink: #f3f4f6;
+  --inverse-body: #e5e7eb;
+  --inverse-accent: #c4b5fd;
+  /* violet tint and dashed line */
+  --primary-tint: rgba(124, 58, 237, 0.18);
+  --primary-line: rgba(124, 58, 237, 0.35);
+  /* dark overlay behind lightboxes and modals */
+  --scrim: rgba(15, 23, 42, 0.8);
+  --focus-ring: 0 0 0 3px rgba(124, 58, 237, 0.35);
+
+  /* Legacy aliases (old modules use these names) */
+  --accent: var(--primary);
+  --accent-strong: var(--primary-hover);
+  --accent-soft: var(--primary-soft);
+  --color-accent-soft: var(--primary-soft);
+  --color-accent-text: var(--primary-hover);
+  --color-text-secondary: var(--muted);
+
+  /* ---------- 2. TYPOGRAPHY — one font: Roboto ---------- */
+  /* font family is set on #app-root (next/font variable lives there) */
+
+  /* Sizes = Likefon website scale (likefon-website/app/globals.css):
+     display 44 · h1 28 · h2 20 · body 16 · sm 14 · caption 12 */
+  --fz-h1: clamp(28px, 4vw, 44px); /* page title: 28 phone → 44 laptop */
+  --fz-h2: 28px; /* section title */
+  --fz-h3: 20px; /* card / block title */
+  --fz-h4: 16px; /* group label (semibold) */
+  --fz-lead: clamp(16px, 1.6vw, 20px); /* intro paragraph */
+  --fz-body: 16px; /* paragraphs */
+  --fz-small: 14px; /* meta, buttons, tags */
+  --fz-xs: 12px; /* captions, eyebrow */
+  --fz-eyebrow: var(--fz-xs);
+
+  /* Code samples in case studies (system fonts, nothing to download) */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fw-regular: 400; /* body */
+  --fw-medium: 500; /* links, nav */
+  --fw-semibold: 600; /* buttons, h4, labels */
+  --fw-bold: 700; /* h1–h3 */
+
+  --lh-tight: 1.15; /* headings */
+  --lh-body: 1.6; /* paragraphs */
+  --ls-heading: -0.01em;
+  --ls-caps: 0.08em; /* UPPERCASE eyebrow only */
+
+  /* ---------- 3. RADIUS — by role ---------- */
+  --radius-xs: 6px; /* small tags, code, color chips */
+  --radius-s: 8px; /* inputs, small images */
+  --radius-m: 12px; /* images inside cards, table wraps */
+  --radius-l: 16px; /* cards */
+  --radius-xl: 24px; /* large sections, hero panels, modal */
+  --radius-pill: 999px; /* buttons, chips, nav */
+  --radius-round: 50%; /* avatars, bubbles */
+
+  /* ---------- 4. ELEVATION — flat by default ---------- */
+  --shadow-none: 0 0 0 0 transparent;
+  --shadow-card: 0 0 0 1px var(--line); /* hairline instead of a shadow */
+  --shadow-card-hover: 0 0 0 1px var(--line-strong);
+  --shadow-pop: 0 12px 32px rgba(17, 24, 39, 0.14); /* menu, modal only */
+
+  /* ---------- 5. SPACING — 8-point grid ---------- */
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+  --sp-96: 96px;
+  --section-gap: 96px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-6: 48px;
+
+  /* ---------- 6. LAYOUT ---------- */
+  --container-max: 1240px;
+  --content-max: 1240px;
+  --page-px: clamp(16px, 3vw, 28px);
+  --nav-h: 64px;
+  --page-title-size: var(--fz-h1);
+
+  /* ---------- 7. MOTION ---------- */
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- 8. BACKGROUND (kept: brand) ---------- */
+  --bg-base: #f8fafc;
+  --bg-mint: #bbf7d0;
+  --bg-mint-2: #a7f3d0;
+  --bg-lavender: #ddd6fe;
+  --bg-lavender-2: #ede9fe;
+  --bg-purple: #c4b5fd;
+  --bg-pink: #fbcfe8;
+  --bg-pink-2: #fce7f3;
+  --bg-pink-3: #f9a8d4;
+
+  /* ---------- 9. GLASS — ONLY for home-screen bubbles ---------- */
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg-strong: rgba(255, 255, 255, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-blur: 18px;
+  --glass-shadow:
+    0 18px 50px rgba(76, 29, 149, 0.12), 0 4px 14px rgba(17, 24, 39, 0.06);
+  --glass-inner:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -16px 32px rgba(124, 58, 237, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.55);
+  --glass-glow: rgba(196, 181, 253, 0.55);
 }
 
-/* если хочешь, можно варьировать высоту на мобильных */
 @media (max-width: 980px) {
   :root {
-    --nav-h: 64px;
-  } /* или 56px, если делаешь ниже */
-}
-
-@media (min-width: 881px) {
-  :root {
-    --nav-h: 64px;
+    --nav-h: 60px;
+    --section-gap: 64px;
   }
-} /* на десктопе 64 */
-
-:root {
-  --container-max: 1200px;
-
-  /* брейкпоинты */
-  --bp-lg: 1200px;
-  --bp-md: 992px;
-  --bp-sm: 768px;
-  --bp-xs: 480px;
-
-  /* типографика */
-  --fz-h1: clamp(24px, 3.5vw, 44px);
-  --fz-h2: clamp(20px, 2.6vw, 32px);
-  --fz-h3: clamp(18px, 2.2vw, 26px);
-  --fz-body: clamp(14px, 1.4vw, 18px);
-
-  /* отступы */
-  --space-1: clamp(8px, 1.2vw, 12px);
-  --space-2: clamp(12px, 1.6vw, 16px);
-  --space-3: clamp(16px, 2vw, 24px);
-  --space-4: clamp(20px, 2.6vw, 32px);
-  --space-6: clamp(28px, 3.6vw, 48px);
-
-  /* высота навбара */
-  --nav-h: 64px;
-
-  --page-title-size: clamp(28px, 4vw, 44px); /* было крупнее */
-  --page-title-weight: 600; /* было 800 */
-  --page-title-lh: 1.15;
-  --page-title-track: -0.01em;
-  --page-title-mt: clamp(8px, 1.5vw, 20px); /* меньше отступ сверху */
-  --page-title-mb: clamp(16px, 3.5vw, 40px); /* можно тоже уменьшить низ */
 }
 
-/* сбросы */
+/* ====== БАЗА ====== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
+  min-height: 100%;
 }
+
+body {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(42vw 42vw at 4% 8%, var(--bg-mint), transparent 65%),
+    radial-gradient(34vw 34vw at 18% 62%, var(--bg-mint-2), transparent 65%),
+    radial-gradient(40vw 40vw at 96% 6%, var(--bg-pink), transparent 65%),
+    radial-gradient(30vw 30vw at 82% 48%, var(--bg-pink-2), transparent 65%),
+    radial-gradient(26vw 26vw at 70% 96%, var(--bg-pink-3), transparent 65%),
+    radial-gradient(
+      44vw 44vw at 50% 40%,
+      var(--bg-lavender-2),
+      transparent 65%
+    ),
+    radial-gradient(36vw 36vw at 34% 100%, var(--bg-lavender), transparent 65%),
+    radial-gradient(28vw 28vw at 100% 92%, var(--bg-purple), transparent 65%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-size: var(--fz-body);
+  line-height: var(--lh-body);
+  overflow-x: hidden;
+}
+
+#app-root {
+  --font: var(--font-main), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ====== TYPE SCALE (base) ====== */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+  font-weight: var(--fw-bold);
+}
+h1 {
+  font-size: var(--fz-h1);
+}
+h2 {
+  font-size: var(--fz-h2);
+}
+h3 {
+  font-size: var(--fz-h3);
+}
+h4 {
+  font-size: var(--fz-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+}
+/* utility classes when the tag and the look differ */
+.t-h1 {
+  font-size: var(--fz-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+}
+.t-h2 {
+  font-size: var(--fz-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+}
+.t-h3 {
+  font-size: var(--fz-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+.t-h4 {
+  font-size: var(--fz-h4);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+.t-lead {
+  font-size: var(--fz-lead);
+  line-height: 1.55;
+  color: var(--body);
+}
+.t-body {
+  font-size: var(--fz-body);
+  line-height: var(--lh-body);
+  color: var(--body);
+}
+.t-small {
+  font-size: var(--fz-small);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.t-eyebrow {
+  font-size: var(--fz-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* ====== BUTTONS — primary / secondary / outline / ghost ======
+   All states: default · hover · active · focus-visible · disabled */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  min-height: 44px;
+  padding: 0 var(--sp-24);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--fz-small);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--disabled-bg);
+  border-color: var(--disabled-bg);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+.btn-primary:active {
+  background: var(--primary-active);
+}
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+.btn-secondary:hover {
+  background: var(--secondary-hover);
+  color: var(--on-secondary);
+}
+.btn-secondary:active {
+  background: var(--secondary-active);
+}
+.btn-outline {
+  background: var(--surface-1);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.btn-outline:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.btn-outline:active {
+  background: var(--surface-3);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+}
+.btn-ghost:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+.btn-ghost:active {
+  background: var(--primary-soft-hover);
+}
+
+/* ====== SURFACES (replace the old glass classes) ====== */
+.surface {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+a.surface {
+  transition: border-color var(--dur) var(--ease);
+}
+a.surface:hover {
+  border-color: var(--line-strong);
+}
+
+/* pill = chip / tag / small button with a rounded shape */
+.pill {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+a.pill,
+button.pill,
+summary.pill {
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+a.pill:hover,
+button.pill:hover,
+summary.pill:hover {
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+}
+a.pill:active,
+button.pill:active {
+  background: var(--surface-3);
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -66,205 +413,48 @@ h2,
 h3 {
   margin: 0;
 }
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  font-family:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
+a {
+  color: var(--accent);
 }
 
-/* фон всего сайта */
-body {
-  background: radial-gradient(
-    1200px 800px at 50% -10%,
-    rgba(255, 255, 255, 1) 0%,
-    rgba(240, 246, 255, 0.9) 45%,
-    rgba(242, 230, 255, 0.85) 75%,
-    rgba(255, 236, 243, 0.85) 100%
-  );
-  background-attachment: fixed;
-  color: #000;
-}
+/* Шрифт подставляет next/font через класс на #app-root — не переопределять */
 
-/* слой фона под всем контентом */
-.site-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0; /* контент сверху */
-  pointer-events: none;
-}
-
-/* гарантируем, что контент поверх фона */
+/* фоновые пятна */
 .pageContainer {
   position: relative;
   z-index: 1;
+  min-height: 100svh;
 }
-
-/* те же «пятна», что были в About */
-.blob {
-  position: absolute;
-  filter: blur(60px);
-  border-radius: 50%;
-  opacity: 0.55;
-  pointer-events: none;
-}
-.blob.b1 {
-  width: 420px;
-  height: 420px;
-  top: -80px;
-  left: -60px;
-  background: radial-gradient(
-    circle at 30% 30%,
-    #ffffff 0%,
-    #b9d3ff 35%,
-    #e5c9ff 70%,
-    #ffd6e6 100%
-  );
-}
-.blob.b2 {
-  width: 360px;
-  height: 360px;
-  bottom: 10%;
-  right: 8%;
-  background: radial-gradient(
-    circle at 30% 30%,
-    #ffffff 0%,
-    #bfe1ff 35%,
-    #dbcbff 70%,
-    #ffe6ef 100%
-  );
-}
-.blob.b3 {
-  width: 300px;
-  height: 300px;
-  top: 30%;
-  right: 35%;
-  background: radial-gradient(
-    circle at 30% 30%,
-    #ffffff 0%,
-    #c9e0ff 35%,
-    #e6d6ff 70%,
-    #ffeaf2 100%
-  );
-}
-
-@media (max-width: 1024px) {
-  .blob.b1 {
-    width: 320px;
-    height: 320px;
-  }
-  .blob.b2 {
-    width: 270px;
-    height: 270px;
-  }
-  .blob.b3 {
-    display: none;
-  }
-}
-
-/* утилита, если нужно такое же поле, как было в About */
-.aboutPad {
-  min-height: 100vh;
-  padding: 120px 24px 80px;
-  position: relative;
-}
-
-/* контейнеры */
+/* контейнеры и заголовки страниц */
 .container {
   width: min(100%, var(--container-max));
   margin-inline: auto;
 }
-.section {
-  padding-block: var(--space-3);
+.pageTitle {
+  font-size: var(--fz-h1);
+  font-weight: var(--fw-bold);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-align: center;
+  margin: clamp(8px, 1.5vw, 24px) 0 clamp(16px, 3.5vw, 40px);
+  scroll-margin-top: calc(var(--nav-h) + 16px);
 }
-
-/* отступ под фикс-навбар */
-.pageContainer {
-  position: relative;
-  min-height: 100svh;
-  padding-top: 0; /* без «невидимых рамок» */
-}
-
-/* навбар */
-.site-nav {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 999;
-  background: #111;
-  padding: 16px;
-}
-.site-nav__list {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-nav__link {
-  color: #fff;
-  text-decoration: none;
-  padding: 10px 16px;
-  border-radius: 6px;
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease;
-}
-.site-nav__link:hover {
-  background: #333;
-  transform: scale(1.1);
-}
-
 .pageWrapper {
   min-height: calc(100svh - var(--nav-h));
-  padding-top: calc(var(--nav-h) + 32px + env(safe-area-inset-top));
-  padding-left: calc(0px + env(safe-area-inset-left));
-  padding-right: calc(0px + env(safe-area-inset-right));
+  padding: calc(var(--nav-h) + 56px + env(safe-area-inset-top))
+    env(safe-area-inset-right) var(--space-6) env(safe-area-inset-left);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
   text-align: center;
 }
 
-html {
-  scroll-padding-top: calc(var(--nav-h) + 12px + env(safe-area-inset-top));
-}
-/* ЕДИНЫЙ СТИЛЬ ЗАГОЛОВКА СТРАНИЦЫ */
-.pageTitle {
-  font-size: var(--page-title-size);
-  font-weight: var(--page-title-weight);
-  line-height: var(--page-title-lh);
-  letter-spacing: var(--page-title-track);
-  text-align: center;
-  margin: var(--page-title-mt) 0 var(--page-title-mb);
-}
-
-/* Бокс-модель по умолчанию */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-/* Видимый фокус: клавиатурная навигация не теряет контуры */
+/* доступность */
 :focus-visible {
-  outline: 2px solid #111;
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: var(--radius-s);
 }
-
-/* Skip link: виден только в фокусе */
 .skipLink {
   position: absolute;
   left: -9999px;
@@ -279,16 +469,54 @@ html {
   top: calc(env(safe-area-inset-top) + 12px);
   width: auto;
   height: auto;
-  padding: 10px 14px;
+  padding: 8px 16px;
   z-index: 10000;
-  background: #fff;
-  color: #000;
-  border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  background: var(--surface-1);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
 }
 
-/*/адаптивность*/
-/* Меньше анимаций, если так просит система */
+html {
+  scroll-padding-top: calc(var(--nav-h) + 16px + env(safe-area-inset-top));
+}
+
+/* футер */
+.siteFooter {
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  width: min(var(--container-max), calc(100% - 32px));
+  margin: 0 auto var(--sp-32);
+  padding: var(--sp-24) var(--sp-32);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: var(--fz-small);
+}
+.siteFooterRole {
+  margin-left: var(--sp-8);
+}
+.siteFooter strong {
+  color: var(--ink);
+}
+.siteFooter nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.siteFooter a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.siteFooter a:hover {
+  color: var(--ink);
+}
+
+/* reduced motion */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;
@@ -297,200 +525,172 @@ html {
   }
 }
 
-/* Safe-area у iOS (актуально, если шапка fixed) */
 @supports (padding: max(0px)) {
   body {
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
   }
-}
-
-@media (prefers-reduced-data: reduce) {
-  .bubblesLayer .bubbleSm {
-    display: none;
-  }
-}
-
-/* поддержка высокой контрастности (Windows/Android) */
-@media (prefers-contrast: more) {
-  .floatingCircle {
-    box-shadow: 0 0 0 2px #000 inset;
-  }
-  .link,
-  .mLink {
-    text-decoration: underline;
-  }
-}
-
-/* === MOBILE ADDITIONS (append-only) === */
-/* чтобы контент не прятался под fixed-навбаром */
-html {
-  scroll-padding-top: calc(var(--nav-h) + 12px + env(safe-area-inset-top));
-}
-.pageTitle {
-  scroll-margin-top: calc(var(--nav-h) + 12px);
-}
-
-/* iOS safe-area */
-@supports (padding: max(0px)) {
-  body {
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-}
-/* === NAVBAR: MOBILE ADDITIONS (append-only) === */
-
-/* Безопасные зоны и фон */
-@media (max-width: 880px) {
-  .site-nav {
-    padding: 10px max(12px, env(safe-area-inset-left)) 10px
-      max(12px, env(safe-area-inset-right));
-    backdrop-filter: blur(10px);
-    background: rgba(17, 17, 17, 0.9); /* чуть прозрачнее, но читаемо */
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-  }
-
-  /* Горизонтальная прокрутка для длинного меню */
-  .site-nav__list {
-    justify-content: flex-start; /* с центра на старт */
-    gap: 12px;
-    padding-inline: 2px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    white-space: nowrap;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-  /* убираем полосы прокрутки */
-  .site-nav__list::-webkit-scrollbar {
-    height: 0;
-  }
-  .site-nav__list {
-    scrollbar-width: none;
-  }
-
-  /* Пункты меню как «пилюли», удобные для тапа */
-  .site-nav__link {
-    scroll-snap-align: start;
-    font-size: 14px;
-    line-height: 1;
-    padding: 10px 14px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  }
-  .site-nav__link:active {
-    transform: scale(0.98);
-  }
-}
-
-/* Очень узкие экраны: чуть меньше шрифт и плотнее паддинги */
-@media (max-width: 420px) {
-  .site-nav__link {
-    font-size: 13px;
-    padding: 9px 12px;
-  }
-}
-
-/* Состояние «активной» страницы, если используешь aria-current="page" */
-.site-nav__link[aria-current="page"] {
-  background: #fff;
-  color: #111;
-  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.18);
-}
-
-:root {
-  --case-h1: clamp(26px, 4vw, 36px);
-  --case-h2: clamp(20px, 3vw, 26px);
-  --case-h3: 16px;
-
-  --case-text: 16px;
-  --case-text-sm: 13px;
-
-  --case-lh: 1.7;
-  --case-lh-sm: 1.5;
-
-  --case-fw-regular: 500;
-  --case-fw-semibold: 600;
-  --case-fw-bold: 800;
-}
-
-/* Site-wide responsive safety for narrow screens */
-html,
-body {
-  overflow-x: hidden;
-}
-
-#__next {
-  min-width: 0;
 }
 
 @media (max-width: 768px) {
   .pageWrapper {
     width: 100%;
-    padding-top: calc(var(--nav-h) + 18px + env(safe-area-inset-top));
-    padding-inline: clamp(10px, 3vw, 18px);
+    padding-top: calc(var(--nav-h) + 16px + env(safe-area-inset-top));
+    padding-inline: clamp(8px, 3vw, 16px);
   }
-
-  .pageTitle {
-    max-width: min(100%, 680px);
-    font-size: clamp(24px, 8vw, 34px);
-    margin-bottom: clamp(14px, 5vw, 28px);
-  }
-
-  .container,
-  .section {
+  .container {
     width: 100%;
   }
 }
 
-/* Senior UI/UX case pages use the same background language as the rest of the portfolio. */
-.seniorCase {
-  position: relative !important;
-  isolation: isolate !important;
-  overflow: hidden !important;
-  background:
-    radial-gradient(900px 620px at 6% 6%, rgba(185, 211, 255, 0.52), transparent 58%),
-    radial-gradient(820px 620px at 92% 12%, rgba(255, 214, 230, 0.52), transparent 58%),
-    radial-gradient(760px 560px at 48% 46%, rgba(229, 201, 255, 0.38), transparent 62%),
+/* ====== DARK THEME ====== */
+[data-theme="dark"] {
+  --primary: #a78bfa;
+  --primary-hover: #c4b5fd;
+  --primary-active: #ddd6fe;
+  --primary-soft: rgba(167, 139, 250, 0.16);
+  --primary-soft-hover: rgba(167, 139, 250, 0.24);
+  --on-primary: #111827;
+
+  --secondary: #f3f4f6;
+  --secondary-hover: #e5e7eb;
+  --secondary-active: #d1d5db;
+  --on-secondary: #111827;
+
+  --ink: #f3f4f6;
+  --body: #d1d5db;
+  --muted: #9ca3af;
+
+  --surface-1: #161b26;
+  --surface-2: #1f2533;
+  --surface-3: #2a3142;
+  --line: #2a3142;
+  --line-strong: #3b4357;
+
+  --disabled-bg: #2a3142;
+  --disabled-text: #6b7280;
+  --success: #bbf7d0;
+  --success-soft: rgba(22, 101, 52, 0.35);
+  --warning: #fde68a;
+  --warning-soft: rgba(146, 64, 14, 0.35);
+  --error: #fecaca;
+  --error-soft: rgba(153, 27, 27, 0.35);
+  --focus-ring: 0 0 0 3px rgba(167, 139, 250, 0.45);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  --glass-bg: rgba(17, 24, 39, 0.45);
+  --glass-bg-strong: rgba(17, 24, 39, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --glass-inner:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -16px 32px rgba(124, 58, 237, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] body {
+  background-color: #0f172a;
+  background-image:
     radial-gradient(
-      1200px 800px at 50% -10%,
-      rgba(255, 255, 255, 1) 0%,
-      rgba(240, 246, 255, 0.9) 45%,
-      rgba(242, 230, 255, 0.85) 75%,
-      rgba(255, 236, 243, 0.85) 100%
-    ) !important;
-  background-attachment: fixed !important;
+      42vw 42vw at 4% 8%,
+      rgba(16, 185, 129, 0.14),
+      transparent 65%
+    ),
+    radial-gradient(
+      40vw 40vw at 96% 6%,
+      rgba(236, 72, 153, 0.14),
+      transparent 65%
+    ),
+    radial-gradient(
+      44vw 44vw at 50% 40%,
+      rgba(124, 58, 237, 0.16),
+      transparent 65%
+    ),
+    radial-gradient(
+      28vw 28vw at 100% 92%,
+      rgba(139, 92, 246, 0.16),
+      transparent 65%
+    );
+}
+[data-theme="dark"] .skipLink:focus {
+  background: var(--surface-1);
+  color: var(--ink);
 }
 
-.seniorCase::before,
-.seniorCase::after {
+/* =====================================================================
+   GLASS BUBBLE — the ONLY glass element left on the site.
+   Used for the home-screen bubbles and the photo bubble.
+   ===================================================================== */
+.glass-bubble {
+  position: relative;
+  isolation: isolate;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(170%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-round);
+  box-shadow:
+    var(--glass-shadow),
+    var(--glass-inner),
+    inset 0 -18px 28px -10px var(--glass-glow);
+}
+.glass-bubble::before {
   content: "";
   position: absolute;
+  inset: 0 0 55% 0;
   z-index: -1;
-  border-radius: 50%;
-  filter: blur(62px);
-  opacity: 0.46;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: linear-gradient(180deg, var(--glass-highlight), transparent);
   pointer-events: none;
 }
-
-.seniorCase::before {
-  width: 440px;
-  height: 440px;
-  top: 40px;
-  left: -90px;
-  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #b9d3ff 35%, #e5c9ff 70%, #ffd6e6 100%);
+.glass-bubble::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  width: 26%;
+  height: 16%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass-bubble {
+    background: var(--glass-bg-strong);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bubble {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --glass-blur: 12px;
+  }
 }
 
-.seniorCase::after {
-  width: 380px;
-  height: 380px;
-  top: 22%;
-  right: -80px;
-  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #bfe1ff 35%, #dbcbff 70%, #ffe6ef 100%);
+/* Видимая метка для фактов, которые Кристина впишет сама */
+.placeholder {
+  background: rgba(253, 230, 138, 0.55);
+  color: #78350f;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: var(--fw-semibold);
 }
-
-.seniorCase > * {
-  position: relative;
-  z-index: 1;
+[data-theme="dark"] .placeholder {
+  background: rgba(253, 230, 138, 0.2);
+  color: #fde68a;
 }

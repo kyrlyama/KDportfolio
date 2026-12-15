@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-
 /**
  * Универсальная карусель.
  *
@@ -9,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
  *  - images: string[]
  *  - alt: string
  *  - aspect: "landscape" | "phone" | "square"
-*  - tight?: boolean
+ *  - tight?: boolean
  *  - ariaLabel?: string
  *  - whiteFrameFor?: string[]   // ← НОВОЕ
  */
@@ -60,13 +59,13 @@ export default function Carousel({
     const t = e.changedTouches[0];
     const dx = t.clientX - touchRef.current.x;
     const dy = t.clientY - touchRef.current.y;
-if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
-  if (dx > 0) prev();
-  else next();
-}
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
+      if (dx > 0) prev();
+      else next();
+    }
   };
 
-  /* 🔑 ВОТ ГЛАВНОЕ */
+  // current image and whether it needs a white frame behind it
   const currentSrc = images[idx];
   const useWhiteFrame =
     Array.isArray(whiteFrameFor) && whiteFrameFor.includes(currentSrc);
@@ -76,14 +75,15 @@ if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
     width: "100%",
     borderRadius: 12,
     overflow: "hidden",
-    boxShadow: "0 6px 18px rgba(0,0,0,.06)",
-    background: useWhiteFrame ? "#fff" : "transparent",
+    boxShadow: "var(--shadow-card)",
+    background: useWhiteFrame ? "var(--surface-1)" : "transparent",
     padding: useWhiteFrame ? 18 : 0,
   };
 
   const usePad = aspect === "phone" || !tight;
-  const ratio = aspect === "phone" ? 19.5 / 9 : aspect === "square" ? 1 : 10 / 16;
-    const pad = { width: "100%", paddingTop: `${ratio * 100}%` };
+  const ratio =
+    aspect === "phone" ? 19.5 / 9 : aspect === "square" ? 1 : 10 / 16;
+  const pad = { width: "100%", paddingTop: `${ratio * 100}%` };
   const fill = {
     position: "absolute",
     inset: 0,
@@ -105,8 +105,8 @@ if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
     placeItems: "center",
     border: "none",
     cursor: "pointer",
-    background: "rgba(0,0,0,.48)",
-    color: "#fff",
+    background: "var(--scrim)",
+    color: "var(--inverse-ink)",
     fontSize: btnFont,
     lineHeight: 1,
     zIndex: 2,
@@ -128,21 +128,25 @@ if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
       {hasNavigation && (
         <>
           <button
-          type="button"
+            type="button"
             aria-label="Previous image"
             onClick={prev}
             style={btn("left")}
           >
             ‹
           </button>
-          <button type="button" aria-label="Next image" onClick={next} style={btn("right")}>            
-          ›
+          <button
+            type="button"
+            aria-label="Next image"
+            onClick={next}
+            style={btn("right")}
+          >
+            ›
           </button>
         </>
       )}
 
-
-{hasNavigation ? (
+      {hasNavigation ? (
         <div
           aria-label="Choose image"
           style={{
@@ -168,8 +172,11 @@ if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
                 padding: 0,
                 border: 0,
                 borderRadius: "999px",
-                background: dotIndex === idx ? "#fff" : "rgba(255,255,255,.45)",
-                boxShadow: "0 0 0 1px rgba(0,0,0,.18)",
+                background:
+                  dotIndex === idx
+                    ? "var(--inverse-ink)"
+                    : "color-mix(in srgb, var(--inverse-ink) 45%, transparent)",
+                boxShadow: "0 0 0 1px var(--line-strong)",
                 cursor: "pointer",
               }}
             />
@@ -177,31 +184,29 @@ if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
         </div>
       ) : null}
 
-
-{usePad ? (
-  <>
-    <div style={pad} />
-    <Image
-      src={currentSrc}
-      alt={alt}
-      fill
-      sizes="(max-width: 480px) 100vw, (max-width: 880px) 90vw, 720px"
-      style={fill}
-      priority={false}
-    />
-  </>
-) : (
-  <Image
-    src={currentSrc}
-    alt={alt}
-    width={1600}
-    height={900}
-    sizes="(max-width: 480px) 100vw, (max-width: 880px) 90vw, 720px"
-    style={{ width: "100%", height: "auto", display: "block" }}
-    priority={false}
-  />
-)}
-
+      {usePad ? (
+        <>
+          <div style={pad} />
+          <Image
+            src={currentSrc}
+            alt={alt}
+            fill
+            sizes="(max-width: 480px) 100vw, (max-width: 880px) 90vw, 720px"
+            style={fill}
+            priority={false}
+          />
+        </>
+      ) : (
+        <Image
+          src={currentSrc}
+          alt={alt}
+          width={1600}
+          height={900}
+          sizes="(max-width: 480px) 100vw, (max-width: 880px) 90vw, 720px"
+          style={{ width: "100%", height: "auto", display: "block" }}
+          priority={false}
+        />
+      )}
     </div>
   );
 }
