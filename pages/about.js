@@ -75,24 +75,6 @@ export default function About() {
     <span>Project-backed experience</span>
   </div>
 
-  <div className={styles.experienceList}>
-    <article className={styles.experienceItem}>
-      <div className={styles.experienceDate}>August 2021 – present</div>
-
-      <div className={styles.experienceContent}>
-        <h3>Sales Consultant · Likefon OÜ</h3>
-        <p>
-          Worked directly with customers in a phone accessories store, helping
-          users choose products and understanding real customer needs, product
-          selection behavior, and everyday service pain points.
-        </p>
-
-        <div className={styles.experienceTags}>
-          <span>Customer communication</span>
-          <span>Product knowledge</span>
-          <span>User needs</span>
-        </div>
-      </div>
     </article>
 
     <article className={styles.experienceItem}>
