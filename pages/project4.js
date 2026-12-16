@@ -142,8 +142,11 @@ export default function Project4() {
 
     problem: (
       <TextPanel>
-        The store needed a way to track screen protector stock across two
-        locations instead of relying on a manual, paper-based process.
+        The two people who order stock had no quick way to see how many screen
+        protectors were left for each phone model in each of the two stores.
+        To find out, they had to message a staff member, who searched the
+        shelves, counted and replied in a chat. Every order started with this
+        back-and-forth.
       </TextPanel>
     ),
 
@@ -163,7 +166,21 @@ export default function Project4() {
             specifically around this task.
           </P>
         </TextPanel>
-        <Todo>What did staff say? How did you watch them work?</Todo>
+        <TextPanel>
+          <P>
+            The first version tracked phone cases in a JSON file. Talking to the
+            owners showed it solved the wrong problem. Cases are chosen by how
+            they look, so when a customer asks, staff simply send a photo from
+            the other store. Screen protectors are the best-selling product, and
+            for them nobody needs a picture: what matters is the exact quantity
+            for each model and glass type in each store.
+          </P>
+          <P>
+            The tool is mainly for the two people who place orders. They need
+            to see these counts at a glance, so they can decide how much to
+            order without asking staff every time.
+          </P>
+        </TextPanel>
       </>
     ),
 
@@ -202,16 +219,23 @@ export default function Project4() {
             {
               label: "Version 1",
               title: "General inventory tool",
-              text: "Didn’t fit the team’s actual workflow.",
+              text: "Tracked phone cases in a JSON file. Cases are easier to check with a photo, so the counts weren't what the team needed.",
             },
             {
               label: "Version 2",
               title: "Rebuilt around stock tracking",
-              text: "Rebuilt specifically around this task after staff feedback.",
+              text: "Screen protectors only: model, glass type, store and quantity in a MySQL database both stores can update at once.",
             },
           ]}
         />
-        <Todo>What exactly changed between version 1 and 2?</Todo>
+        <TextPanel>
+          <P>
+            Version 2 tracks screen protectors only: phone model, glass type
+            (2–3 kinds), store and quantity. The JSON file became a MySQL
+            database, so both stores can update stock at the same time from any
+            device, and the counts for both stores sit side by side.
+          </P>
+        </TextPanel>
       </>
     ),
 
@@ -226,18 +250,24 @@ export default function Project4() {
           hand.
         </p>
         <p>
-          <Placeholder>
-            A real number or a quote from staff, if you have one. No number?
-            Delete this line.
-          </Placeholder>
+          The catalogue covers about 120 phone models (Samsung A and S series,
+          iPhone 6 to 18), each in 2–3 glass types across two stores, and it is
+          still being filled in.
         </p>
       </>
     ),
 
     hardest: (
-      <Todo>
-        The hardest problem and how you solved it (the duplicate-entry bug?).
-      </Todo>
+      <TextPanel>
+        <P>
+          Adding a model that was already in stock created a second row instead
+          of increasing the quantity, so the counts the owners relied on were
+          wrong. I fixed it in the database rather than in the code: a unique
+          key on model, glass type and store, and an INSERT … ON DUPLICATE KEY
+          UPDATE query that adds to the existing quantity. Now a duplicate
+          cannot appear, whichever device or person adds the stock.
+        </P>
+      </TextPanel>
     ),
 
     learned: (
