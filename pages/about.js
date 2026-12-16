@@ -23,15 +23,15 @@ export default function About() {
             <div className={styles.summaryGrid}>
               <div className={styles.summaryItem}>
                 <span>Direction</span>
-                <strong>Frontend development + UI/UX design</strong>
+                <strong>Design engineering: UI/UX + frontend</strong>
               </div>
               <div className={styles.summaryItem}>
                 <span>Best fit</span>
-                <strong>Frontend, UI/UX, or hybrid product roles</strong>
+                <strong>Design engineer, product designer or frontend developer roles</strong>
               </div>
               <div className={styles.summaryItem}>
                 <span>Background</span>
-                <strong>Web Technologies and Design</strong>
+                <strong>BA, Web Technology</strong>
               </div>
             </div>
 
@@ -48,7 +48,7 @@ export default function About() {
 
             <p className={styles.p}>
               I am a graduate of the Estonian Entrepreneurship University of Applied
-              Sciences, where I studied Web Technologies and Design. During my studies
+              Sciences, where I studied Web Technology. During my studies
               and independent projects, I developed an interest in both sides of
               digital product creation: understanding user needs and turning ideas
               into functional interfaces.
@@ -75,7 +75,7 @@ export default function About() {
     <span>Project-backed experience</span>
   </div>
 
-    </article>
+  <div className={styles.experienceList}>
 
     <article className={styles.experienceItem}>
       <div className={styles.experienceDate}>August 2024 – present</div>
@@ -87,11 +87,12 @@ export default function About() {
         <p>• Led an in-store branding refresh end to end - logo, posters, business cards - based on competitor and customer research, from brief through management approval. </p>
         <p> • Designed and implemented a responsive, interactive user interface for a full-stack web application, including user authentication, inventory management, and order processing </p>
         <p> • Designed a commercial Figma prototype independently, from competitor research and customer analysis through to high-fidelity, interactive UI covering full user flows and information architecture. </p>
-        <p>• Currently converting that prototype into a responsive production website with reusable components and structured frontend layout</p>
+        <p>• Built and launched that design as a responsive website in Next.js, TypeScript and Tailwind CSS: the MVP is live in three languages (English, Russian, Estonian) and follows WCAG 2.1 AA contrast and touch-target guidelines.</p>
 
         <div className={styles.experienceTags}>
           <span>Frontend</span>
-          <span>JavaScript</span>
+          <span>TypeScript</span>
+          <span>Next.js</span>
           <span>Inventory system</span>
           <span>Staff usability</span>
         </div>
@@ -103,18 +104,37 @@ export default function About() {
 </div>
       </div>
     </article>
+
+    <article className={styles.experienceItem}>
+      <div className={styles.experienceDate}>August 2021 – present</div>
+
+      <div className={styles.experienceContent}>
+        <h3>Sales Consultant · Likefon OÜ</h3>
+        <p>
+          Daily, face-to-face work with the store&apos;s customers. It gives me a
+          direct line to real users: I see how they choose products and where
+          they get stuck, and I can test prototypes and new features with them
+          in person.
+        </p>
+
+        <div className={styles.experienceTags}>
+          <span>User insight</span>
+          <span>In-person testing</span>
+          <span>Customer communication</span>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
             <section className={styles.card}>
               <h2 className={styles.cardTitle}>Education</h2>
               <p className={styles.cardText}>
-                2025 · Estonian Entrepreneurship University of Applied Sciences. 
-              </p> 
+                2022 – 2025 · Estonian Entrepreneurship University of Applied Sciences
+              </p>
               <p className={styles.cardText}>
-                Bachelor of Arts in Web Technologies and Design
-              </p> 
-              <p className={styles.cardText}>2022 · Narva Central Gymnasium</p>
+                Bachelor of Arts (BA) / Bachelor of Applied Sciences, Web Technology
+              </p>
             </section>
 
             <section className={styles.card}>
@@ -141,9 +161,9 @@ export default function About() {
             </div>
 
             <div className={styles.facts}>
+              <div className={styles.chip}>Design engineer</div>
               <div className={styles.chip}>UX/UI</div>
               <div className={styles.chip}>Frontend</div>
-              <div className={styles.chip}>Web design</div>
             </div>
 
             <div className={styles.focusBox}>
@@ -153,6 +173,7 @@ export default function About() {
                 <span>UI/UX design</span>
                 <span>Figma prototyping</span>
                 <span>Responsive layout</span>
+                <span>Accessibility (WCAG 2.1 AA)</span>
                 <span>Independent project work</span>
                 <span>Business-oriented interfaces</span>
               </div>
