@@ -31,17 +31,17 @@ const roboto = Roboto({
 
 const SITE_URL = "https://kdportfolio-ecru.vercel.app";
 const DEFAULT_DESCRIPTION =
-  "Kristina Dunajeva, Frontend Developer and UI/UX Designer. Portfolio of responsive websites, interfaces, Figma case studies, and practical web projects.";
+  "Kristina Dunajeva, Design Engineer (UI/UX & Frontend). Portfolio of responsive websites, interfaces, Figma case studies, and practical web projects.";
 
 const PAGE_META = {
   "/": {
-    title: "Kristina Dunajeva · Frontend Developer & UI/UX Designer",
+    title: "Kristina Dunajeva · Design Engineer (UI/UX & Frontend)",
     description: DEFAULT_DESCRIPTION,
   },
   "/about": {
     title: "About · Kristina Dunajeva",
     description:
-      "About Kristina Dunajeva, a Frontend Developer with UI/UX design skills and experience connecting design with implementation.",
+      "About Kristina Dunajeva, a Design Engineer who works across UI/UX and frontend, connecting design with implementation.",
   },
   "/projects": {
     title: "Projects · Kristina Dunajeva",
@@ -204,7 +204,7 @@ function Footer() {
       <div>
         <strong>Kristina Dunajeva</strong>
         <span className="siteFooterRole">
-          Product designer &amp; frontend developer
+          Design engineer · UI/UX &amp; frontend
         </span>
       </div>
       <nav aria-label="Footer links">

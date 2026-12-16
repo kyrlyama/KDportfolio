@@ -14,7 +14,7 @@ export default function About() {
             <h1 className={styles.title}>Kristina Dunajeva</h1>
 
             <p className={styles.lead}>
-              Frontend developer with UI/UX design skills. My strongest side is
+              Design engineer working across UI/UX and frontend. My strongest side is
               connecting design and implementation: I can take a user or business
               problem, structure the experience, design the interface, and turn it
               into a responsive frontend.

@@ -136,7 +136,7 @@ export default function Home() {
         <div className={styles.introText}>
           <h1>Kristina Dunajeva</h1>
           <p className={styles.role}>
-            Product designer &amp; frontend developer
+            Design engineer · UI/UX &amp; frontend
           </p>
           <p className={styles.tagline}>
             Research → Figma → code · Narva, Estonia · open to work
