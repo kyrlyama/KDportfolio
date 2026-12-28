@@ -2,7 +2,7 @@ export const uiuxCases = [
   {
     slug: "shop-redesign",
     href: "/uiux/shop-redesign",
-    title: "Redesign Like store",
+    title: "Like store redesign",
     label: "COMMERCIAL PROJECT · AFFINITY DESIGNER",
     description:
       "Refreshing a local phone accessories retailer’s identity to improve clarity, trust, and visibility in a competitive mall environment.",
