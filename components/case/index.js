@@ -128,6 +128,7 @@ export function SnapshotBox({ items, side = false }) {
  * «Chose X over Y». kind: "chose" | "fixed"
  * why / cost / revisit — строки или JSX.
  * costLabel — слово перед cost (по умолчанию "Cost", в коде-кейсах "Trade-off").
+ * result — необязательная строка «Result: …» после trade-off.
  * revisit — необязательный последний абзац «Revisit when: …».
  * children — например CodeSnippet: на широком экране встаёт справа от текста.
  */
@@ -138,6 +139,7 @@ export function DecisionCard({
   why,
   cost,
   costLabel = "Cost",
+  result,
   revisit,
   children,
 }) {
@@ -147,11 +149,12 @@ export function DecisionCard({
       <h3 className={styles.decisionHead}>
         <span className={styles.badge}>
           {kind === "fixed" ? "Fixed" : "Chose"}
-        </span>
+        </span>{" "}
         {chose}
         {over && (
           <>
-            <span className={styles.over}>over</span>
+            {" "}
+            <span className={styles.over}>over</span>{" "}
             <span className={styles.alt}>{over}</span>
           </>
         )}
@@ -164,6 +167,11 @@ export function DecisionCard({
       {cost && !hideTodo(cost) && (
         <p>
           <strong>{costLabel}:</strong> {cost}
+        </p>
+      )}
+      {result && !hideTodo(result) && (
+        <p>
+          <strong>Result:</strong> {result}
         </p>
       )}
       {revisit && !hideTodo(revisit) && (
@@ -292,13 +300,20 @@ export const PLAN = [
  * sections: { context: <JSX>, problem: <JSX>, ... } — пропущенные ключи
  * (например development у Figma-проектов) просто не выводятся.
  * nav: true → липкое меню Contents слева (для длинных кейсов).
+ * titles: { learned: "What I learned" } — свой заголовок раздела, если нужен.
  * deepDive: { title, items: [строки] } — свёрнутый список этапов в конце.
  */
-export function CasePlan({ sections, nav = true, deepDive, after }) {
+export function CasePlan({
+  sections,
+  titles = {},
+  nav = true,
+  deepDive,
+  after,
+}) {
   // пустые разделы и разделы из одних заглушек не показываются
   const shown = PLAN.filter(
     (p) => sections[p.key] && !hideTodo(sections[p.key]),
-  );
+  ).map((p) => ({ ...p, title: titles[p.key] ?? p.title }));
   const items = shown.map((p) => ({ id: p.key, label: p.title }));
 
   const body = (
@@ -560,7 +575,10 @@ export function Gallery({ images, cols = 2, title, text, link }) {
   );
 }
 
-/** Слайдер скриншотов с миниатюрами (общий для всех проектов) */
+/**
+ * Слайдер скриншотов с миниатюрами (общий для всех проектов).
+ * images: [{src, alt, caption?}] — caption выводится под картинкой.
+ */
 export function Screens({ images, label, phone = false }) {
   const [current, setCurrent] = useState(0);
   const len = images.length;
@@ -588,6 +606,9 @@ export function Screens({ images, label, phone = false }) {
           imageClassName={styles.figureImg}
         />
       </div>
+      {images[current].caption && (
+        <p className={styles.text}>{images[current].caption}</p>
+      )}
       {len > 1 && (
         <>
           <div className={styles.sliderBar}>
