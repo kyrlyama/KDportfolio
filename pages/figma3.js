@@ -68,8 +68,8 @@ const projectFocus = [
     <strong>Business:</strong> raise brand awareness and offline store visits.
   </>,
   <>
-    <strong>UX:</strong> make product discovery, filtering, promotions, and
-    contact actions simple.
+    <strong>UX:</strong> make product discovery, promotions, and contact
+    actions simple.
   </>,
   <>
     <strong>UI:</strong> mobile-first structure with trustworthy catalog,
@@ -358,8 +358,8 @@ const journeyMaps = [
 
 const hypotheses = [
   {
-    title: "Phone model filtering",
-    text: "If we add a phone model filter, then customers will feel more confident because they know the products are compatible with their device.",
+    title: "Clear catalog",
+    text: "If we present a clear catalog of phone accessories, then more customers will visit the store because they understand what is available before coming.",
   },
   {
     title: "Promotions visibility",
@@ -369,9 +369,9 @@ const hypotheses = [
 
 const keyDecisions = [
   {
-    chose: "Products grouped by phone model",
-    over: "a flat category list",
-    why: 'The "phone model filtering" hypothesis tested well, so the catalog groups products by model instead of a flat category list. This prevents users from choosing an incompatible accessory.',
+    chose: "A simple category catalog",
+    over: "a phone model filter",
+    why: "The first version filtered products by phone model. The store then decided not to show individual products online, so there was nothing left to filter. The catalog now shows what the store sells by category, and staff help customers find the right fit in store.",
   },
   {
     chose: "Large banner-style promotion blocks",
@@ -397,12 +397,12 @@ const sitemap = [
     ],
   },
   {
-    title: "Catalog: shop by phone model",
+    title: "Catalog: what the store sells",
     items: [
-      "Phone Cases: iPhone 11–17, Samsung A/S Series, Xiaomi Mi/Redmi/Note",
-      "Screen Protectors: iPhone, Samsung, Xiaomi",
-      "Chargers: wall, car, wireless",
-      "Headphones and selfie sticks",
+      "Phone cases and tablet cases",
+      "Screen protectors",
+      "Charging and headphones",
+      "Car holders, laptop bags, and selfie sticks",
     ],
   },
   {
@@ -430,9 +430,9 @@ const sitemap = [
 ];
 
 const userFlows = [
-  "Home → Catalog → Phone Cases → Samsung → Samsung A Series → Samsung A36 → Product List",
-  "Home → Catalog → Screen Protectors → Samsung → Samsung A36 → Product List",
-  "Home → Promotions → Seasonal Promotions → Valentine’s Day → Product List",
+  "Home → Catalog → Phone cases → Call or visit the store",
+  "Home → Catalog → Screen protectors → Call or visit the store",
+  "Home → Promotions → Call or visit the store",
 ];
 
 const architectureSketchImages = [
@@ -444,7 +444,7 @@ const architectureSketchImages = [
   {
     src: "/figma3/layout2.png",
     title: "Catalog hierarchy sketch",
-    text: "Explores how product categories and phone model filtering should be grouped for faster accessory discovery.",
+    text: "Early sketch from the first version, exploring how product categories and phone models could be grouped.",
   },
   {
     src: "/figma3/layout3.png",
@@ -465,9 +465,9 @@ const uxDecisions = [
     "Users recognize categories faster visually than through text.",
   ],
   [
-    "Product list",
-    "Products grouped by phone model",
-    "This prevents users from choosing incompatible accessories.",
+    "Category",
+    "Shows what the store has, without single products or filters",
+    "Users see what is available, then call or visit the store for the exact model.",
   ],
   [
     "Services",
@@ -627,11 +627,11 @@ const designSystemCards = [
 const mainUserFlowDetails = [
   {
     title: "Scenario",
-    text: "A customer wants to find a compatible phone case for iPhone 17 Pro and continue the purchase offline.",
+    text: "A customer needs help moving data to a new phone and wants to know the price before visiting the store.",
   },
   {
     title: "User goal",
-    text: "Quickly find a suitable phone case for a specific phone model.",
+    text: "Quickly check that Likefon offers the service, how much it costs, and where the store is.",
   },
   {
     title: "Business goal",
@@ -639,18 +639,18 @@ const mainUserFlowDetails = [
   },
   {
     title: "Flow summary",
-    text: "This flow shows how a user discovers the store offer, selects a product category and phone model, compares available cases, opens a product page, and completes an offline action.",
+    text: "The user opens the menu, finds the service and its price, checks the store address and opening hours, then calls or gets directions.",
   },
 ];
 
 const stateCards = [
   {
     title: "Edge cases",
-    text: "Phone model not found, promotion expired, no accessories available, or service unavailable. These cases prevent dead ends by explaining what happened and suggesting a next step.",
+    text: "Nothing found in search, promotion expired, no accessories available, or service unavailable. These cases prevent dead ends by explaining what happened and suggesting a next step.",
   },
   {
     title: "Empty states",
-    text: "No accessories found, no active offers, and no search results. Each empty state gives a clear explanation and redirects users to another model, catalog, or search path.",
+    text: "No accessories found, no active offers, and no search results. Each empty state gives a clear explanation and redirects users to the catalog, search, or store.",
   },
   {
     title: "Error states",
@@ -661,8 +661,8 @@ const stateCards = [
 const edgeCaseImages = [
   {
     src: "/figma3/edgecase1.png",
-    title: "Edge case: phone model not found",
-    text: "Explains what happens when the selected phone model is missing and redirects users to another model or contact option.",
+    title: "Edge case: nothing found in search",
+    text: "Tells the user the accessory may still be available in the store and suggests calling.",
   },
   {
     src: "/figma3/edgecase2.png",
@@ -707,9 +707,9 @@ const techItems = [
 
 const developmentStages = [
   "Layout, header, footer, and grid system",
-  "Product cards and reusable category cards",
-  "Phone model filters and empty states",
-  "Product page and service details",
+  "Reusable category cards",
+  "Catalog categories and empty states",
+  "Category and service details",
   "Cart-like saved selection logic for future scalability",
   "Clean component-based architecture with props and reusable data structures",
 ];
@@ -951,8 +951,8 @@ export default function Figma3() {
         <H3>User flows</H3>
         <BulletList ordered items={userFlows} />
         <Callout title="Navigation logic">
-          Product discovery narrows by category, brand, and model so customers
-          reach compatible accessories in fewer decisions.
+          The catalog is a simple list of categories with no filters. Customers
+          see what the store has, then call or visit to find the right fit.
         </Callout>
         <Gallery
           cols={3}
@@ -1003,7 +1003,7 @@ export default function Figma3() {
           items={[
             {
               title: "Color tokens",
-              text: "Tokens support brand recognition, surface hierarchy, UI feedback, and promotional accents. The primary blue CTA color is reserved for conversion actions like “Find your model” and “Call store”.",
+              text: "Tokens support brand recognition, surface hierarchy, UI feedback, and promotional accents. The primary blue CTA color is reserved for conversion actions like “Find” and “Call the store”.",
             },
             {
               title: "Typography scale",
@@ -1026,8 +1026,8 @@ export default function Figma3() {
 
         <H3>High-fidelity UI + prototype</H3>
         <P>
-          The final prototype covers desktop, tablet, and mobile, with hover
-          states and the full flow: Home → Catalog → Filter → Product Page.
+          The Figma prototype covers desktop, tablet, and mobile, with hover
+          states and a simple flow: Home → Catalog → Category → Store action.
         </P>
         <Cards
           cols={2}
@@ -1038,7 +1038,7 @@ export default function Figma3() {
             },
             {
               title: "Desktop / tablet / mobile explanation",
-              text: "Desktop supports richer comparison, tablet keeps the same content hierarchy, and mobile prioritizes quick model selection, calls, directions, and promotion discovery.",
+              text: "Desktop supports richer comparison, tablet keeps the same content hierarchy, and mobile prioritizes quick access to categories, calls, directions, and promotion discovery.",
             },
           ]}
         />
@@ -1057,13 +1057,13 @@ export default function Figma3() {
         </Callout>
 
         <H3>Main User Flow</H3>
-        <P>Home → Catalog → Product list → Product page → Store action</P>
+        <P>Home → Menu → Services → Contacts → Store action</P>
         <Gallery
           cols={1}
           images={[
             {
               src: "/figma3/userscenario.png",
-              alt: "Main user flow scenario from home to catalog, product page, and store action",
+              alt: "Main user flow from home and menu to services, contacts, and store action",
             },
           ]}
         />
@@ -1074,8 +1074,8 @@ export default function Figma3() {
             {
               title: "Why this flow works",
               items: [
-                "Model-based navigation reduces the risk of choosing the wrong accessory.",
-                "Product photos improve trust before visiting the store.",
+                "Clear prices tell the customer what to expect before the visit.",
+                "Store photos and opening hours improve trust before the visit.",
                 "Offline-focused CTA buttons support the real business goal.",
               ],
             },
@@ -1083,7 +1083,7 @@ export default function Figma3() {
               title: "Success metrics",
               items: [
                 "Clicks on “Get directions” and “Call store”",
-                "Visits to product and category pages",
+                "Visits to catalog and service pages",
                 "Promotion banner clicks",
               ],
             },
@@ -1134,8 +1134,9 @@ export default function Figma3() {
     testing: (
       <>
         <P>
-          The two hypotheses (phone model filtering and promotions visibility)
-          were checked before the catalog and promotions layout were fixed.
+          The two hypotheses are about a clear catalog and visible promotions.
+          The catalog changed after the first version: the phone model filter was
+          replaced with simple categories.
         </P>
         <TextPanel>
           <P>
@@ -1162,7 +1163,7 @@ export default function Figma3() {
         Online payment and checkout are out of scope on purpose. The goal is
         more visits to the offline store and a bigger customer base for the
         store. The catalog structure and promotions layout map directly to the
-        two tested hypotheses above, and every screen ties back to one KPI:
+        two hypotheses above, and every screen ties back to one KPI:
         getting a search visitor into the physical store.
       </p>
     ),
