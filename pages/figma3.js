@@ -365,6 +365,10 @@ const hypotheses = [
     title: "Promotions visibility",
     text: "If we highlight seasonal offers, then customers will visit the store more often because they know when special deals are available.",
   },
+  {
+    title: "In-store services",
+    text: "If we clearly communicate installation and repair services, then customers will prefer Likefon instead of ordering online because they want professional assistance.",
+  },
 ];
 
 const keyDecisions = [
@@ -920,7 +924,7 @@ export default function Figma3() {
           ))}
         </More>
         <H3>Formulated hypotheses</H3>
-        <Cards cols={2} items={hypotheses} />
+        <Cards items={hypotheses} />
         <P>Deliverable: research section for the Likefon project.</P>
       </>
     ),
@@ -1134,7 +1138,8 @@ export default function Figma3() {
     testing: (
       <>
         <P>
-          The two hypotheses are about a clear catalog and visible promotions.
+          The three hypotheses are about a clear catalog, visible promotions, and
+          in-store services.
           The catalog changed after the first version: the phone model filter was
           replaced with simple categories.
         </P>
@@ -1162,8 +1167,8 @@ export default function Figma3() {
         people know what is available in the offline store before they visit.
         Online payment and checkout are out of scope on purpose. The goal is
         more visits to the offline store and a bigger customer base for the
-        store. The catalog structure and promotions layout map directly to the
-        two hypotheses above, and every screen ties back to one KPI:
+        store. The catalog structure, promotions layout, and services page map
+        directly to the three hypotheses above, and every screen ties back to one KPI:
         getting a search visitor into the physical store.
       </p>
     ),
