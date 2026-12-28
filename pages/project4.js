@@ -12,6 +12,7 @@ import {
   CasePlan,
   Cards,
   DecisionCard,
+  Facts,
   H3,
   P,
   Placeholder,
@@ -22,29 +23,44 @@ import {
 } from "@/components/case";
 
 const screens = [
-  { src: "/project40.png", alt: "Stock Tracker: stock list with filters" },
-  { src: "/project41.png", alt: "Stock Tracker screenshot 2" },
-  { src: "/project42.png", alt: "Stock Tracker screenshot 3" },
-  { src: "/project43.png", alt: "Stock Tracker screenshot 4" },
+  {
+    src: "/project40.png",
+    alt: "Stock Tracker: form for adding and removing screen protectors",
+    caption:
+      "Add or remove stock: brand, phone model, glass type, quantity and store in one form.",
+  },
+  {
+    src: "/project41.png",
+    alt: "Stock Tracker: stock search with filters and a results table",
+    caption:
+      "Search: filter by brand, model, glass type, availability and store.",
+  },
+  {
+    src: "/project42.png",
+    alt: "Stock Tracker: photo upload for a handwritten sales sheet",
+    caption:
+      "Sales report (in development): upload a photo of a handwritten sales sheet.",
+  },
+  {
+    src: "/project43.png",
+    alt: "Stock Tracker: editable sales table with Excel export",
+    caption:
+      "Sales report (in development): check the rows, then download an Excel file.",
+  },
 ];
 
 const snapshot = [
   { label: "Role", value: "Solo: design, frontend, PHP backend, database" },
   { label: "Timeline", value: <Placeholder>MONTHS</Placeholder> },
-  { label: "Stack", value: "PHP, MySQL, JavaScript" },
+  { label: "Stack", value: "PHP, MySQL, JavaScript, Bootstrap, SheetJS, Claude API" },
   { label: "Status", value: "In daily use" },
 ];
 
-// Полный список из старого snapshot — ничего не потеряно
+// Стек указан один раз, в snapshot выше
 const snapshotDetails = [
   {
     label: "Project type",
     value: "Full-stack inventory & sales management system",
-  },
-  {
-    label: "Full stack",
-    value:
-      "HTML, CSS, Bootstrap, JavaScript, PHP, MySQL, Claude API (vision), SheetJS",
   },
   {
     label: "Focus",
@@ -73,20 +89,28 @@ const decisions = [
     kind: "chose",
     chose: "MySQL",
     over: "flat files / localStorage",
-    why: "multiple staff members add stock at the same time, so I chose a real database. MySQL's unique constraint enforces data integrity that would otherwise need to be checked manually in code.",
-    cost: "needs a PHP + MySQL host and more setup.",
+    why: "several staff members add stock at the same time.",
+    cost: "it needs a PHP + MySQL host and more setup.",
+    result: "both stores update one database, from any device.",
   },
   {
     kind: "fixed",
     chose: "Duplicate stock entries",
-    why: "adding the same model to the same store was creating a new row instead of increasing quantity. Fixed with a unique key constraint and an ON DUPLICATE KEY UPDATE pattern, instead of checking for duplicates on every request in application code.",
+    result: (
+      <>
+        solved with a unique key in the database. Details in{" "}
+        <a href="#hardest">The hardest problem</a>.
+      </>
+    ),
   },
   {
     kind: "chose",
     chose: "AI-assisted sales entry",
     over: "manual retyping",
-    why: "staff were retyping sales from handwritten sheets by hand. I'm building a digitization flow with Claude's vision model, with low-confidence fields flagged for manual review rather than trusting AI output blindly.",
-    cost: "still in progress; every flagged field needs a human check.",
+    why: "staff retype sales from handwritten sheets by hand.",
+    cost: "AI can misread handwriting, so every low-confidence field is flagged for a human check.",
+    result:
+      "in development. Photo upload, the editable table and Excel export are built.",
   },
 ];
 
@@ -158,36 +182,28 @@ export default function Project4() {
     ),
 
     research: (
-      <>
-        <TextPanel>
-          <P>
-            An earlier, more general inventory tool didn&apos;t fit the
-            team&apos;s actual workflow. After their feedback, I rebuilt it
-            specifically around this task.
-          </P>
-        </TextPanel>
-        <TextPanel>
-          <P>
-            The first version tracked phone cases in a JSON file. Talking to the
-            owners showed it solved the wrong problem. Cases are chosen by how
-            they look, so when a customer asks, staff simply send a photo from
-            the other store. Screen protectors are the best-selling product, and
-            for them nobody needs a picture: what matters is the exact quantity
-            for each model and glass type in each store.
-          </P>
-          <P>
-            The tool is mainly for the two people who place orders. They need
-            to see these counts at a glance, so they can decide how much to
-            order without asking staff every time.
-          </P>
-        </TextPanel>
-      </>
+      <Cards
+        items={[
+          {
+            title: "What I built first",
+            text: "A general tool that tracked phone cases in a JSON file. It didn't fit how the team works.",
+          },
+          {
+            title: "What the owners told me",
+            text: "Cases are chosen by look, so staff just send a photo from the other store. Screen protectors sell best, and for them only the exact quantity matters.",
+          },
+          {
+            title: "Who it is for",
+            text: "Mainly the two people who place orders. They need the counts at a glance, without asking staff every time.",
+          },
+        ]}
+      />
     ),
 
     decisions: (
       <div className={styles.decisions}>
         {decisions.map((d) => (
-          <DecisionCard key={d.chose} {...d} />
+          <DecisionCard key={d.chose} costLabel="Trade-off" {...d} />
         ))}
       </div>
     ),
@@ -212,47 +228,39 @@ export default function Project4() {
     ),
 
     testing: (
-      <>
-        <Cards
-          cols={2}
-          items={[
-            {
-              label: "Version 1",
-              title: "General inventory tool",
-              text: "Tracked phone cases in a JSON file. Cases are easier to check with a photo, so the counts weren't what the team needed.",
-            },
-            {
-              label: "Version 2",
-              title: "Rebuilt around stock tracking",
-              text: "Screen protectors only: model, glass type, store and quantity in a MySQL database both stores can update at once.",
-            },
-          ]}
-        />
-        <TextPanel>
-          <P>
-            Version 2 tracks screen protectors only: phone model, glass type
-            (2–3 kinds), store and quantity. The JSON file became a MySQL
-            database, so both stores can update stock at the same time from any
-            device, and the counts for both stores sit side by side.
-          </P>
-        </TextPanel>
-      </>
+      <Cards
+        cols={2}
+        items={[
+          {
+            label: "Version 1",
+            title: "General inventory tool",
+            text: "Phone cases in a JSON file. The counts weren't what the team needed.",
+          },
+          {
+            label: "Version 2",
+            title: "Rebuilt around screen protectors",
+            text: "Phone model, glass type, store and quantity in a MySQL database. Counts for both stores sit side by side.",
+          },
+        ]}
+      />
     ),
 
     result: (
       <>
+        <Facts
+          items={[
+            { label: "Phone models in the catalogue", value: "~120" },
+            { label: "Glass types per model", value: "2–3" },
+            { label: "Stores using it daily", value: "2" },
+          ]}
+        />
         <p>
-          The system replaced the store&apos;s manual stock tracking and is used
-          daily by staff across both locations. Fixing the duplicate-entry bug
-          removed a recurring source of incorrect stock counts. The AI-assisted
-          sales digitization is still in progress, but even the current version
-          already saves staff from retyping every handwritten sales line by
-          hand.
+          The system replaced manual stock tracking, and staff in both stores
+          use it every day. Duplicate entries no longer distort the counts.
         </p>
         <p>
-          The catalogue covers about 120 phone models (Samsung A and S series,
-          iPhone 6 to 18), each in 2–3 glass types across two stores, and it is
-          still being filled in.
+          The catalogue covers Samsung A and S series and iPhone 6 to 18, and it
+          is still being filled in. AI-assisted sales entry is in development.
         </p>
       </>
     ),
@@ -294,7 +302,7 @@ export default function Project4() {
         media={
           <Image
             src="/project40.png"
-            alt="Stock Tracker: stock list with filters"
+            alt="Stock Tracker: form for adding and removing screen protectors"
             width={3837}
             height={1962}
             sizes="(max-width: 1240px) 100vw, 1240px"
