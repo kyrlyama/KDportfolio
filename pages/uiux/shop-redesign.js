@@ -1,6 +1,6 @@
-// pages/uiux/shop-redesign.js — Likefon logo & brand refresh.
-// PROJECT PLAN order. Logo versions 1–3 moved to "Testing and iterations";
-// before/after moved to "Result". Every old image and text is kept.
+// pages/uiux/shop-redesign.js — Like store redesign.
+// PROJECT PLAN order. Brand mockup is the hero, logo versions are in "Design",
+// before/after photos are in "Result". No image is shown twice.
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,6 +10,7 @@ import {
   CasePage,
   CasePlan,
   DecisionCard,
+  Facts,
   Gallery,
   P,
   Placeholder,
@@ -27,17 +28,17 @@ const snapshot = [
 const logoVersions = [
   {
     src: "/uiux/redesign/Logo_likefon_1.png",
-    alt: "Logo Likefon concept 1",
-    title: "Version 1",
+    alt: "Like logo, version 1",
+    title: "Version 1 (used in the stores)",
   },
   {
     src: "/uiux/redesign/Logo_likefon_2.png",
-    alt: "Logo Likefon concept 2",
+    alt: "Like logo, version 2",
     title: "Version 2",
   },
   {
     src: "/uiux/redesign/logo_likefon_3.png",
-    alt: "Logo Likefon concept 3",
+    alt: "Like logo, version 3",
     title: "Version 3",
   },
 ];
@@ -120,33 +121,24 @@ export default function ShopRedesign() {
 
     design: (
       <>
-        <Gallery
-          cols={1}
-          title="Mockups"
-          images={[
-            {
-              src: "/uiux/redesign/like-brand-mockup.png",
-              alt: "Like brand identity mockup",
-              title: "Like brand identity mockup",
-            },
-          ]}
-        />
+        <P>
+          I drew three versions of the new mark, each at several sizes to check
+          how it scales.
+        </P>
+        <Gallery cols={3} title="Logo versions" images={logoVersions} />
       </>
     ),
 
     testing: (
-      <>
+      <TextPanel>
         <P>
-          Logo design: three versions of the new mark. Testing at small sizes
-          helped keep the logo scalable and consistent.
+          I compared the mark at large and small sizes. In Version 1 the
+          smallest size drops the phone icon and keeps only the word “Like”.
         </P>
-        <Gallery cols={3} title="Logo versions" images={logoVersions} />
-        <TextPanel>
-          <P>
-            <Placeholder>Which version won and why?</Placeholder>
-          </P>
-        </TextPanel>
-      </>
+        <P>
+          <Placeholder>Why did Version 1 win?</Placeholder>
+        </P>
+      </TextPanel>
     ),
 
     result: (
@@ -175,6 +167,12 @@ export default function ShopRedesign() {
             ]}
           />
         </div>
+        <Facts
+          items={[
+            { label: "Logo versions explored", value: "3" },
+            { label: "Stores using the new identity", value: "2" },
+          ]}
+        />
         <p>Approved by management and used in both stores.</p>
       </>
     ),
@@ -191,8 +189,12 @@ export default function ShopRedesign() {
 
     learned: (
       <TextPanel>
-        <P>Outcome &amp; learnings:</P>
         <BulletList items={outcome} />
+        <P>
+          <Placeholder>
+            What I&apos;d improve: 1–2 things you would do differently now.
+          </Placeholder>
+        </P>
       </TextPanel>
     ),
   };
@@ -200,24 +202,25 @@ export default function ShopRedesign() {
   return (
     <CasePage>
       <CaseHero
-        back={{ href: "/projects/likefon", label: "← Likefon project" }}
+        back={{ href: "/projects/likefon", label: "Likefon project" }}
         eyebrow="Commercial · Visual identity update · Affinity Designer"
-        title="Logo Redesign for Like"
+        title="Like store redesign"
         result="Refreshing a local phone accessories retailer’s identity to improve clarity, trust, and visibility in a competitive mall environment."
         snapshot={snapshot}
-        links={[{ href: "/uiux", label: "← Back to UI/UX" }]}
+        links={[{ href: "/uiux", label: "Back to UI/UX" }]}
         media={
           <Image
-            src="/uiux/redesign/like-store-final.png"
-            alt="Like store after the logo redesign"
-            width={1448}
-            height={1086}
+            src="/uiux/redesign/like-brand-mockup.png"
+            alt="New Like identity on business cards, a sticker, a bag and a T-shirt"
+            width={1535}
+            height={1024}
             sizes="(max-width: 1240px) 100vw, 1240px"
             priority
           />
         }
       />
-      <CasePlan sections={sections} />
+      {/* когда впишешь «What I'd improve», убери titles: вернётся общий заголовок */}
+      <CasePlan sections={sections} titles={{ learned: "What I learned" }} />
     </CasePage>
   );
 }
