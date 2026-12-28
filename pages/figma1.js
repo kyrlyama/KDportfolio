@@ -54,7 +54,6 @@ const highlightMetrics = [
   { label: "Components", value: "32" },
   { label: "Component sets", value: "9" },
   { label: "Instances", value: "99" },
-  { label: "Visual layers", value: "904" },
 ];
 
 const highlights = [
@@ -151,104 +150,96 @@ const designDecisions = [
 const colorTokenGroups = [
   {
     title: "Primary",
-    description:
-      "Bold purple brand colors for CTAs, group actions, highlights, and key conversion moments like voting and confirming plans.",
     tokens: [
       {
         name: "Primary 600",
         value: "#8A2DCE",
-        usage: "Primary CTA, voting actions, core highlights",
+        usage: "Main buttons, voting",
       },
       {
         name: "Primary 500",
         value: "#A84DE8",
-        usage: "Hover states, selection emphasis, interactive accents",
+        usage: "Hover, selection",
       },
       {
         name: "Primary 100",
         value: "#F1E1FE",
-        usage: "Soft backgrounds, tags, light surfaces",
+        usage: "Tags, soft backgrounds",
       },
     ],
   },
   {
     title: "Hover / Active",
-    description:
-      "Stronger CTA color for hover/active actions and a pale tint for lightweight interactive states like taps and focus.",
     tokens: [
       {
         name: "Primary 700",
         value: "#7107BD",
-        usage: "Pressed states, stronger CTA emphasis",
+        usage: "Pressed",
       },
       {
         name: "Primary 200",
         value: "#D194FC",
-        usage: "Secondary hover states, focus support",
+        usage: "Secondary hover, focus",
       },
     ],
   },
   {
     title: "Neutrals",
-    description:
-      "Neutral scale for text hierarchy, cards, dividers, disabled controls, and quiet surfaces across the mobile UI.",
     tokens: [
       {
         name: "Neutral 900",
         value: "#111827",
-        usage: "Primary text, icons, strong contrast",
+        usage: "Main text, icons",
       },
       {
         name: "Neutral 700",
         value: "#374151",
-        usage: "Secondary text and supporting labels",
+        usage: "Secondary text",
       },
       {
         name: "Neutral 500",
         value: "#6B7280",
-        usage: "Muted labels, helper text",
+        usage: "Helper text",
       },
       {
         name: "Neutral 300",
         value: "#D1D5DB",
-        usage: "Dividers and inactive UI elements",
+        usage: "Inactive elements",
       },
       {
         name: "Neutral 200",
         value: "#E5E7EB",
-        usage: "Subtle borders and card structure",
+        usage: "Borders",
       },
       {
         name: "Neutral 100",
         value: "#F3F4F6",
-        usage: "Cards, dividers, neutral surfaces",
+        usage: "Cards",
       },
       {
         name: "Neutral 50",
         value: "#F9FAFB",
-        usage: "Soft page backgrounds and quiet containers",
+        usage: "Page background",
       },
     ],
   },
   {
     title: "Semantic",
-    description:
-      "Semantic feedback colors for successful votes, validation errors, and warning messages during trip planning.",
     tokens: [
       {
         name: "Success",
         value: "#59B985",
-        usage: "Confirmation states, successful actions",
+        usage: "Confirmation",
       },
       {
         name: "Error",
         value: "#E1524C",
-        usage: "Validation and error feedback",
+        usage: "Errors",
       },
       {
         name: "Warning",
         value: "#9500FF",
-        usage: "Attention and priority cues",
+        usage: "Attention",
       },
     ],
   },
@@ -260,28 +251,28 @@ const typographyScale = [
     size: 28,
     weight: 700,
     sample: "Headline",
-    usage: "Onboarding and key screen titles",
+    usage: "Screen titles",
   },
   {
     label: "H2",
     size: 20,
     weight: 700,
     sample: "Headline",
-    usage: "Section titles for trip, activities, and itinerary blocks",
+    usage: "Section titles",
   },
   {
     label: "Body",
     size: 16,
     weight: 400,
     sample: "Body text",
-    usage: "Trip descriptions, activity copy, and explanatory text",
+    usage: "Descriptions",
   },
   {
     label: "Caption",
     size: 12,
     weight: 400,
     sample: "Caption",
-    usage: "Helper text, meta labels, form hints, and small tags",
+    usage: "Hints, tags",
   },
 ];
 
@@ -290,26 +281,26 @@ const designSystemCards = [
     src: "/figma1/8pt.png",
     alt: "Travel app 8pt spacing grid Figma board",
     title: "01 · 8pt grid",
-    text: "Spacing follows 8px steps so trip cards, itinerary rows, voting controls, and mobile sections stay predictable.",
+    text: "Spacing follows 8px steps, so cards and rows stay predictable.",
   },
   {
     src: "/figma1/components.png",
     alt: "Travel app reusable components Figma board",
     title: "02 · Reusable components",
-    text: "Navigation bar, trip card, activity card, voting button, budget chip, avatar group, itinerary row, and input field.",
+    text: "Navigation bar, trip and activity cards, voting button, budget chip and inputs.",
   },
   {
     src: "/figma1/states.png",
     alt: "Travel app cards and component states Figma board",
     title: "03 · Interaction states",
-    text: "Hover, active, disabled, and focus-visible states are defined for buttons, swipe cards, voting controls, and inputs.",
+    text: "Hover, active, disabled and focus states for buttons, cards and inputs.",
   },
 ];
 
 const outcome = [
   "Designed a complete collaborative travel planning prototype.",
   "Created a structured UX process from research to high-fidelity UI.",
-  "Validated core navigation through early wireframes and user stories.",
+  "Validated core navigation through usability tests with 6 users.",
   "Built a reusable visual system with colors, typography and component logic.",
 ];
 
@@ -451,17 +442,12 @@ export default function Figma1() {
     design: (
       <>
         <H3>Design process</H3>
-        <P>
-          The workflow followed a product design process from discovery to
-          high-fidelity prototype. Each step helped reduce uncertainty and
-          connect design decisions with user needs.
-        </P>
         <Steps items={processSteps} />
 
         <Gallery
           cols={1}
           title="Low-fidelity prototype"
-          text="Early hand-drawn prototype created to explore layout structure, navigation flow and screen hierarchy before moving to high-fidelity design in Figma. This stage helped validate core interactions and reduce unnecessary UI complexity."
+          text="Hand-drawn screens to explore layout, navigation and hierarchy before moving to Figma."
           images={[
             {
               src: "/figma1/prototype.png",
@@ -472,97 +458,22 @@ export default function Figma1() {
 
         <H3>Design system</H3>
         <P>
-          The design system uses a vibrant purple core, calm neutrals, and clear
-          semantic states to support confident group planning on mobile.
+          Purple marks the main actions and voting. Neutrals keep content
+          readable. Semantic colors show success and errors.
         </P>
-        <Cards
-          cols={2}
-          items={[
-            {
-              title: "Color tokens",
-              text: "The color system uses purple for key actions, neutrals for hierarchy and readability, and semantic accents for state clarity during group planning.",
-            },
-            {
-              title: "Typography scale",
-              text: "The scale keeps headlines, section titles, body copy, and captions distinct so the mobile experience feels clean and purposeful.",
-            },
-          ]}
-        />
         <TokenGroups groups={colorTokenGroups} />
         <TypeScale
-          intro="Readable hierarchy for a collaborative travel app with planning, voting, itinerary, and chat content. Inter regular with H1 28px, H2 20px, body 16px, and caption 12px for clear hierarchy and readable mobile UI."
+          intro="Inter in four sizes, so titles, text and hints are easy to tell apart on mobile."
           items={typographyScale}
         />
-        <Cards
-          items={[
-            {
-              title: "Color scheme",
-              items: [
-                "Purple anchors the main actions and decision moments.",
-                "Neutral surfaces keep content readable and structured.",
-                "Semantic feedback states support clear completion and error handling.",
-              ],
-            },
-            {
-              title: "Energetic",
-              items: [
-                "Bold purple accents make the experience feel vibrant.",
-                "Clear hierarchy keeps the flow focused and inviting.",
-              ],
-            },
-            {
-              title: "Trustworthy",
-              items: [
-                "Neutral surfaces keep the UI calm and structured.",
-                "Consistent spacing makes touch targets feel deliberate.",
-              ],
-            },
-          ]}
-        />
-        <P>
-          Tools: Figma styles, component variants, token-based color decisions,
-          and interactive prototype states.
-        </P>
-
-        <Gallery
-          cols={3}
-          images={designSystemCards}
-          link={{ href: figmaPrototypeUrl, label: "Figma source" }}
-        />
+        <Gallery cols={3} images={designSystemCards} />
 
         <H3>High-fidelity UI + prototype</H3>
         <P>
-          The final experience combines the high-fidelity UI with an interactive
-          prototype that shows the shared planning flow, voting interactions,
-          itinerary structure, and collaborative decision moments.
+          The interactive prototype covers the shared planning flow: creating an
+          itinerary, voting on activities and confirming the plan.
         </P>
-        <Cards
-          cols={2}
-          items={[
-            {
-              title: "Final screens",
-              text: "The UI focuses on clarity for group coordination with strong CTA hierarchy, readable states, and a calm mobile-first structure.",
-            },
-            {
-              title: "Prototype focus",
-              text: "The prototype highlights itinerary creation, activity voting, group planning, and shared decision-making without overwhelming the user.",
-            },
-          ]}
-        />
         <Screens images={finalScreens} label="Travel app final screens" phone />
-        <Callout title="Prototype area">
-          <p>
-            High-fidelity screens connect planning, voting, itinerary review,
-            and collaborative actions.{" "}
-            <a
-              href={figmaPrototypeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open Figma prototype
-            </a>
-          </p>
-        </Callout>
       </>
     ),
 
