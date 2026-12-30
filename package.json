@@ -10,6 +10,7 @@
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "lucide-react": "^0.542.0",
     "next": "^16.2.6",
     "nodemailer": "^7.0.5",

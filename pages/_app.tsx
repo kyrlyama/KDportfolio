@@ -1,9 +1,9 @@
 // pages/_app.tsx
+import { Analytics } from "@vercel/analytics/next";
 import { Roboto } from "next/font/google";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import Script from "next/script";
 import { useEffect } from "react";
 
 import type { NextPage } from "next";
@@ -263,13 +263,6 @@ export default function MyApp({ Component, pageProps }: AppPropsWithOptions) {
         <meta name="twitter:image" content={`${SITE_URL}/og-cover.png`} />
       </Head>
 
-      {process.env.NODE_ENV === "production" && (
-        <Script
-          src="https://va.vercel-scripts.com/v1/script.js"
-          strategy="afterInteractive"
-        />
-      )}
-
       <div id="app-root" className={`${roboto.className} ${roboto.variable}`}>
         <a href="#main" className="skipLink">
           Skip to content
@@ -283,6 +276,7 @@ export default function MyApp({ Component, pageProps }: AppPropsWithOptions) {
 
         <Footer />
       </div>
+      <Analytics />
     </>
   );
 }
