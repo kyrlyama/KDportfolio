@@ -47,18 +47,30 @@ export default function Contacts() {
   return (
     <div className={styles.contactsPage}>
       <div className={styles.container}>
-        {/* Стеклянная карточка в 2 колонки */}
-        <div className={styles.glassCard}>
+        {/* Карточка в 2 колонки */}
+        <div className={styles.card}>
           {/* Левая колонка: контакты/соцсети */}
           <aside className={styles.left}>
-            <h2 className={styles.h2}>Let’s connect</h2>
-
+            {/* единственный h1 страницы: заголовок для поиска и экранных читалок */}
+            <h1 className={styles.h2}>Let’s connect</h1>
+            <span className={styles.statusBadge}>
+              <span className={styles.statusDot} />
+              Open to work
+            </span>
+            {/* EET = Estonian time: UTC+2 in winter, UTC+3 in summer */}
+            <p className={styles.metaLine}>Narva, Estonia · Estonian time (EET)</p>
             <div className={styles.contactList}>
+              <a
+                href="/cv.pdf"
+                download
+                className={styles.contactItem}
+              >
+                <span>CV / Resume</span>
+              </a>
               <a
                 href="mailto:kdunaeva04@gmail.com"
                 className={styles.contactItem}
               >
-                <span className={styles.contactIcon}>✉️</span>
                 <span>kdunaeva04@gmail.com</span>
               </a>
               <a
@@ -67,16 +79,14 @@ export default function Contacts() {
                 rel="noreferrer"
                 className={styles.contactItem}
               >
-                <span className={styles.contactIcon}>in</span>
                 <span>LinkedIn</span>
               </a>
               <a
-                href="https://github.com/kyrlyama?tab=repositories"
+                href="https://github.com/kyrlyama"
                 target="_blank"
                 rel="noreferrer"
                 className={styles.contactItem}
               >
-                <span className={styles.contactIcon}>⌘</span>
                 <span>GitHub</span>
               </a>
               <a
@@ -85,7 +95,6 @@ export default function Contacts() {
                 rel="noreferrer"
                 className={styles.contactItem}
               >
-                <span className={styles.contactIcon}>f</span>
                 <span>Facebook</span>
               </a>
               <a
@@ -94,7 +103,6 @@ export default function Contacts() {
                 rel="noreferrer"
                 className={styles.contactItem}
               >
-                <span className={styles.contactIcon}>◎</span>
                 <span>Instagram</span>
               </a>
             </div>
@@ -174,8 +182,9 @@ export default function Contacts() {
             </form>
 
             <p className={styles.microcopy}>
-              By sending this form you agree that I can contact you back. I
-              don’t store personal data and do not share it with third parties.
+  By sending this form you agree that I can contact you back. I don’t
+  store personal data and do not share it with third parties. I usually
+  reply within 1–2 business days.
             </p>
           </section>
         </div>

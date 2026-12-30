@@ -11,14 +11,9 @@ export default function Skills() {
     { img: "/tools/affinity.png", title: "Affinity" },
     { img: "/tools/vscode.png", title: "VS Code" },
     { img: "/tools/github.png", title: "Git & GitHub" },
-    { img: "/tools/xampp.png", title: "XAMPP" },
-    { img: "/tools/dockerdesktop.png", title: "Docker Desktop" },
-    { img: "/tools/wix.png", title: "Wix / Google Sites" },
-    { img: "/tools/chatgpt.png", title: "ChatGPT" },
+    { img: "/tools/vercel.png", title: "Vercel" },
+    { img: "/tools/touchdesigner.png", title: "TouchDesigner" },
     { img: "/tools/androidstudio.png", title: "Android Studio" },
-    { img: "/tools/canva.png", title: "Canva" },
-    { img: "/tools/oracle.png", title: "Oracle" },
-    { img: "/tools/notepad.png", title: "Notepad++" },
   ];
 
   const LANGS = [
@@ -28,60 +23,65 @@ export default function Skills() {
   ];
 
   const SOFT = [
-    "Creativity and visual thinking",
-    "Attention to detail",
-    "Problem-solving and adaptability",
-    "Communication and teamwork",
-    "Time management and responsibility",
-    "Willingness to learn and grow",
-    "User-centered mindset",
-    "Presentation and storytelling",
+    "Owning a project end to end, from brief to launch",
+    "Explaining design and tech decisions to non-technical people",
+    "Turning feedback from users and staff into changes",
+    "Working independently and asking for input early",
+    "Learning new tools fast",
+    "Working in English, Russian and Estonian",
   ];
 
   const TECHNOLOGIES = [
     {
       lead: "Frontend & Web Development",
-      text: "HTML5, CSS3 / SCSS, JavaScript (ES6+), React.js, Next.js, Bootstrap, Tailwind CSS",
+      text: "HTML5, CSS3 / SCSS, JavaScript (ES6+), TypeScript, React, Next.js (App Router, Server Components), Tailwind CSS, Bootstrap",
+    },
+    {
+      lead: "Web quality",
+      text: "Accessibility (WCAG 2.1 AA), multilingual sites (i18n, next-intl), SEO (metadata, hreflang, canonical URLs), performance (WebP images, next/font)",
     },
     {
       lead: "Backend & Databases",
-      text: "Node.js basics, API project launch, MySQL databases and queries, JSON, Fetch API",
+      text: "Node.js, PHP, MySQL / SQL, REST APIs, JSON, Fetch API",
+    },
+    {
+      lead: "AI & Data",
+      text: "Claude API (vision) for reading handwritten sales sheets, Excel export with SheetJS",
+    },
+    {
+      lead: "Design & Prototyping",
+      text: "Figma, design tokens, Adobe Photoshop, Adobe Illustrator, Affinity, TouchDesigner",
+    },
+    {
+      lead: "Version Control & Deployment",
+      text: "Git, GitHub, Vercel, VS Code",
+    },
+    {
+      lead: "Currently learning",
+      text: "Supabase (Postgres, Row Level Security), automated tests with Vitest, web analytics and A/B testing",
     },
     {
       lead: "Mobile Development",
       text: "Android Studio, Java / Kotlin basics, calculator and translator app projects",
     },
-    {
-      lead: "Version Control & Deployment",
-      text: "Git, GitHub, publishing projects, working with repositories and project versions",
-    },
-    {
-      lead: "Design & Prototyping",
-      text: "Figma, Adobe Photoshop, Adobe Illustrator, Canva, Affinity",
-    },
-    {
-      lead: "Other Tools",
-      text: "VS Code, XAMPP, Docker, ChatGPT, Google Sites, Wix, Notepad++",
-    },
   ];
 
   const APPROACHES = [
-    "User Research — collecting insights through interviews, surveys, and observations.",
-    "Personas & Empathy Maps — defining user needs, emotions, and motivations.",
-    "Customer Journey Mapping — visualizing user flows and identifying pain points.",
-    "Information Architecture — organizing content and navigation in a clear way.",
-    "Wireframing & Prototyping — from low-fidelity sketches to high-fidelity interactive Figma prototypes.",
-    "Usability Testing — validating ideas with users and iterating designs.",
-    "Design Systems & UI Guidelines — ensuring consistency across the product.",
-    "Microinteractions & Chatbot Flows — focusing on details that improve user experience.",
-    "MVC Pattern — separating business logic, UI, and data for cleaner and more scalable design.",
+    "User Research: collecting insights through interviews, surveys, and observations.",
+    "Personas & Empathy Maps: defining user needs, emotions, and motivations.",
+    "Customer Journey Mapping: visualizing user flows and identifying pain points.",
+    "Information Architecture: organizing content and navigation in a clear way.",
+    "Wireframing & Prototyping: from low-fidelity sketches to high-fidelity interactive Figma prototypes.",
+    "Usability Testing: validating ideas with users and iterating designs.",
+    "Design Systems & UI Guidelines: ensuring consistency across the product.",
+    "Accessibility: designing and building to WCAG 2.1 AA (contrast, touch targets, alt text, reduced motion).",
   ];
 
   const CORE = [
     {
       title: "Frontend development",
-      text: "Building responsive pages, interactive UI, forms, galleries, filters, and project case layouts.",
-      tags: ["HTML", "CSS", "JavaScript", "React", "Next.js"],
+      text: "Building responsive, accessible and multilingual interfaces: pages, forms, filters, search and case layouts.",
+      tags: ["TypeScript", "React", "Next.js", "Tailwind CSS", "WCAG AA"],
     },
     {
       title: "UI/UX design",
@@ -90,8 +90,8 @@ export default function Skills() {
     },
     {
       title: "Data & logic",
-      text: "Working with JSON, Fetch API, localStorage, filtering, validation, and basic database logic.",
-      tags: ["JSON", "Fetch API", "localStorage", "MySQL"],
+      text: "Working with databases, APIs, filtering and validation; building a PHP and MySQL tool used daily by store staff.",
+      tags: ["PHP", "MySQL", "REST APIs", "JSON"],
     },
   ];
 
@@ -101,7 +101,7 @@ export default function Skills() {
         <section className={styles.hero}>
           <p className={styles.eyebrow}>Skills overview</p>
           <h1 className={styles.heroTitle}>
-            Frontend, UI/UX and practical product-building skills
+            Design engineering: UI/UX, frontend and practical product building
           </h1>
           <p className={styles.heroLead}>
             I combine frontend development with UI/UX thinking: building
@@ -162,7 +162,7 @@ export default function Skills() {
                 >
                   <div className={styles.langRow}>
                     <span className={styles.langName}>{l.name}</span>
-                    <span className={styles.langSep}>—</span>
+                    <span className={styles.langSep}>·</span>
                     <span className={styles.langLevel}>{l.level}</span>
                   </div>
                 </div>
@@ -222,11 +222,11 @@ export default function Skills() {
 }
 
 function highlightLead(str) {
-  const [lead, rest] = str.split(" — ");
+  const [lead, rest] = str.split(": ");
   return (
     <>
       <span className={styles.lead}>{lead}</span>
-      {rest ? <span className={styles.lineText}> — {rest}</span> : null}
+      {rest ? <span className={styles.lineText}>: {rest}</span> : null}
     </>
   );
 }

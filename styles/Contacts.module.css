@@ -1,31 +1,29 @@
 /* Корневой контейнер страницы (фон общий, поэтому без локального градиента) */
 .contactsPage {
   min-height: 100vh;
-  padding: calc(var(--nav-h) + 32px) 24px 80px; /* чуть ниже навбара */
-  color: #111;
+  padding: calc(var(--nav-h) + 56px) var(--page-px) 80px; /* чуть ниже навбара */
+  color: var(--ink);
   position: relative;
 }
 
 /* Центровка по ширине */
 .container {
-  max-width: 1100px;
+  max-width: var(--content-max);
   margin: 0 auto;
 }
 
-/* Стеклянная карточка с двумя колонками */
-.glassCard {
+/* Карточка с двумя колонками (плоская, без стекла) */
+.card {
   display: grid;
   grid-template-columns: minmax(280px, 1fr) 1.6fr;
-  gap: 28px;
-  border-radius: 24px;
+  gap: 32px;
+  border-radius: var(--radius-xl);
   padding: 24px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 @media (max-width: 860px) {
-  .glassCard {
+  .card {
     grid-template-columns: 1fr;
   }
 }
@@ -33,72 +31,46 @@
 /* Колонки */
 .left,
 .right {
-  background: #fff;
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  background: var(--surface-1);
+  border-radius: var(--radius-l);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
 }
 
 /* Заголовки и текст */
 .h2 {
-  font-size: 22px;
-  font-weight: 800;
-  margin: 0 0 10px;
-  color: #111;
-}
-.p {
-  color: #334155;
-  line-height: 1.6;
-  margin: 0 0 14px;
+  font-size: var(--fz-h3);
+  font-weight: var(--fw-bold);
+  margin: 0 0 8px;
+  color: var(--ink);
 }
 
 /* Контакты/соцсети */
 .contactList {
   display: grid;
-  gap: 10px;
-  margin-top: 12px;
-  margin-bottom: 14px;
+  gap: 16px;
+  margin-top: 16px;
+  margin-bottom: 16px;
 }
+/* строка-ссылка: только текст, без иконок */
 .contactItem {
-  display: grid;
-  grid-template-columns: 28px 1fr;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: #f8fafc;
-  color: #0f172a;
+  padding: 16px;
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  color: var(--ink);
   text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  transition:
-    transform 0.15s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+  box-shadow: var(--shadow-card);
+  transition: background 0.2s ease;
 }
 .contactItem:hover {
-  transform: translateY(-2px);
-  background: #f1f5f9;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 6px 18px rgba(2, 6, 23, 0.06);
+  background: var(--surface-3);
 }
-.contactIcon {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: radial-gradient(
-    circle at 30% 30%,
-    #f2f7ff 0%,
-    #eef1ff 60%,
-    #f7ecff 100%
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-  font-weight: 800;
-  color: #1e293b;
+.contactItem:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
 }
-
 /* Форма */
 .form {
   display: grid;
@@ -107,7 +79,7 @@
 .row2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 16px;
 }
 @media (max-width: 640px) {
   .row2 {
@@ -120,28 +92,28 @@
   gap: 8px;
 }
 .label {
-  font-size: 13px;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: var(--fz-small);
+  font-weight: var(--fw-bold);
+  color: var(--ink);
 }
 
 .input,
 .textarea {
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  background: #fff;
-  color: #0f172a;
+  padding: 16px 16px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
   outline: none;
   transition:
     box-shadow 0.2s ease,
     border-color 0.2s ease;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset;
+  box-shadow: var(--shadow-card);
 }
 .input:focus,
 .textarea:focus {
-  border-color: #93c5fd;
-  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.35);
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
 }
 .textarea {
   resize: vertical;
@@ -152,31 +124,35 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .button {
-  padding: 12px 20px;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-  color: #fff;
+  padding: 16px 24px;
+  background: var(--primary);
+  color: var(--on-primary);
   border: none;
-  border-radius: 12px;
-  font-weight: 800;
+  border-radius: var(--radius-m);
+  font-weight: var(--fw-bold);
   cursor: pointer;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
+    background 0.2s ease,
     opacity 0.2s ease;
-  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.25);
+  box-shadow: var(--shadow-card);
 }
 .button:hover {
-  transform: translateY(-2px);
+  background: var(--primary-hover);
 }
 .button:active {
-  transform: translateY(-1px);
+  background: var(--primary-active);
 }
+.button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--focus-ring);
+}
+
 .isLoading {
   opacity: 0.8;
   cursor: default;
@@ -185,23 +161,63 @@
 }
 
 .alert {
-  font-weight: 700;
-  padding: 10px 12px;
-  border-radius: 10px;
+  font-weight: var(--fw-bold);
+  padding: 8px 16px;
+  border-radius: var(--radius-m);
 }
 .alertOk {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
 }
 .alertErr {
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background: var(--error-soft);
+  color: var(--error);
+  border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
 }
 
 .microcopy {
-  margin-top: 10px;
-  font-size: 12.5px;
-  color: #475569;
+  margin-top: 8px;
+  font-size: var(--fz-xs);
+  color: var(--muted);
+}
+
+/* Статус «Open to work» */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: var(--fz-small);
+  font-weight: var(--fw-bold);
+  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+  margin-bottom: 8px;
+}
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: var(--focus-ring);
+}
+
+/* Локация */
+.metaLine {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: var(--fz-small);
+  font-weight: var(--fw-semibold);
+}
+/* ===== Тёмная тема: светлые фоны, не пойманные общей заменой ===== */
+:global([data-theme="dark"]) .contactItem {
+  background: var(--surface);
+}
+:global([data-theme="dark"]) .contactItem:hover {
+  background: var(--surface-3);
+}
+:global([data-theme="dark"]) .card {
+  background: var(--surface);
 }
